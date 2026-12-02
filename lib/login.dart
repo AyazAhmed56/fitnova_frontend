@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:fitnova/auth_gate.dart';
 import 'package:supabase_flutter/supabase_flutter.dart'; // import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
@@ -21,6 +22,54 @@ class _LoginScreenState extends State<LoginScreen> {
 
   bool isLoading = false;
   bool obscurePassword = true;
+  bool _googleAuthInProgress = false;
+  late final StreamSubscription<AuthState> _authSubscription;
+
+  @override
+  void initState() {
+    super.initState();
+    _authSubscription = authService.authStateChanges.listen((data) {
+      if (data.event == AuthChangeEvent.signedIn &&
+          _googleAuthInProgress &&
+          mounted) {
+        _googleAuthInProgress = false;
+        Navigator.of(context).pushAndRemoveUntil(
+          MaterialPageRoute(builder: (_) => const AuthGate()),
+          (route) => false,
+        );
+      }
+    });
+  }
+
+  Future<void> signInWithGoogle() async {
+    if (isLoading || _googleAuthInProgress) return;
+    setState(() {
+      isLoading = true;
+      _googleAuthInProgress = true;
+    });
+    try {
+      final launched = await authService.signInWithGoogle();
+      if (!launched) {
+        _googleAuthInProgress = false;
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('Could not open Google sign-in. Please try again.'),
+            ),
+          );
+        }
+      }
+    } catch (e) {
+      _googleAuthInProgress = false;
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(e.toString())));
+      }
+    } finally {
+      if (mounted) setState(() => isLoading = false);
+    }
+  }
 
   Future<void> login() async {
     if (!_formKey.currentState!.validate()) return;
@@ -38,7 +87,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
       if (user == null || user.emailConfirmedAt == null) {
         await Supabase.instance.client.auth.signOut();
-        throw Exception("Plese verify your email before logging in");
+        throw Exception("Please verify your email before logging in");
       }
 
       if (mounted) {
@@ -64,6 +113,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   void dispose() {
+    _authSubscription.cancel();
     emailController.dispose();
     passwordController.dispose();
     super.dispose();
@@ -323,71 +373,39 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                       SizedBox(height: 10),
 
-                      // SizedBox(
-                      //   width: double.infinity,
-                      //   height: 58,
-                      //   child: ElevatedButton(
-                      //     onPressed: isLoading
-                      //         ? null
-                      //         : () async {
-                      //             try {
-                      //               setState(() => isLoading = true);
+                      SizedBox(
+                        width: double.infinity,
+                        height: 56,
+                        child: OutlinedButton(
+                          onPressed: (isLoading || _googleAuthInProgress)
+                              ? null
+                              : signInWithGoogle,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Image.asset(
+                                'assets/google.png',
+                                height: 24,
+                                width: 24,
+                                errorBuilder: (context, error, stackTrace) =>
+                                    const Icon(Icons.g_mobiledata, size: 30),
+                              ),
+                              const SizedBox(width: 12),
+                              const Text(
+                                'Continue with Google',
+                                style: TextStyle(
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: 15,
+                                ),
+                              ),
+                              const SizedBox(width: 12),
+                              const Icon(Icons.arrow_forward, size: 19),
+                            ],
+                          ),
+                        ),
+                      ),
 
-                      //               await authService.signInWithGoogle();
-
-                      //               if (!mounted) return;
-
-                      //               Navigator.pushReplacement(
-                      //                 context,
-                      //                 MaterialPageRoute(
-                      //                   builder: (_) => const AuthGate(),
-                      //                 ),
-                      //               );
-                      //             } catch (e) {
-                      //               if (!mounted) return;
-
-                      //               ScaffoldMessenger.of(context).showSnackBar(
-                      //                 SnackBar(content: Text(e.toString())),
-                      //               );
-                      //             } finally {
-                      //               if (mounted) {
-                      //                 setState(() => isLoading = false);
-                      //               }
-                      //             }
-                      //           },
-                      //     style: ElevatedButton.styleFrom(
-                      //       backgroundColor: Colors.white.withOpacity(.15),
-                      //       foregroundColor: Colors.black87,
-                      //       elevation: 0,
-                      //       shadowColor: Colors.transparent,
-                      //       shape: RoundedRectangleBorder(
-                      //         borderRadius: BorderRadius.circular(18),
-                      //         side: BorderSide(
-                      //           color: Colors.white.withOpacity(.45),
-                      //         ),
-                      //       ),
-                      //     ),
-                      //     child: Row(
-                      //       mainAxisAlignment: MainAxisAlignment.center,
-                      //       children: [
-                      //         Image.asset("assets/google.png", height: 26),
-
-                      //         const SizedBox(width: 14),
-
-                      //         const Text(
-                      //           "Continue with Google",
-                      //           style: TextStyle(
-                      //             fontWeight: FontWeight.w600,
-                      //             fontSize: 15,
-                      //             color: Color(0xff1E2B22),
-                      //           ),
-                      //         ),
-                      //       ],
-                      //     ),
-                      //   ),
-                      // ),
-
-                      // SizedBox(height: sh * 0.02),
+                      SizedBox(height: 10),
 
                       SizedBox(
                         width: double.infinity,
@@ -458,7 +476,6 @@ class _LoginScreenState extends State<LoginScreen> {
                                 text: "Don't have an account?",
                                 style: TextStyle(fontWeight: FontWeight.bold),
                               ),
-
                               WidgetSpan(
                                 alignment: PlaceholderAlignment.middle,
                                 child: GestureDetector(
@@ -470,25 +487,12 @@ class _LoginScreenState extends State<LoginScreen> {
                                       ),
                                     );
                                   },
-                                  child: Container(
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 14,
-                                      vertical: 6,
-                                    ),
-                                    decoration: BoxDecoration(
-                                      gradient: const LinearGradient(
-                                        colors: [
-                                          Color(0xff355C3B),
-                                          Color(0xff4F7A57),
-                                          Color(0xff1E4027),
-                                        ],
-                                      ),
-                                      borderRadius: BorderRadius.circular(20),
-                                    ),
-                                    child: const Text(
+                                  child: Padding(
+                                    padding: const EdgeInsets.only(left: 10),
+                                    child: Text(
                                       "Sign Up",
                                       style: TextStyle(
-                                        color: Colors.white,
+                                        color: Colors.blue,
                                         fontWeight: FontWeight.bold,
                                       ),
                                     ),

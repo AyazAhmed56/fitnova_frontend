@@ -44,6 +44,8 @@ dependencies:
   google_generative_ai: ^0.4.7
   http: ^1.6.0
   flutter_dotenv: ^6.0.1
+  google_fonts: ^8.2.1
+  flutter_svg: ^2.3.4
 
 dev_dependencies:
   flutter_test:
@@ -74,6 +76,9 @@ flutter:
     - assets/workout_background.png
     - assets/main_background.png
     - assets/logo.png
+    - assets/ws1.png
+    - assets/ws2.png
+    - assets/ws3.png
 
     #skin
     - assets/skin/male/dark.png

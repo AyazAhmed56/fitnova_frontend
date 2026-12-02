@@ -1,7 +1,12 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+
 class AuthService {
   final SupabaseClient _supabase = Supabase.instance.client;
+
+  // Must match the Android intent-filter and Supabase Redirect URLs entry.
+  static const String googleRedirectUrl =
+      'com.example.fitnova://login-callback/';
 
   Future<AuthResponse> signUp({
     required String email,
@@ -20,6 +25,15 @@ class AuthService {
     return await _supabase.auth.signInWithPassword(
       email: email.trim(),
       password: password.trim(),
+    );
+  }
+
+  /// Starts Google OAuth through Supabase.
+  /// The user returns to the app through [googleRedirectUrl].
+  Future<bool> signInWithGoogle() async {
+    return await _supabase.auth.signInWithOAuth(
+      OAuthProvider.google,
+      redirectTo: googleRedirectUrl,
     );
   }
 

@@ -1,5 +1,7 @@
+import 'dart:async';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:flutter/material.dart';
+import 'package:fitnova/auth_gate.dart';
 import '../../services/auth_service.dart';
 import 'login.dart';
 
@@ -22,6 +24,54 @@ class _SignupScreenState extends State<SignupScreen> {
   bool isLoading = false;
   bool obscurePassword = true;
   bool obscureConfirmPassword = true;
+  bool _googleAuthInProgress = false;
+  late final StreamSubscription<AuthState> _authSubscription;
+
+  @override
+  void initState() {
+    super.initState();
+    _authSubscription = authService.authStateChanges.listen((data) {
+      if (data.event == AuthChangeEvent.signedIn &&
+          _googleAuthInProgress &&
+          mounted) {
+        _googleAuthInProgress = false;
+        Navigator.of(context).pushAndRemoveUntil(
+          MaterialPageRoute(builder: (_) => const AuthGate()),
+          (route) => false,
+        );
+      }
+    });
+  }
+
+  Future<void> signInWithGoogle() async {
+    if (isLoading || _googleAuthInProgress) return;
+    setState(() {
+      isLoading = true;
+      _googleAuthInProgress = true;
+    });
+    try {
+      final launched = await authService.signInWithGoogle();
+      if (!launched) {
+        _googleAuthInProgress = false;
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('Could not open Google sign-in. Please try again.'),
+            ),
+          );
+        }
+      }
+    } catch (e) {
+      _googleAuthInProgress = false;
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(e.toString())));
+      }
+    } finally {
+      if (mounted) setState(() => isLoading = false);
+    }
+  }
 
   Future<void> signUp() async {
     if (!_formKey.currentState!.validate()) return;
@@ -69,6 +119,7 @@ class _SignupScreenState extends State<SignupScreen> {
 
   @override
   void dispose() {
+    _authSubscription.cancel();
     emailController.dispose();
     passwordController.dispose();
     confirmPasswordController.dispose();
@@ -375,76 +426,39 @@ class _SignupScreenState extends State<SignupScreen> {
 
                       const SizedBox(height: 20),
 
-                      // SizedBox(
-                      //   width: double.infinity,
-                      //   height: 55,
-                      //   child: ElevatedButton(
-                      //     onPressed: isLoading
-                      //         ? null
-                      //         : () async {
-                      //             try {
-                      //               setState(() {
-                      //                 isLoading = true;
-                      //               });
+                      SizedBox(
+                        width: double.infinity,
+                        height: 56,
+                        child: OutlinedButton(
+                          onPressed: (isLoading || _googleAuthInProgress)
+                              ? null
+                              : signInWithGoogle,
 
-                      //               await authService.signInWithGoogle();
-
-                      //               if (!mounted) return;
-
-                      //               Navigator.pushReplacement(
-                      //                 context,
-                      //                 MaterialPageRoute(
-                      //                   builder: (_) => const AuthGate(),
-                      //                 ),
-                      //               );
-                      //             } catch (e) {
-                      //               if (!mounted) return;
-
-                      //               ScaffoldMessenger.of(context).showSnackBar(
-                      //                 SnackBar(content: Text(e.toString())),
-                      //               );
-                      //             } finally {
-                      //               if (mounted) {
-                      //                 setState(() {
-                      //                   isLoading = false;
-                      //                 });
-                      //               }
-                      //             }
-                      //           },
-                      //     style: ElevatedButton.styleFrom(
-                      //       backgroundColor: Colors.white.withOpacity(.15),
-                      //       foregroundColor: Colors.black87,
-                      //       elevation: 0,
-                      //       shadowColor: Colors.transparent,
-                      //       shape: RoundedRectangleBorder(
-                      //         borderRadius: BorderRadius.circular(18),
-                      //         side: BorderSide(
-                      //           color: Colors.white.withOpacity(.45),
-                      //         ),
-                      //       ),
-                      //     ),
-                      //     child: Row(
-                      //       mainAxisAlignment: MainAxisAlignment.center,
-                      //       children: [
-                      //         Image.asset("assets/google.png", height: 26),
-
-                      //         const SizedBox(width: 14),
-
-                      //         const Text(
-                      //           "Continue with Google",
-                      //           style: TextStyle(
-                      //             fontWeight: FontWeight.w600,
-                      //             fontSize: 15,
-                      //             color: Color(0xff1E2B22),
-                      //           ),
-                      //         ),
-                      //       ],
-                      //     ),
-                      //   ),
-                      // ),
-
-                      // SizedBox(height: sh * 0.03),
-
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Image.asset(
+                                'assets/google.png',
+                                height: 24,
+                                width: 24,
+                                errorBuilder: (context, error, stackTrace) =>
+                                    const Icon(Icons.g_mobiledata, size: 30),
+                              ),
+                              const SizedBox(width: 12),
+                              const Text(
+                                'Continue with Google',
+                                style: TextStyle(
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: 15,
+                                ),
+                              ),
+                              const SizedBox(width: 12),
+                              const Icon(Icons.arrow_forward, size: 19),
+                            ],
+                          ),
+                        ),
+                      ),
+                      SizedBox(height: 10),
                       SizedBox(
                         width: double.infinity,
                         height: sh * 0.065,
@@ -526,25 +540,12 @@ class _SignupScreenState extends State<SignupScreen> {
                                       ),
                                     );
                                   },
-                                  child: Container(
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 14,
-                                      vertical: 6,
-                                    ),
-                                    decoration: BoxDecoration(
-                                      gradient: const LinearGradient(
-                                        colors: [
-                                          Color(0xff355C3B),
-                                          Color(0xff4F7A57),
-                                          Color(0xff1E4027),
-                                        ],
-                                      ),
-                                      borderRadius: BorderRadius.circular(20),
-                                    ),
-                                    child: const Text(
+                                  child: Padding(
+                                    padding: const EdgeInsets.only(left: 10),
+                                    child: Text(
                                       "Login",
                                       style: TextStyle(
-                                        color: Colors.white,
+                                        color: Colors.blue,
                                         fontWeight: FontWeight.bold,
                                       ),
                                     ),
