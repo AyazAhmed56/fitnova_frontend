@@ -3,8 +3,7 @@ import 'package:http/http.dart' as http;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class AiCoachService {
-  static const String baseUrl =
-      "https://fitnovabackend-production.up.railway.app";
+  static const String baseUrl = "https://fitnova-backend-6a7l.onrender.com";
 
   final SupabaseClient _supabase = Supabase.instance.client;
 
