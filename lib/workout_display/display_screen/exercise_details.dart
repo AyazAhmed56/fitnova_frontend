@@ -251,7 +251,7 @@ class ExerciseDetailsScreen extends StatelessWidget {
                             height: 30,
                             alignment: Alignment.center,
                             decoration: BoxDecoration(
-                              color: const Color(0xff7C4DFF).withOpacity(.25),
+                              color: const Color(0xFF245B47).withOpacity(.25),
                               borderRadius: BorderRadius.circular(10),
                             ),
                             child: Text(

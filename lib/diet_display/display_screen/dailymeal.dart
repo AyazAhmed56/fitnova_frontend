@@ -213,7 +213,7 @@ class _DailyMealState extends State<DailyMeal> {
 
   //     child: Column(
   //       children: [
-  //         Icon(icon, color: const Color(0xFF3A6F4B)),
+  //         Icon(icon, color: const Color(0xFF245B47)),
 
   //         const SizedBox(height: 8),
 
@@ -361,7 +361,7 @@ class _DailyMealState extends State<DailyMeal> {
                                 label: const Text("Generate New Plan"),
 
                                 style: ElevatedButton.styleFrom(
-                                  backgroundColor: const Color(0xFF3A6F4B),
+                                  backgroundColor: const Color(0xFF245B47),
                                   foregroundColor: Colors.white,
                                 ),
 
@@ -645,14 +645,14 @@ class _DailyMealState extends State<DailyMeal> {
                                                 shape: BoxShape.circle,
                                                 gradient: const LinearGradient(
                                                   colors: [
-                                                    Color(0xff355C3B),
-                                                    Color(0xff1E4027),
+                                                    Color(0xFF245B47),
+                                                    Color(0xFF174634),
                                                   ],
                                                 ),
                                                 boxShadow: [
                                                   BoxShadow(
                                                     color: const Color(
-                                                      0xff355C3B,
+                                                      0xFF245B47,
                                                     ).withOpacity(.35),
                                                     blurRadius: 15,
                                                   ),
@@ -684,7 +684,7 @@ class _DailyMealState extends State<DailyMeal> {
                                                             fontWeight:
                                                                 FontWeight.bold,
                                                             color: const Color(
-                                                              0xff1E4027,
+                                                              0xFF174634,
                                                             ),
                                                           ),
                                                         ),
@@ -700,7 +700,7 @@ class _DailyMealState extends State<DailyMeal> {
                                                             ),
                                                         decoration: BoxDecoration(
                                                           color: const Color(
-                                                            0xff355C3B,
+                                                            0xFF245B47,
                                                           ).withOpacity(.12),
                                                           borderRadius:
                                                               BorderRadius.circular(
@@ -711,7 +711,7 @@ class _DailyMealState extends State<DailyMeal> {
                                                           item["time"] ?? "",
                                                           style: TextStyle(
                                                             color: const Color(
-                                                              0xff355C3B,
+                                                              0xFF245B47,
                                                             ),
                                                             fontWeight:
                                                                 FontWeight.w600,
@@ -775,7 +775,7 @@ class _DailyMealState extends State<DailyMeal> {
                                                                       FontWeight
                                                                           .w600,
                                                                   color: Color(
-                                                                    0xff355C3B,
+                                                                    0xFF245B47,
                                                                   ),
                                                                 ),
                                                           ),
@@ -812,7 +812,7 @@ class _DailyMealState extends State<DailyMeal> {
                                                                       FontWeight
                                                                           .w600,
                                                                   color: Color(
-                                                                    0xff355C3B,
+                                                                    0xFF245B47,
                                                                   ),
                                                                 ),
                                                           ),

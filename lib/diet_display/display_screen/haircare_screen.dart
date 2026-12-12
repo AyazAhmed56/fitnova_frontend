@@ -66,7 +66,7 @@ class _HairCareScreenState extends State<HairCareScreen> {
                 decoration: const BoxDecoration(
                   shape: BoxShape.circle,
                   gradient: LinearGradient(
-                    colors: [Color(0xff355C3B), Color(0xff1E4027)],
+                    colors: [Color(0xFF245B47), Color(0xFF174634)],
                   ),
                 ),
                 child: Icon(icon, color: Colors.white),
@@ -424,7 +424,7 @@ class _HairCareScreenState extends State<HairCareScreen> {
                                         child: Text(
                                           "${entry.key + 1}",
                                           style: const TextStyle(
-                                            color: Color(0xff355C3B),
+                                            color: Color(0xFF245B47),
                                             fontWeight: FontWeight.bold,
                                             fontSize: 12,
                                           ),

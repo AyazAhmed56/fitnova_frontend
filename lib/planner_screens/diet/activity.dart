@@ -108,7 +108,7 @@ class _ActivityLevelState extends State<ActivityLevel> {
 
                               border: Border.all(
                                 color: selectedGoal == goal['title']
-                                    ? const Color(0xFF3A6F4B)
+                                    ? const Color(0xFF245B47)
                                     : Colors.grey.shade300,
                                 width: 1.3,
                               ),
@@ -153,7 +153,7 @@ class _ActivityLevelState extends State<ActivityLevel> {
                                 Radio<String>(
                                   value: goal['title'],
                                   groupValue: selectedGoal,
-                                  activeColor: const Color(0xFF3A6F4B),
+                                  activeColor: const Color(0xFF245B47),
                                   onChanged: (value) {
                                     setState(() {
                                       selectedGoal = value!;
@@ -176,7 +176,7 @@ class _ActivityLevelState extends State<ActivityLevel> {
 
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF3A6F4B),
+                        backgroundColor: const Color(0xFF245B47),
 
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(sw * 0.03),

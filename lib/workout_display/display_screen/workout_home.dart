@@ -11,7 +11,6 @@ import 'package:fitnova/workout_display/display_screen/workout_progress.dart';
 import 'package:fitnova/workout_display/display_screen/workout_search.dart';
 import 'package:fitnova/workout_display/display_screen/today_workout_plan.dart';
 import 'package:flutter/material.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 import '../models/workout_day_model.dart';
 import '../models/workout_plan_model.dart';
 import '../services/workout_repository.dart';
@@ -387,7 +386,7 @@ class _WorkoutHomeState extends State<WorkoutHome> {
               MaterialPageRoute(builder: (_) => const AiCoachScreen()),
             );
           },
-          child: const Icon(Icons.smart_toy, color: Color(0xff1E4027)),
+          child: const Icon(Icons.smart_toy, color: Color(0xFF174634)),
         ),
       ),
     );

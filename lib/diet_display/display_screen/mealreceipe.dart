@@ -89,7 +89,7 @@ class _MealRecipeScreenState extends State<MealRecipeScreen> {
                 decoration: const BoxDecoration(
                   shape: BoxShape.circle,
                   gradient: LinearGradient(
-                    colors: [Color(0xff355C3B), Color(0xff1E4027)],
+                    colors: [Color(0xFF245B47), Color(0xFF174634)],
                   ),
                 ),
                 child: Icon(icon, color: Colors.white),
@@ -185,7 +185,7 @@ class _MealRecipeScreenState extends State<MealRecipeScreen> {
                             child: Icon(
                               getIcon(type),
                               size: sw * 0.09,
-                              color: const Color(0xFF3A6F4B),
+                              color: const Color(0xFF245B47),
                             ),
                           ),
 
@@ -255,7 +255,7 @@ class _MealRecipeScreenState extends State<MealRecipeScreen> {
                                 Icons.water_drop,
                                 "Fat",
                                 fat,
-                                Colors.purple,
+                                Colors.teal,
                                 sw,
                               ),
                             ],
@@ -348,7 +348,7 @@ class _MealRecipeScreenState extends State<MealRecipeScreen> {
                                       child: Text(
                                         "${index + 1}",
                                         style: const TextStyle(
-                                          color: Color(0xff355C3B),
+                                          color: Color(0xFF245B47),
                                         ),
                                       ),
                                     ),
@@ -427,8 +427,8 @@ class _MealRecipeScreenState extends State<MealRecipeScreen> {
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
               colors: [
-                const Color(0xff355C3B).withOpacity(.22),
-                const Color(0xff1E4027).withOpacity(.10),
+                const Color(0xFF245B47).withOpacity(.22),
+                const Color(0xFF174634).withOpacity(.10),
               ],
             ),
             border: Border.all(
@@ -457,11 +457,11 @@ class _MealRecipeScreenState extends State<MealRecipeScreen> {
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     gradient: const LinearGradient(
-                      colors: [Color(0xff355C3B), Color(0xff1E4027)],
+                      colors: [Color(0xFF245B47), Color(0xFF174634)],
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: const Color(0xff355C3B).withOpacity(.35),
+                        color: const Color(0xFF245B47).withOpacity(.35),
                         blurRadius: 12,
                       ),
                     ],
@@ -481,7 +481,7 @@ class _MealRecipeScreenState extends State<MealRecipeScreen> {
                     style: TextStyle(
                       fontWeight: FontWeight.bold,
                       fontSize: sw * .035,
-                      color: const Color(0xff1E4027),
+                      color: const Color(0xFF174634),
                     ),
                   ),
                 ),

@@ -133,7 +133,7 @@ class _StrengthPowerDetailsState extends State<StrengthPowerDetails> {
                     Center(
                       child: Icon(
                         Icons.fitness_center,
-                        color: const Color(0xFF3A6F4B),
+                        color: const Color(0xFF245B47),
                         size: sw * .16,
                       ),
                     ),
@@ -335,7 +335,7 @@ class _StrengthPowerDetailsState extends State<StrengthPowerDetails> {
                       height: sh * .065,
                       child: ElevatedButton(
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF3A6F4B),
+                          backgroundColor: const Color(0xFF245B47),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(sw * .03),
                           ),

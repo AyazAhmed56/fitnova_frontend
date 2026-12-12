@@ -854,7 +854,6 @@ class WorkoutAIService {
 
       // The alias itself must actually exist in the
       // current Supabase catalog.
-      returnCandidate:
       if (candidateNormalized.isNotEmpty) {
         return candidateNormalized;
       }

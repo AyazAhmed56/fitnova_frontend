@@ -23,7 +23,7 @@ class _BodyProfileScreenState extends State<BodyProfileScreen> {
   String bodyGoal = "";
   String fitnessLevel = "";
 
-  final Color primary = const Color(0xFF3A6F4B);
+  final Color primary = const Color(0xFF245B47);
   final Color lightGreen = const Color(0xFFEAF4ED);
 
   final List<String> bodyTypes = [

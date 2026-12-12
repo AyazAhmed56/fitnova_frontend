@@ -488,7 +488,7 @@ class _MyGoalsScreenState extends State<MyGoalsScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Goals updated successfully.'),
-          backgroundColor: Color(0xFF3A6F4B),
+          backgroundColor: Color(0xFF245B47),
         ),
       );
 
@@ -719,7 +719,7 @@ class _MyGoalsScreenState extends State<MyGoalsScreen> {
           style: const TextStyle(
             fontSize: 17,
             fontWeight: FontWeight.bold,
-            color: Color(0xFF24583A),
+            color: Color(0xFF245B47),
           ),
         ),
       ),
@@ -799,7 +799,7 @@ class _MyGoalsScreenState extends State<MyGoalsScreen> {
               label: Text(item),
               selected: isSelected,
               selectedColor: const Color(0xFFCFE8D7),
-              checkmarkColor: const Color(0xFF24583A),
+              checkmarkColor: const Color(0xFF245B47),
               onSelected: (value) {
                 setState(() {
                   if (value) {
@@ -1044,7 +1044,7 @@ class _MyGoalsScreenState extends State<MyGoalsScreen> {
                 child: ElevatedButton(
                   onPressed: isSaving ? null : updateGoal,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF3A6F4B),
+                    backgroundColor: const Color(0xFF245B47),
                     foregroundColor: Colors.white,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16),

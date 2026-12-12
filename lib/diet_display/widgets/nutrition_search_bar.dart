@@ -140,7 +140,7 @@ class _NutritionSearchBarState
                 const Icon(
               Icons.search_rounded,
               size: 19,
-              color: Color(0xff315C3C),
+              color: Color(0xFF245B47),
             ),
 
             suffixIcon:
@@ -163,7 +163,7 @@ class _NutritionSearchBarState
                     size: 18,
                   ),
                   color:
-                      const Color(0xff315C3C),
+                      const Color(0xFF245B47),
                 );
               },
             ),
@@ -322,7 +322,7 @@ class _NutritionSearchBarState
                             .restaurant_rounded,
                         size: 16,
                         color:
-                            Color(0xff075D27),
+                            Color(0xFF245B47),
                       ),
                     ),
 
@@ -335,7 +335,7 @@ class _NutritionSearchBarState
                         fontWeight:
                             FontWeight.w600,
                         color:
-                            Color(0xff24382A),
+                            Color(0xFF234536),
                       ),
                     ),
 

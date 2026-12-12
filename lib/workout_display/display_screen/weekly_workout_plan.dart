@@ -35,7 +35,7 @@ class _WeeklyWorkoutPlanState extends State<WeeklyWorkoutPlan> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF7F3EF),
+      backgroundColor: const Color(0xFFF7F9F5),
 
       appBar: AppBar(
         title: const Text(
@@ -177,7 +177,7 @@ class _SummaryCard extends StatelessWidget {
         gradient: const LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFF7C6253), Color(0xFFB79B87)],
+          colors: [Color(0xFF245B47), Color(0xFF789486)],
         ),
       ),
 
@@ -304,13 +304,13 @@ class _DayCard extends StatelessWidget {
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(16),
                   color: isRest
-                      ? const Color(0xFFE6DED7)
-                      : const Color(0xFFD8C4B5),
+                      ? const Color(0xFFE3EAE2)
+                      : const Color(0xFFC9D8CC),
                 ),
 
                 child: Icon(
                   isRest ? Icons.self_improvement : Icons.fitness_center,
-                  color: const Color(0xFF5E493D),
+                  color: const Color(0xFF385D4B),
                 ),
               ),
 

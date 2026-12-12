@@ -118,7 +118,7 @@ class _DietPreferenceState extends State<DietPreference> {
 
                                 border: Border.all(
                                   color: isSelected
-                                      ? const Color(0xFF3A6F4B)
+                                      ? const Color(0xFF245B47)
                                       : Colors.grey.shade300,
                                   width: 1.5,
                                 ),
@@ -148,7 +148,7 @@ class _DietPreferenceState extends State<DietPreference> {
                                     Icon(
                                       Icons.check_circle,
                                       size: sw * 0.045,
-                                      color: const Color(0xFF3A6F4B),
+                                      color: const Color(0xFF245B47),
                                     ),
                                 ],
                               ),
@@ -233,7 +233,7 @@ class _DietPreferenceState extends State<DietPreference> {
 
                         child: ElevatedButton(
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF3A6F4B),
+                            backgroundColor: const Color(0xFF245B47),
 
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(sw * 0.03),

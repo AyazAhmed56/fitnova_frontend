@@ -393,8 +393,8 @@ class _ShoppingListState extends State<ShoppingList> {
                                             shape: BoxShape.circle,
                                             gradient: LinearGradient(
                                               colors: [
-                                                Color(0xff355C3B),
-                                                Color(0xff1E4027),
+                                                Color(0xFF245B47),
+                                                Color(0xFF174634),
                                               ],
                                             ),
                                           ),
@@ -409,7 +409,7 @@ class _ShoppingListState extends State<ShoppingList> {
                                           style: TextStyle(
                                             fontSize: sw * .04,
                                             fontWeight: FontWeight.bold,
-                                            color: const Color(0xff1E4027),
+                                            color: const Color(0xFF174634),
                                           ),
                                         ),
 
@@ -420,7 +420,7 @@ class _ShoppingListState extends State<ShoppingList> {
                                           ),
                                           decoration: BoxDecoration(
                                             color: const Color(
-                                              0xff355C3B,
+                                              0xFF245B47,
                                             ).withOpacity(.12),
                                             borderRadius: BorderRadius.circular(
                                               20,
@@ -429,7 +429,7 @@ class _ShoppingListState extends State<ShoppingList> {
                                           child: Text(
                                             "${items.length}",
                                             style: const TextStyle(
-                                              color: Color(0xff355C3B),
+                                              color: Color(0xFF245B47),
                                               fontWeight: FontWeight.bold,
                                             ),
                                           ),
@@ -445,7 +445,7 @@ class _ShoppingListState extends State<ShoppingList> {
                                                 const Icon(
                                                   Icons.check_circle,
                                                   size: 18,
-                                                  color: Color(0xff355C3B),
+                                                  color: Color(0xFF245B47),
                                                 ),
                                                 const SizedBox(width: 12),
                                                 Expanded(

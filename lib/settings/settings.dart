@@ -22,7 +22,7 @@ class Settings extends StatefulWidget {
 }
 
 class _SettingsState extends State<Settings> {
-  final Color primary = const Color(0xFF3A6F4B);
+  final Color primary = const Color(0xFF245B47);
   final Color background = const Color(0xFFF5F8F6);
 
   bool generatingBoth = false;
@@ -419,7 +419,7 @@ class _SettingsState extends State<Settings> {
                             padding: const EdgeInsets.all(16),
                             decoration: BoxDecoration(
                               gradient: LinearGradient(
-                                colors: [primary, const Color(0xFF2E5D3E)],
+                                colors: [primary, const Color(0xFF245B47)],
                               ),
                               borderRadius: BorderRadius.circular(20),
                             ),

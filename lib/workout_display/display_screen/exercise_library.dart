@@ -281,7 +281,7 @@ class _ExerciseLibraryScreenState extends State<ExerciseLibraryScreen> {
                         width: 52,
                         height: 52,
                         decoration: BoxDecoration(
-                          color: const Color(0xff7C4DFF).withOpacity(.18),
+                          color: const Color(0xFF245B47).withOpacity(.18),
                           borderRadius: BorderRadius.circular(16),
                         ),
                         child: const Icon(
@@ -382,7 +382,7 @@ class _ExerciseLibraryScreenState extends State<ExerciseLibraryScreen> {
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(18),
                       borderSide: const BorderSide(
-                        color: Color(0xff7C4DFF),
+                        color: Color(0xFF245B47),
                         width: 1.5,
                       ),
                     ),
@@ -515,9 +515,9 @@ class _ExerciseLibraryScreenState extends State<ExerciseLibraryScreen> {
           ),
 
           style: ElevatedButton.styleFrom(
-            backgroundColor: const Color(0xff7C4DFF),
+            backgroundColor: const Color(0xFF245B47),
             foregroundColor: Colors.white,
-            disabledBackgroundColor: const Color(0xff7C4DFF).withOpacity(.55),
+            disabledBackgroundColor: const Color(0xFF245B47).withOpacity(.55),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(18),
             ),
@@ -758,7 +758,7 @@ class _CatalogExerciseCard extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 6),
                 decoration: BoxDecoration(
-                  color: const Color(0xff7C4DFF).withOpacity(.25),
+                  color: const Color(0xFF245B47).withOpacity(.25),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(

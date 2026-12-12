@@ -6,9 +6,9 @@
 
 //   @override
 //   Widget build(BuildContext context) {
-//     const Color primaryGreen = Color(0xFF355C3B);
+//     const Color primaryGreen = Color(0xFF245B47);
 //     const Color secondaryGreen = Color(0xFF4F7A57);
-//     const Color darkGreen = Color(0xFF1E4027);
+//     const Color darkGreen = Color(0xFF174634);
 
 //     const Color headingColor = Color(0xFF1E2B22);
 //     const Color subtitleColor = Color(0xFF5F6C63);
@@ -172,7 +172,7 @@ class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
   static const Color sage = Color(0xFFE8F0E5);
-  static const Color forest = Color(0xFF245844);
+  static const Color forest = Color(0xFF245B47);
   static const Color gold = Color(0xFFEBC579);
 
   @override

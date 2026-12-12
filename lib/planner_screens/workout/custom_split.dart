@@ -10,7 +10,7 @@ class CustomSplitScreen extends StatefulWidget {
 }
 
 class _CustomSplitScreenState extends State<CustomSplitScreen> {
-  static const Color primaryColor = Color(0xFF3A6F4B);
+  static const Color primaryColor = Color(0xFF245B47);
 
   final List<String> days = const [
     'Monday',

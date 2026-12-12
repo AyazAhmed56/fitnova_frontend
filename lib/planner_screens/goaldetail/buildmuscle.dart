@@ -97,7 +97,7 @@ class _BuildMuscleDetailsState extends State<BuildMuscleDetails> {
                       child: Icon(
                         Icons.fitness_center,
                         size: sw * 0.16,
-                        color: const Color(0xFF3A6F4B),
+                        color: const Color(0xFF245B47),
                       ),
                     ),
 
@@ -304,7 +304,7 @@ class _BuildMuscleDetailsState extends State<BuildMuscleDetails> {
                       height: sh * 0.065,
                       child: ElevatedButton(
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF3A6F4B),
+                          backgroundColor: const Color(0xFF245B47),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(sw * 0.03),
                           ),

@@ -8,7 +8,7 @@ import 'signup.dart';
 class SignInScreen extends StatelessWidget {
   const SignInScreen({super.key});
 
-  static const Color forest = Color(0xFF245844);
+  static const Color forest = Color(0xFF245B47);
   static const Color white = Color(0xFFFFFFFF);
 
   @override

@@ -24,8 +24,8 @@ class _MacroNutritionPageState extends State<MacroNutritionPage> {
 
   String? _error;
 
-  static const Color darkGreen = Color(0xff063D1B);
-  static const Color primaryGreen = Color(0xff075D27);
+  static const Color darkGreen = Color(0xFF174634);
+  static const Color primaryGreen = Color(0xFF245B47);
 
   @override
   void initState() {
@@ -118,7 +118,7 @@ class _MacroNutritionPageState extends State<MacroNutritionPage> {
               icon: const Icon(
                 Icons.arrow_back_ios_new_rounded,
                 size: 19,
-                color: Color(0xff1E3424),
+                color: Color(0xFF234536),
               ),
             ),
 
@@ -127,7 +127,7 @@ class _MacroNutritionPageState extends State<MacroNutritionPage> {
               style: TextStyle(
                 fontSize: 19,
                 fontWeight: FontWeight.w700,
-                color: Color(0xff17351F),
+                color: Color(0xFF234536),
               ),
             ),
           ),
@@ -248,7 +248,7 @@ class _MacroNutritionPageState extends State<MacroNutritionPage> {
               prefixIcon: const Icon(
                 Icons.search_rounded,
                 size: 20,
-                color: Color(0xff305C3B),
+                color: Color(0xFF245B47),
               ),
 
               suffixIcon: IconButton(
@@ -310,7 +310,7 @@ class _ResultView extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 21,
                   fontWeight: FontWeight.w800,
-                  color: Color(0xff17351F),
+                  color: Color(0xFF234536),
                 ),
               ),
             ),
@@ -332,7 +332,7 @@ class _ResultView extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w800,
-                  color: Color(0xff063D1B),
+                  color: Color(0xFF174634),
                 ),
               ),
             ),
@@ -354,7 +354,7 @@ class _ResultView extends StatelessWidget {
         // ============================================================
         const Row(
           children: [
-            Icon(Icons.restaurant_rounded, size: 18, color: Color(0xff075D27)),
+            Icon(Icons.restaurant_rounded, size: 18, color: Color(0xFF245B47)),
 
             SizedBox(width: 7),
 
@@ -363,7 +363,7 @@ class _ResultView extends StatelessWidget {
               style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w800,
-                color: Color(0xff214A2D),
+                color: Color(0xFF174634),
               ),
             ),
           ],
@@ -448,7 +448,7 @@ class _FoodCard extends StatelessWidget {
                 fontSize: 15,
                 height: 1.25,
                 fontWeight: FontWeight.w700,
-                color: Color(0xff18291D),
+                color: Color(0xFF234536),
               ),
             ),
 
@@ -576,8 +576,8 @@ class _NutritionValue extends StatelessWidget {
             fontWeight: FontWeight.w800,
 
             color: highlighted
-                ? const Color(0xff075D27)
-                : const Color(0xff1B251D),
+                ? const Color(0xFF245B47)
+                : const Color(0xFF234536),
           ),
         ),
 
@@ -629,7 +629,7 @@ class _Chip extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
 
         children: [
-          Icon(icon, size: 11, color: const Color(0xff42684A)),
+          Icon(icon, size: 11, color: const Color(0xFF245B47)),
 
           const SizedBox(width: 4),
 
@@ -685,7 +685,7 @@ class _LoadingState extends StatelessWidget {
 
                 child: CircularProgressIndicator(
                   strokeWidth: 3,
-                  color: Color(0xff075D27),
+                  color: Color(0xFF245B47),
                 ),
               ),
             ),
@@ -788,7 +788,7 @@ class _ErrorState extends StatelessWidget {
                     label: const Text("Try Again"),
 
                     style: FilledButton.styleFrom(
-                      backgroundColor: const Color(0xff075D27),
+                      backgroundColor: const Color(0xFF245B47),
 
                       foregroundColor: Colors.white,
 
@@ -840,7 +840,7 @@ class _EmptyState extends StatelessWidget {
               child: const Icon(
                 Icons.search_off_rounded,
                 size: 30,
-                color: Color(0xff52715A),
+                color: Color(0xFF245B47),
               ),
             ),
 
@@ -851,7 +851,7 @@ class _EmptyState extends StatelessWidget {
               style: TextStyle(
                 fontSize: 17,
                 fontWeight: FontWeight.w700,
-                color: Color(0xff24392A),
+                color: Color(0xFF234536),
               ),
             ),
 

@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../utils/plain_text.dart';
 import 'ai_coach_service.dart';
 
 class AiCoachScreen extends StatefulWidget {
@@ -33,7 +34,7 @@ class _AiCoachScreenState extends State<AiCoachScreen> {
   String? _currentChatId;
 
   // Current selected chat theme color
-  Color _currentChatColor = const Color(0xff7652e8);
+  Color _currentChatColor = const Color(0xFF245B47);
 
   bool _isLoading = false;
   bool _isLoadingChats = true;
@@ -79,7 +80,7 @@ class _AiCoachScreenState extends State<AiCoachScreen> {
     setState(() {
       _currentChatId = null;
       _messages = [];
-      _currentChatColor = const Color(0xff7652e8);
+      _currentChatColor = const Color(0xFF245B47);
     });
   }
 
@@ -123,7 +124,7 @@ class _AiCoachScreenState extends State<AiCoachScreen> {
     setState(() {
       _currentChatId = null;
       _messages = [];
-      _currentChatColor = const Color(0xff7652e8);
+      _currentChatColor = const Color(0xFF245B47);
     });
 
     _scrollToBottom();
@@ -208,7 +209,7 @@ class _AiCoachScreenState extends State<AiCoachScreen> {
 
         chatId = chat["id"]?.toString();
 
-        if (chatId == null || chatId!.isEmpty) {
+        if (chatId == null || chatId.isEmpty) {
           throw Exception("Chat ID was not created");
         }
 
@@ -255,7 +256,7 @@ class _AiCoachScreenState extends State<AiCoachScreen> {
       // ----------------------------------------------------------
 
       await _aiCoachService.saveMessage(
-        chatId: chatId!,
+        chatId: chatId,
         sender: "user",
         message: message,
       );
@@ -300,7 +301,7 @@ class _AiCoachScreenState extends State<AiCoachScreen> {
       // ----------------------------------------------------------
 
       await _aiCoachService.saveMessage(
-        chatId: chatId!,
+        chatId: chatId,
         sender: "ai",
         message: response,
       );
@@ -419,14 +420,14 @@ class _AiCoachScreenState extends State<AiCoachScreen> {
 
   Future<void> _changeChatColor(Map<String, dynamic> chat) async {
     final colors = [
-      const Color(0xff7652e8),
+      const Color(0xFF245B47),
       const Color(0xff2563eb),
       const Color(0xff059669),
       const Color(0xffea580c),
       const Color(0xffdb2777),
       const Color(0xff0891b2),
-      const Color(0xff4f46e5),
-      const Color(0xff7c3aed),
+      const Color(0xFF245B47),
+      const Color(0xFF245B47),
     ];
 
     final selectedColor = await showModalBottomSheet<Color>(
@@ -813,10 +814,10 @@ class _AiCoachScreenState extends State<AiCoachScreen> {
               ),
 
               child: Text(
-                message,
+                isUser ? message : toPlainText(message),
 
                 style: TextStyle(
-                  color: isUser ? Colors.white : const Color(0xff202033),
+                  color: isUser ? Colors.white : const Color(0xFF234536),
 
                   fontSize: 15,
 
@@ -855,7 +856,7 @@ class _AiCoachScreenState extends State<AiCoachScreen> {
                   colors: [
                     _currentChatColor,
                     _currentChatColor.withOpacity(0.65),
-                    const Color(0xff5ed9d2),
+                    const Color(0xFF9CC5AE),
                   ],
                 ),
 
@@ -1072,7 +1073,7 @@ class _AiCoachScreenState extends State<AiCoachScreen> {
                 end: Alignment.bottomRight,
                 colors: [
                   Colors.white.withOpacity(0.78),
-                  const Color(0xffe9ddff).withOpacity(0.70),
+                  const Color(0xFFE8F0E5).withOpacity(0.70),
                   const Color(0xffdff7ff).withOpacity(0.65),
                 ],
               ),
@@ -1537,17 +1538,21 @@ class _AiCoachScreenState extends State<AiCoachScreen> {
   // CHAT COLOR
   // ============================================================
 
+  // Chats saved with the old purple default follow the app theme.
+  Color _themedColor(int value) =>
+      Color(value == 0xFF7652E8 ? 0xFF245B47 : value);
+
   Color _getChatColor(Map<String, dynamic> chat) {
     final value = chat["color"];
 
     // Default color
     if (value == null) {
-      return const Color(0xff7652e8);
+      return const Color(0xFF245B47);
     }
 
     // Supabase integer
     if (value is int) {
-      return Color(value);
+      return _themedColor(value);
     }
 
     // Supabase may return number as String
@@ -1555,11 +1560,11 @@ class _AiCoachScreenState extends State<AiCoachScreen> {
       final parsed = int.tryParse(value);
 
       if (parsed != null) {
-        return Color(parsed);
+        return _themedColor(parsed);
       }
     }
 
-    return const Color(0xff7652e8);
+    return const Color(0xFF245B47);
   }
 
   // ============================================================

@@ -1,30 +1,30 @@
 import 'package:flutter/material.dart';
 
 /// ---------------------------------------------------------------------
-/// Warm Mocha / Latte palette
+/// Forest / sage palette (matches login and signup)
 /// Shared design tokens for the entire Workout module so every screen
 /// stays visually consistent.
 /// ---------------------------------------------------------------------
 class WorkoutColors {
   WorkoutColors._();
 
-  static const Color background = Color(0xFFF8F3EF); // Soft Ivory
-  static const Color secondaryBackground = Color(0xFFEFE5DE); // Warm Beige
+  static const Color background = Color(0xFFF7F9F5);
+  static const Color secondaryBackground = Color(0xFFE8F0E5);
   static const Color cardBackground = Color(0xFFFFFFFF); // Pure White
 
-  static const Color primaryGradientStart = Color(0xFFC99A8D); // Dusty Mocha
-  static const Color primaryGradientEnd = Color(0xFFA87567); // Cocoa Brown
+  static const Color primaryGradientStart = Color(0xFF4F7A57);
+  static const Color primaryGradientEnd = Color(0xFF245B47);
 
-  static const Color buttonGradientStart = Color(0xFFC28F81); // Light Coffee
-  static const Color buttonGradientEnd = Color(0xFF9E6E61); // Deep Mocha
+  static const Color buttonGradientStart = Color(0xFF2F6E56);
+  static const Color buttonGradientEnd = Color(0xFF174634);
 
-  static const Color border = Color(0xFFD8C4BA); // Soft Beige
+  static const Color border = Color(0xFFE3EAE2);
 
-  static const Color primaryText = Color(0xFF3A312D); // Charcoal Brown
-  static const Color secondaryText = Color(0xFF7D6D66); // Warm Gray
+  static const Color primaryText = Color(0xFF234536);
+  static const Color secondaryText = Color(0xFF65766C);
 
-  static const Color icon = Color(0xFFA87567); // Mocha Brown
-  static const Color accent = Color(0xFFB98777); // Coffee Bronze
+  static const Color icon = Color(0xFF245B47);
+  static const Color accent = Color(0xFF4F7A57);
 
   static const Color shadow = Color(0x14000000); // 8% opacity black
 }
@@ -80,7 +80,7 @@ List<BoxShadow> workoutCardShadow({double blur = 22, double dy = 10}) => [
   ),
 ];
 
-/// A reusable hero banner: gym-equipment background image + mocha gradient
+/// A reusable hero banner: gym-equipment background image + green gradient
 /// wash + arbitrary foreground content. Used at the top of every screen so
 /// the whole module feels cohesive.
 class WorkoutHeroBanner extends StatelessWidget {

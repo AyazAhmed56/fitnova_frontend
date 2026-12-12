@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 
@@ -33,7 +34,8 @@ class AuthService {
   Future<bool> signInWithGoogle() async {
     return await _supabase.auth.signInWithOAuth(
       OAuthProvider.google,
-      redirectTo: googleRedirectUrl,
+      // A browser cannot open the app's custom scheme, so return to the site.
+      redirectTo: kIsWeb ? Uri.base.origin : googleRedirectUrl,
     );
   }
 

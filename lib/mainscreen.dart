@@ -49,7 +49,7 @@ class _MainScreenState extends State<MainScreen> {
 
               type: BottomNavigationBarType.fixed,
 
-              selectedItemColor: const Color(0xFF3A6F4B),
+              selectedItemColor: const Color(0xFF245B47),
               unselectedItemColor: Colors.grey,
 
               selectedFontSize: sw * 0.032,

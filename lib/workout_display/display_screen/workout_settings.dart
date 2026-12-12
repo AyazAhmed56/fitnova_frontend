@@ -54,7 +54,7 @@ class _WorkoutSettingsScreenState extends State<WorkoutSettingsScreen> {
               padding: const EdgeInsets.all(22),
               decoration: BoxDecoration(
                 gradient: LinearGradient(
-                  colors: [Colors.indigo, Colors.indigo.shade300],
+                  colors: [Colors.teal, Colors.teal.shade300],
                 ),
                 borderRadius: BorderRadius.circular(24),
               ),

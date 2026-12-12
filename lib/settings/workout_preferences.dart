@@ -82,7 +82,7 @@ class _WorkoutPreferencesScreenState extends State<WorkoutPreferencesScreen> {
 
   final Map<String, TextEditingController> customSplitControllers = {};
 
-  final Color primary = const Color(0xFF3A6F4B);
+  final Color primary = const Color(0xFF245B47);
   final Color lightGreen = const Color(0xFFEAF4ED);
 
   @override

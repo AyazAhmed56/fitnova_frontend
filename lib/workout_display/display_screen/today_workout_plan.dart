@@ -85,7 +85,7 @@ class _TodayWorkoutPlanState extends State<TodayWorkoutPlan> {
     final today = _getTodayName();
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF7F3EF),
+      backgroundColor: const Color(0xFFF7F9F5),
 
       // ========================================================================
       // APP BAR
@@ -181,7 +181,7 @@ class _TodayWorkoutPlanState extends State<TodayWorkoutPlan> {
                   const Icon(
                     Icons.calendar_today_outlined,
                     size: 60,
-                    color: Color(0xFF7C6253),
+                    color: Color(0xFF245B47),
                   ),
 
                   const SizedBox(height: 18),
@@ -290,7 +290,7 @@ class _TodayWorkoutPlanState extends State<TodayWorkoutPlan> {
                       ),
 
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF7C6253),
+                        backgroundColor: const Color(0xFF245B47),
                         foregroundColor: Colors.white,
 
                         elevation: 0,
@@ -344,7 +344,7 @@ class _TodayHeaderCard extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
 
-          colors: [Color(0xFF7C6253), Color(0xFFB79B87)],
+          colors: [Color(0xFF245B47), Color(0xFF789486)],
         ),
       ),
 
@@ -581,7 +581,7 @@ class _ExercisePreviewCard extends StatelessWidget {
               alignment: Alignment.center,
 
               decoration: BoxDecoration(
-                color: const Color(0xFFE7D9CF),
+                color: const Color(0xFFE3EAE2),
                 borderRadius: BorderRadius.circular(12),
               ),
 
@@ -590,7 +590,7 @@ class _ExercisePreviewCard extends StatelessWidget {
 
                 style: const TextStyle(
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF6A5144),
+                  color: Color(0xFF174634),
                 ),
               ),
             ),
@@ -664,7 +664,7 @@ class _RestDayCard extends StatelessWidget {
 
         borderRadius: BorderRadius.circular(22),
 
-        border: Border.all(color: const Color(0xFFE3D9D1)),
+        border: Border.all(color: const Color(0xFFE3EAE2)),
       ),
 
       child: Column(
@@ -674,13 +674,13 @@ class _RestDayCard extends StatelessWidget {
             height: 70,
 
             decoration: BoxDecoration(
-              color: const Color(0xFFE8DED7),
+              color: const Color(0xFFE3EAE2),
               borderRadius: BorderRadius.circular(22),
             ),
 
             child: const Icon(
               Icons.self_improvement,
-              color: Color(0xFF6A5144),
+              color: Color(0xFF174634),
               size: 36,
             ),
           ),

@@ -68,7 +68,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   bool isSaving = false;
   UserProfileModel? profile;
 
-  final Color primary = const Color(0xFF3A6F4B);
+  final Color primary = const Color(0xFF245B47);
   final Color background = const Color(0xFFF5F8F6);
 
   @override

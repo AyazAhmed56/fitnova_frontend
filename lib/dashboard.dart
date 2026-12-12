@@ -40,7 +40,7 @@ class _DashboardState extends State<Dashboard> {
   static const Color _sage = Color(0xFFE8F0E5);
   static const Color _green = Color(0xFF245B47);
   static const Color _darkGreen = Color(0xFF174634);
-  static const Color _text = Color(0xFF243D32);
+  static const Color _text = Color(0xFF234536);
   static const Color _muted = Color(0xFF718078);
 
   Future<UserProfileModel?> _loadProfile() async {

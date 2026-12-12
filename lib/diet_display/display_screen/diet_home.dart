@@ -21,9 +21,9 @@ class DietHome extends StatefulWidget {
 }
 
 class _DietHomeState extends State<DietHome> {
-  static const Color darkGreen = Color(0xff063D1B);
-  static const Color primaryGreen = Color(0xff075A25);
-  static const Color textGreen = Color(0xff214A2D);
+  static const Color darkGreen = Color(0xFF174634);
+  static const Color primaryGreen = Color(0xFF174634);
+  static const Color textGreen = Color(0xFF174634);
 
   final SupabaseService _supabase = SupabaseService();
 
@@ -113,7 +113,7 @@ class _DietHomeState extends State<DietHome> {
               style: TextStyle(
                 fontSize: 21,
                 fontWeight: FontWeight.w700,
-                color: Color(0xff14361E),
+                color: Color(0xFF174634),
               ),
             ),
           ),
@@ -137,7 +137,7 @@ class _DietHomeState extends State<DietHome> {
             },
             child: const Icon(
               Icons.smart_toy_rounded,
-              color: Color(0xff1E4027),
+              color: Color(0xFF174634),
             ),
           ),
         ),
@@ -478,7 +478,7 @@ class _DietHomeState extends State<DietHome> {
                             text: remainingTime,
 
                             style: const TextStyle(
-                              color: Color(0xff4E7A42),
+                              color: Color(0xFF245B47),
                               fontWeight: FontWeight.w700,
                             ),
                           ),
@@ -627,8 +627,8 @@ class _DietHomeState extends State<DietHome> {
             Expanded(
               child: LargeStatCard(
                 icon: Icons.nightlight_round,
-                iconColor: const Color(0xff5A5FCB),
-                backgroundColor: const Color(0xfff0f1ff),
+                iconColor: const Color(0xFF245B47),
+                backgroundColor: const Color(0xFFF7F9F5),
                 value: "${dailyTarget["sleep"]}",
                 unit: "hrs",
                 title: "Sleep",
@@ -708,7 +708,7 @@ class _DietHomeState extends State<DietHome> {
                   label: const Text("Generate New Meal"),
 
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF3A6F4B),
+                    backgroundColor: const Color(0xFF245B47),
                     foregroundColor: Colors.white,
 
                     shape: RoundedRectangleBorder(
@@ -842,14 +842,14 @@ class ActionButton extends StatelessWidget {
               begin: Alignment.centerLeft,
               end: Alignment.centerRight,
 
-              colors: [Color(0xff06431D), Color(0xff075D27)],
+              colors: [Color(0xFF174634), Color(0xFF245B47)],
             ),
 
             borderRadius: BorderRadius.circular(17),
 
             boxShadow: [
               BoxShadow(
-                color: const Color(0xff063D1B).withOpacity(.20),
+                color: const Color(0xFF174634).withOpacity(.20),
 
                 blurRadius: 10,
                 offset: const Offset(0, 4),
@@ -990,7 +990,7 @@ class LargeStatCard extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 13.5,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xff27472F),
+                    color: Color(0xFF174634),
                   ),
                 ),
               ),
@@ -1018,7 +1018,7 @@ class LargeStatCard extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 21,
                     fontWeight: FontWeight.w800,
-                    color: Color(0xff172A1C),
+                    color: Color(0xFF234536),
                   ),
                 ),
               ),
@@ -1139,7 +1139,7 @@ class GradientButton extends StatelessWidget {
             borderRadius: BorderRadius.circular(18),
 
             gradient: const LinearGradient(
-              colors: [Color(0xff406C43), Color(0xff24462C)],
+              colors: [Color(0xFF245B47), Color(0xFF174634)],
             ),
 
             boxShadow: [

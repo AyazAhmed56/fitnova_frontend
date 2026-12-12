@@ -304,7 +304,7 @@ class _WorkoutDayDetailsState extends State<WorkoutDayDetails> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF7F3EF),
+      backgroundColor: const Color(0xFFF7F9F5),
       appBar: AppBar(
         title: Text(
           widget.workoutDay.dayName,
@@ -618,7 +618,7 @@ class _Header extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(22),
         gradient: const LinearGradient(
-          colors: [Color(0xFF7C6253), Color(0xFFB79B87)],
+          colors: [Color(0xFF245B47), Color(0xFF789486)],
         ),
       ),
       child: Column(
@@ -719,7 +719,7 @@ class _ExerciseCardState extends State<_ExerciseCard> {
                     height: 30,
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
-                      color: const Color(0xFFEDE4DD),
+                      color: const Color(0xFFE8F0E5),
                       borderRadius: BorderRadius.circular(9),
                     ),
                     child: Text(
@@ -727,7 +727,7 @@ class _ExerciseCardState extends State<_ExerciseCard> {
                       style: const TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF6D574A),
+                        color: Color(0xFF385D4B),
                       ),
                     ),
                   ),
@@ -749,7 +749,7 @@ class _ExerciseCardState extends State<_ExerciseCard> {
                       style: const TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF3E3028),
+                        color: Color(0xFF234536),
                       ),
                     ),
                   ),
@@ -763,7 +763,7 @@ class _ExerciseCardState extends State<_ExerciseCard> {
                     child: const Icon(
                       Icons.keyboard_arrow_down_rounded,
                       size: 27,
-                      color: Color(0xFF6D574A),
+                      color: Color(0xFF385D4B),
                     ),
                   ),
                 ],
@@ -785,7 +785,7 @@ class _ExerciseCardState extends State<_ExerciseCard> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Divider(height: 1, color: Color(0xFFEDE4DD)),
+                  const Divider(height: 1, color: Color(0xFFE8F0E5)),
 
                   const SizedBox(height: 14),
 
@@ -873,14 +873,14 @@ class _ExerciseCardState extends State<_ExerciseCard> {
                                   height: 28,
                                   alignment: Alignment.center,
                                   decoration: BoxDecoration(
-                                    color: const Color(0xFFEDE4DD),
+                                    color: const Color(0xFFE8F0E5),
                                     borderRadius: BorderRadius.circular(9),
                                   ),
                                   child: Text(
                                     '${entry.key + 1}',
                                     style: const TextStyle(
                                       fontWeight: FontWeight.bold,
-                                      color: Color(0xFF6D574A),
+                                      color: Color(0xFF385D4B),
                                     ),
                                   ),
                                 ),
@@ -1025,7 +1025,7 @@ class _PreparationExerciseCardState extends State<_PreparationExerciseCard> {
                     height: 30,
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
-                      color: const Color(0xFFEDE4DD),
+                      color: const Color(0xFFE8F0E5),
                       borderRadius: BorderRadius.circular(9),
                     ),
                     child: Text(
@@ -1033,7 +1033,7 @@ class _PreparationExerciseCardState extends State<_PreparationExerciseCard> {
                       style: const TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF6D574A),
+                        color: Color(0xFF385D4B),
                       ),
                     ),
                   ),
@@ -1055,7 +1055,7 @@ class _PreparationExerciseCardState extends State<_PreparationExerciseCard> {
                       style: const TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF3E3028),
+                        color: Color(0xFF234536),
                       ),
                     ),
                   ),
@@ -1069,7 +1069,7 @@ class _PreparationExerciseCardState extends State<_PreparationExerciseCard> {
                     child: const Icon(
                       Icons.keyboard_arrow_down_rounded,
                       size: 27,
-                      color: Color(0xFF6D574A),
+                      color: Color(0xFF385D4B),
                     ),
                   ),
                 ],
@@ -1091,7 +1091,7 @@ class _PreparationExerciseCardState extends State<_PreparationExerciseCard> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Divider(height: 1, color: Color(0xFFEDE4DD)),
+                  const Divider(height: 1, color: Color(0xFFE8F0E5)),
 
                   const SizedBox(height: 14),
 
@@ -1121,7 +1121,7 @@ class _PreparationExerciseCardState extends State<_PreparationExerciseCard> {
                       exercise.exerciseId,
                       style: const TextStyle(
                         fontSize: 13,
-                        color: Color(0xFF6D574A),
+                        color: Color(0xFF385D4B),
                       ),
                     ),
                   ],
@@ -1190,7 +1190,7 @@ class _SmallGif extends StatelessWidget {
       width: 52,
       height: 52,
       decoration: BoxDecoration(
-        color: const Color(0xFFF7F3EF),
+        color: const Color(0xFFF7F9F5),
         borderRadius: BorderRadius.circular(10),
       ),
       clipBehavior: Clip.antiAlias,
@@ -1216,14 +1216,14 @@ class _SmallGif extends StatelessWidget {
                 return const Icon(
                   Icons.fitness_center,
                   size: 23,
-                  color: Color(0xFF8C7768),
+                  color: Color(0xFF65766C),
                 );
               },
             )
           : const Icon(
               Icons.fitness_center,
               size: 23,
-              color: Color(0xFF8C7768),
+              color: Color(0xFF65766C),
             ),
     );
   }
@@ -1248,7 +1248,7 @@ class _InstructionRow extends StatelessWidget {
             height: 22,
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: const Color(0xFFEDE4DD),
+              color: const Color(0xFFE8F0E5),
               borderRadius: BorderRadius.circular(7),
             ),
             child: Text(
@@ -1256,7 +1256,7 @@ class _InstructionRow extends StatelessWidget {
               style: const TextStyle(
                 fontSize: 11,
                 fontWeight: FontWeight.bold,
-                color: Color(0xFF6D574A),
+                color: Color(0xFF385D4B),
               ),
             ),
           ),
@@ -1393,8 +1393,8 @@ class _SectionState extends State<_Section> {
       child: Theme(
         data: Theme.of(context).copyWith(
           dividerColor: Colors.transparent,
-          splashColor: const Color(0xFFEDE4DD),
-          highlightColor: const Color(0xFFF4ECE6),
+          splashColor: const Color(0xFFE8F0E5),
+          highlightColor: const Color(0xFFE8F0E5),
         ),
         child: ExpansionTile(
           initiallyExpanded: widget.initiallyExpanded,
@@ -1409,17 +1409,17 @@ class _SectionState extends State<_Section> {
             width: 42,
             height: 42,
             decoration: BoxDecoration(
-              color: const Color(0xFFEDE4DD),
+              color: const Color(0xFFE8F0E5),
               borderRadius: BorderRadius.circular(12),
             ),
-            child: Icon(widget.icon, color: const Color(0xFF6D574A), size: 22),
+            child: Icon(widget.icon, color: const Color(0xFF385D4B), size: 22),
           ),
           title: Text(
             widget.title,
             style: const TextStyle(
               fontSize: 17,
               fontWeight: FontWeight.bold,
-              color: Color(0xFF3E3028),
+              color: Color(0xFF234536),
             ),
           ),
           trailing: AnimatedRotation(
@@ -1427,12 +1427,12 @@ class _SectionState extends State<_Section> {
             duration: const Duration(milliseconds: 200),
             child: const Icon(
               Icons.keyboard_arrow_down_rounded,
-              color: Color(0xFF6D574A),
+              color: Color(0xFF385D4B),
               size: 28,
             ),
           ),
           children: [
-            const Divider(height: 1, color: Color(0xFFEDE4DD)),
+            const Divider(height: 1, color: Color(0xFFE8F0E5)),
             const SizedBox(height: 14),
             widget.child,
           ],
@@ -1454,7 +1454,7 @@ class _Chip extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(20),
-        color: const Color(0xFFEDE4DD),
+        color: const Color(0xFFE8F0E5),
       ),
       child: Text(
         text,

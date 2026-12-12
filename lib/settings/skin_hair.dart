@@ -26,7 +26,7 @@ class _SkinHairScreenState extends State<SkinHairScreen> {
   List<String> skinConcerns = [];
   List<String> hairConcerns = [];
 
-  final Color primary = const Color(0xFF3A6F4B);
+  final Color primary = const Color(0xFF245B47);
   final Color lightGreen = const Color(0xFFEAF4ED);
 
   final List<String> skinTones = [

@@ -22,7 +22,7 @@ class WelcomePage extends StatelessWidget {
     required this.onSkip,
   });
 
-  static const Color forest = Color(0xFF245844);
+  static const Color forest = Color(0xFF245B47);
   static const Color sage = Color(0xFFE8F0E5);
 
   @override

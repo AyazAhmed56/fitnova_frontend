@@ -51,7 +51,7 @@ class _LifeStyleAndHabitsState extends State<LifeStyleAndHabits> {
       decoration: InputDecoration(
         labelText: label,
         hintText: 'Select time',
-        prefixIcon: Icon(icon, color: const Color(0xFF3A6F4B)),
+        prefixIcon: Icon(icon, color: const Color(0xFF245B47)),
         suffixIcon: const Icon(Icons.access_time),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(sw * 0.03),
@@ -381,7 +381,7 @@ class _LifeStyleAndHabitsState extends State<LifeStyleAndHabits> {
                       height: sh * 0.06,
                       child: ElevatedButton(
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF3A6F4B),
+                          backgroundColor: const Color(0xFF245B47),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(sw * 0.03),
                           ),

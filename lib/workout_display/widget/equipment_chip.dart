@@ -12,7 +12,7 @@ class EquipmentChip extends StatelessWidget {
       decoration: BoxDecoration(
         color: const Color.fromARGB(255, 100, 248, 1).withOpacity(.10),
         borderRadius: BorderRadius.circular(30),
-        border: Border.all(color: Colors.deepPurple.withOpacity(.25)),
+        border: Border.all(color: Colors.teal.withOpacity(.25)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,

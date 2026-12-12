@@ -13,7 +13,7 @@ class SplitPreference extends StatefulWidget {
 }
 
 class _SplitPreferenceState extends State<SplitPreference> {
-  static const Color primaryColor = Color(0xFF3A6F4B);
+  static const Color primaryColor = Color(0xFF245B47);
 
   String selectedSplit = '';
 

@@ -272,7 +272,7 @@ class _HairScreenState extends State<HairScreen> {
 
                         child: ElevatedButton(
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF3A6F4B),
+                            backgroundColor: const Color(0xFF245B47),
 
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(16),

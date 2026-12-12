@@ -56,10 +56,10 @@ class StretchingCard extends StatelessWidget {
                   children: [
                     CircleAvatar(
                       radius: 22,
-                      backgroundColor: Colors.deepPurple.withOpacity(.15),
+                      backgroundColor: Colors.teal.withOpacity(.15),
                       child: const Icon(
                         Icons.self_improvement,
-                        color: Colors.deepPurpleAccent,
+                        color: Colors.tealAccent,
                       ),
                     ),
 
@@ -166,7 +166,7 @@ class StretchingCard extends StatelessWidget {
                       children: [
                         CircleAvatar(
                           radius: 11,
-                          backgroundColor: Colors.deepPurpleAccent,
+                          backgroundColor: Colors.tealAccent,
                           child: Text(
                             "${index + 1}",
                             style: const TextStyle(

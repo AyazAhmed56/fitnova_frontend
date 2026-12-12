@@ -1,4 +1,6 @@
 import 'package:fitnova/auth_gate.dart';
+import 'package:fitnova/theme/app_frame.dart';
+import 'package:fitnova/theme/app_theme.dart';
 // import 'package:dietplan/dashboard.dart';
 // import 'package:dietplan/auth_wrapper.dart';
 import 'package:flutter/material.dart';
@@ -26,10 +28,8 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'FitNova',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        scaffoldBackgroundColor: Colors.white,
-        primaryColor: const Color(0xFF3A6F4B),
-      ),
+      theme: buildAppTheme(),
+      builder: (context, child) => AppFrame(child: child!),
       home: AuthGate(),
     );
   }

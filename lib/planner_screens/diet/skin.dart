@@ -212,7 +212,7 @@ class _SkinScreenState extends State<SkinScreen> {
 
                         child: ElevatedButton(
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xff3A6F4B),
+                            backgroundColor: const Color(0xFF245B47),
 
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(16),

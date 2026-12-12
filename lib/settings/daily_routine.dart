@@ -28,7 +28,7 @@ class _DailyRoutineScreenState extends State<DailyRoutineScreen> {
   late TextEditingController sleepController;
   late TextEditingController waterController;
 
-  final Color primary = const Color(0xFF3A6F4B);
+  final Color primary = const Color(0xFF245B47);
   final Color lightGreen = const Color(0xFFEAF4ED);
 
   @override

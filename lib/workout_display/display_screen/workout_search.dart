@@ -561,7 +561,7 @@ class _SearchChip extends StatelessWidget {
         vertical: 7,
       ),
       decoration: BoxDecoration(
-        color: const Color(0xFFEDE4DD),
+        color: const Color(0xFFE8F0E5),
         borderRadius: BorderRadius.circular(18),
       ),
       child: Text(

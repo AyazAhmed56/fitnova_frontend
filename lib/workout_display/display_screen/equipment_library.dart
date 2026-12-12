@@ -268,7 +268,7 @@ class _EquipmentLibraryScreenState extends State<EquipmentLibraryScreen> {
                         height: 52,
 
                         decoration: BoxDecoration(
-                          color: const Color(0xff7C4DFF).withOpacity(.18),
+                          color: const Color(0xFF245B47).withOpacity(.18),
                           borderRadius: BorderRadius.circular(16),
                         ),
 
@@ -385,7 +385,7 @@ class _EquipmentLibraryScreenState extends State<EquipmentLibraryScreen> {
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(18),
                       borderSide: const BorderSide(
-                        color: Color(0xff7C4DFF),
+                        color: Color(0xFF245B47),
                         width: 1.5,
                       ),
                     ),
@@ -484,7 +484,7 @@ class _EquipmentLibraryScreenState extends State<EquipmentLibraryScreen> {
     // -------------------------------------------------------------------------
 
     return RefreshIndicator(
-      color: const Color(0xff7C4DFF),
+      color: const Color(0xFF245B47),
       onRefresh: _loadEquipment,
 
       child: ListView.builder(
@@ -611,7 +611,7 @@ class _EquipmentLibraryScreenState extends State<EquipmentLibraryScreen> {
               label: const Text('Try Again'),
 
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xff7C4DFF),
+                backgroundColor: const Color(0xFF245B47),
                 foregroundColor: Colors.white,
 
                 shape: RoundedRectangleBorder(
@@ -801,7 +801,7 @@ class _EquipmentCardState extends State<_EquipmentCard> {
                     ),
 
                     decoration: BoxDecoration(
-                      color: const Color(0xff7C4DFF).withOpacity(.25),
+                      color: const Color(0xFF245B47).withOpacity(.25),
                       borderRadius: BorderRadius.circular(12),
                     ),
 
@@ -927,11 +927,11 @@ class _ExpandedEquipmentDetails extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
 
             decoration: BoxDecoration(
-              color: const Color(0xff7C4DFF).withOpacity(.18),
+              color: const Color(0xFF245B47).withOpacity(.18),
               borderRadius: BorderRadius.circular(20),
 
               border: Border.all(
-                color: const Color(0xff7C4DFF).withOpacity(.25),
+                color: const Color(0xFF245B47).withOpacity(.25),
               ),
             ),
 

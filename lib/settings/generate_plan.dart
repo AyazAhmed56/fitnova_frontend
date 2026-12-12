@@ -17,7 +17,7 @@ class _GeneratePlanScreenState extends State<GeneratePlanScreen> {
   bool generatingWorkout = false;
   bool generatingBoth = false;
 
-  static const Color primary = Color(0xFF3A6F4B);
+  static const Color primary = Color(0xFF245B47);
   static const Color background = Color(0xFFF5F8F5);
 
   bool get anyGenerating =>

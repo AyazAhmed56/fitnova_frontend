@@ -18,10 +18,10 @@ class SelectionChip extends StatelessWidget {
       label: Text(title),
       selected: selected,
       selectedColor: Colors.green.shade100,
-      checkmarkColor: const Color(0xFF3A6F4B),
+      checkmarkColor: const Color(0xFF245B47),
 
       side: BorderSide(
-        color: selected ? const Color(0xFF3A6F4B) : Colors.grey.shade300,
+        color: selected ? const Color(0xFF245B47) : Colors.grey.shade300,
       ),
 
       onSelected: (_) => onTap(),
