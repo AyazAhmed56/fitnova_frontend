@@ -1,5 +1,5 @@
+import '../theme/app_background.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class WelcomePage extends StatelessWidget {
@@ -22,13 +22,12 @@ class WelcomePage extends StatelessWidget {
     required this.onSkip,
   });
 
-  static const Color forest = Color(0xFF245B47);
+  static const Color forest = Color(0xFF235844);
   static const Color sage = Color(0xFFE8F0E5);
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
+    return AppBackground.main(child: Scaffold(
       body: SafeArea(
         child: LayoutBuilder(
           builder: (context, constraints) {
@@ -79,7 +78,7 @@ class WelcomePage extends StatelessWidget {
                                 style: GoogleFonts.inter(
                                   fontSize: 12,
                                   fontWeight: FontWeight.w600,
-                                  color: forest,
+                                  color: Color(0xFF1F2933),
                                   decoration: TextDecoration.underline,
                                 ),
                               ),
@@ -98,10 +97,17 @@ class WelcomePage extends StatelessWidget {
                                   maxWidth: sw * 0.92,
                                   maxHeight: imageHeight,
                                 ),
-                                child: SvgPicture.asset(
-                                  image,
-                                  fit: BoxFit.contain,
-                                  alignment: Alignment.center,
+                                child: Container(
+                                  padding: const EdgeInsets.all(12),
+                                  decoration: BoxDecoration(
+                                    color: Colors.white,
+                                    borderRadius: BorderRadius.circular(28),
+                                  ),
+                                  child: Image.asset(
+                                    image,
+                                    fit: BoxFit.contain,
+                                    alignment: Alignment.center,
+                                  ),
                                 ),
                               ),
                             ),
@@ -118,7 +124,7 @@ class WelcomePage extends StatelessWidget {
                               style: GoogleFonts.coiny(
                                 fontSize: titleSize,
                                 fontWeight: FontWeight.w400,
-                                color: forest,
+                                color: Color(0xFF1F2933),
                                 height: 1.1,
                               ),
                             ),
@@ -133,7 +139,7 @@ class WelcomePage extends StatelessWidget {
                             style: GoogleFonts.inter(
                               fontSize: subtitleSize,
                               fontWeight: FontWeight.w700,
-                              color: forest,
+                              color: Color(0xFF1F2933),
                               letterSpacing: 0.8,
                             ),
                           ),
@@ -151,7 +157,7 @@ class WelcomePage extends StatelessWidget {
                               style: GoogleFonts.inter(
                                 fontSize: descriptionSize,
                                 fontWeight: FontWeight.w600,
-                                color: forest,
+                                color: Color(0xFF1F2933),
                                 letterSpacing: 0.5,
                                 height: 1.45,
                               ),
@@ -218,6 +224,6 @@ class WelcomePage extends StatelessWidget {
           },
         ),
       ),
-    );
+    ));
   }
 }

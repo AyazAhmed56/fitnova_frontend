@@ -1,3 +1,4 @@
+import '../../theme/app_background.dart';
 import 'package:fitnova/models/onboarding_data.dart';
 import 'package:fitnova/planner_screens/plangenerator.dart';
 import 'package:flutter/material.dart';
@@ -137,7 +138,7 @@ class _BodyTypeScreenState extends State<BodyTypeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WorkoutBackground(child: Scaffold(
       appBar: AppBar(
         title: const Text("Information Details"),
         centerTitle: true,
@@ -316,7 +317,7 @@ class _BodyTypeScreenState extends State<BodyTypeScreen> {
                                   borderRadius: BorderRadius.circular(15),
                                   border: Border.all(
                                     color: selected
-                                        ? const Color(0xFF245B47)
+                                        ? const Color(0xFF235844)
                                         : Colors.grey.shade300,
                                     width: selected ? 2 : 1,
                                   ),
@@ -335,7 +336,7 @@ class _BodyTypeScreenState extends State<BodyTypeScreen> {
                                           ? Icons.check_circle
                                           : Icons.circle_outlined,
                                       color: selected
-                                          ? const Color(0xFF245B47)
+                                          ? const Color(0xFF235844)
                                           : Colors.grey,
                                     ),
                                     SizedBox(width: sw * .03),
@@ -363,7 +364,7 @@ class _BodyTypeScreenState extends State<BodyTypeScreen> {
                         height: sh * .065,
                         child: ElevatedButton(
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF245B47),
+                            backgroundColor: const Color(0xFF235844),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(16),
                             ),
@@ -433,6 +434,6 @@ class _BodyTypeScreenState extends State<BodyTypeScreen> {
           },
         ),
       ),
-    );
+    ));
   }
 }

@@ -10,7 +10,7 @@ class WelcomeScreen1 extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return WelcomePage(
-      image: 'assets/ws1.svg',
+      image: 'assets/ws1.png',
       title: 'Fit Forward',
       subtitle: 'Your Fitness, Your Way.',
       description:

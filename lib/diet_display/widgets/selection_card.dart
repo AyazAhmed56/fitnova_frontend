@@ -35,7 +35,7 @@ class SelectionCard extends StatelessWidget {
 
               border: Border.all(
                 color: selected
-                    ? const Color(0xFF245B47)
+                    ? const Color(0xFF235844)
                     : Colors.grey.shade300,
                 width: selected ? 2 : 1.2,
               ),
@@ -61,7 +61,7 @@ class SelectionCard extends StatelessWidget {
 
                     child: Icon(
                       selected ? Icons.check_circle : Icons.circle_outlined,
-                      color: selected ? const Color(0xFF245B47) : Colors.grey,
+                      color: selected ? const Color(0xFF235844) : Colors.grey,
                       size: sw * .13,
                     ),
                   ),

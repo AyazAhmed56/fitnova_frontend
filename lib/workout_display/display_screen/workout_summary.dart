@@ -1,3 +1,4 @@
+import '../../theme/app_background.dart';
 import 'dart:ui';
 
 import 'package:fitnova/workout_display/display_screen/workout_day_details.dart';
@@ -42,23 +43,13 @@ class _WorkoutSummaryScreenState extends State<WorkoutSummaryScreen> {
       width: double.infinity,
       height: double.infinity,
       decoration: BoxDecoration(
-        image: DecorationImage(
-          image: AssetImage('assets/workout_background.png'),
-          fit: BoxFit.cover,
-          colorFilter: ColorFilter.mode(
-            Colors.white.withOpacity(0.9),
-            BlendMode.modulate,
-          ),
-        ),
+        color: const Color(0xFFF8F9F5),
       ),
-      child: Scaffold(
-        backgroundColor: Colors.transparent,
+      child: WorkoutBackground(child: Scaffold(
 
         appBar: AppBar(
           centerTitle: true,
           elevation: 0,
-          backgroundColor: Colors.white,
-          surfaceTintColor: Colors.white,
           title: const Text(
             "Workout Summary",
             style: TextStyle(fontWeight: FontWeight.bold),
@@ -359,7 +350,7 @@ class _WorkoutSummaryScreenState extends State<WorkoutSummaryScreen> {
             },
           ),
         ),
-      ),
+      )),
     );
   }
 }
@@ -385,7 +376,7 @@ class _StatTile extends StatelessWidget {
       ),
       child: Column(
         children: [
-          Icon(icon, color: const Color.fromARGB(255, 2, 245, 10)),
+          Icon(icon, color: const Color(0xFF44B381)),
 
           const SizedBox(height: 10),
 

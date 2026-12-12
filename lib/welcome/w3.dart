@@ -10,7 +10,7 @@ class WelcomeScreen3 extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return WelcomePage(
-      image: 'assets/ws3.svg',
+      image: 'assets/ws3.png',
       title: 'Nova Coach',
       subtitle: 'Your Personal AI Companion.',
       description:

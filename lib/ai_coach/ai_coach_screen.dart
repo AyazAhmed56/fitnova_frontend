@@ -1,8 +1,8 @@
-import 'dart:ui';
-
+import '../theme/app_background.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../theme/app_theme.dart';
 import '../utils/plain_text.dart';
 import 'ai_coach_service.dart';
 
@@ -34,7 +34,7 @@ class _AiCoachScreenState extends State<AiCoachScreen> {
   String? _currentChatId;
 
   // Current selected chat theme color
-  Color _currentChatColor = const Color(0xFF245B47);
+  Color _currentChatColor = AppColors.primary;
 
   bool _isLoading = false;
   bool _isLoadingChats = true;
@@ -80,7 +80,7 @@ class _AiCoachScreenState extends State<AiCoachScreen> {
     setState(() {
       _currentChatId = null;
       _messages = [];
-      _currentChatColor = const Color(0xFF245B47);
+      _currentChatColor = AppColors.primary;
     });
   }
 
@@ -124,7 +124,7 @@ class _AiCoachScreenState extends State<AiCoachScreen> {
     setState(() {
       _currentChatId = null;
       _messages = [];
-      _currentChatColor = const Color(0xFF245B47);
+      _currentChatColor = AppColors.primary;
     });
 
     _scrollToBottom();
@@ -419,79 +419,65 @@ class _AiCoachScreenState extends State<AiCoachScreen> {
   // ============================================================
 
   Future<void> _changeChatColor(Map<String, dynamic> chat) async {
-    final colors = [
-      const Color(0xFF245B47),
-      const Color(0xff2563eb),
-      const Color(0xff059669),
-      const Color(0xffea580c),
-      const Color(0xffdb2777),
-      const Color(0xff0891b2),
-      const Color(0xFF245B47),
-      const Color(0xFF245B47),
+    const colors = [
+      AppColors.primary,
+      Color(0xFF2563EB),
+      Color(0xFF7C3AED),
+      Color(0xFFEA580C),
+      Color(0xFFDB2777),
+      Color(0xFF0891B2),
     ];
 
     final selectedColor = await showModalBottomSheet<Color>(
       context: context,
-      backgroundColor: Colors.transparent,
+      backgroundColor: Colors.white,
       builder: (context) {
-        return ClipRRect(
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
-          child: BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
-            child: Container(
-              padding: const EdgeInsets.all(24),
-              decoration: BoxDecoration(color: Colors.white.withOpacity(0.90)),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Text(
-                    "Choose Chat Theme",
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-                  ),
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Text(
+                  "Chat icon color",
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+                ),
 
-                  const SizedBox(height: 20),
+                const SizedBox(height: 20),
 
-                  Wrap(
-                    spacing: 18,
-                    runSpacing: 18,
-                    children: colors.map((color) {
-                      final isSelected = _currentChatColor.value == color.value;
+                Wrap(
+                  spacing: 18,
+                  runSpacing: 18,
+                  children: colors.map((color) {
+                    final isSelected = _currentChatColor.value == color.value;
 
-                      return GestureDetector(
-                        onTap: () {
-                          Navigator.pop(context, color);
-                        },
-                        child: Container(
-                          width: 50,
-                          height: 50,
-                          decoration: BoxDecoration(
-                            color: color,
-                            shape: BoxShape.circle,
-                            border: isSelected
-                                ? Border.all(color: Colors.black87, width: 3)
-                                : null,
-                            boxShadow: [
-                              BoxShadow(
-                                color: color.withOpacity(0.35),
-                                blurRadius: 12,
-                                spreadRadius: 2,
-                              ),
-                            ],
-                          ),
-                          child: isSelected
-                              ? const Icon(
-                                  Icons.check_rounded,
-                                  color: Colors.white,
-                                )
+                    return GestureDetector(
+                      onTap: () {
+                        Navigator.pop(context, color);
+                      },
+                      child: Container(
+                        width: 50,
+                        height: 50,
+                        decoration: BoxDecoration(
+                          color: color,
+                          shape: BoxShape.circle,
+                          border: isSelected
+                              ? Border.all(color: Colors.black87, width: 3)
                               : null,
                         ),
-                      );
-                    }).toList(),
-                  ),
+                        child: isSelected
+                            ? const Icon(
+                                Icons.check_rounded,
+                                color: Colors.white,
+                              )
+                            : null,
+                      ),
+                    );
+                  }).toList(),
+                ),
 
-                  const SizedBox(height: 15),
-                ],
-              ),
+                const SizedBox(height: 15),
+              ],
             ),
           ),
         );
@@ -563,60 +549,79 @@ class _AiCoachScreenState extends State<AiCoachScreen> {
   // BUILD
   // ============================================================
 
+  static const double _contentWidth = 760;
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: _currentChatColor.withOpacity(0.05),
-
-      // ========================================================
-      // APP BAR
-      // ========================================================
+    return AppBackground.main(child: Scaffold(
       appBar: AppBar(
         elevation: 0,
-        backgroundColor: Colors.transparent,
-
-        leadingWidth: 60,
-
+        scrolledUnderElevation: 0,
         leading: Builder(
-          builder: (context) {
-            return IconButton(
-              icon: const Icon(Icons.menu_rounded, size: 28),
-              onPressed: () {
-                Scaffold.of(context).openDrawer();
-              },
-            );
-          },
-        ),
-
-        title: Text(
-          "FitNova AI Coach",
-          style: TextStyle(
-            fontWeight: FontWeight.bold,
-            color: _currentChatColor,
+          builder: (context) => IconButton(
+            tooltip: 'Chats',
+            icon: const Icon(Icons.menu_rounded),
+            onPressed: () => Scaffold.of(context).openDrawer(),
           ),
         ),
-
-        flexibleSpace: Container(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              colors: [
-                Colors.white.withOpacity(0.85),
-                _currentChatColor.withOpacity(0.10),
-              ],
+        titleSpacing: 0,
+        title: Row(
+          children: [
+            _coachAvatar(34),
+            const SizedBox(width: 10),
+            const Flexible(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'FitNova Coach',
+                    style: TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.ink,
+                    ),
+                  ),
+                  Text(
+                    'Fitness, diet and wellness',
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(fontSize: 11, color: AppColors.muted),
+                  ),
+                ],
+              ),
             ),
+          ],
+        ),
+        actions: [
+          IconButton(
+            tooltip: 'New chat',
+            icon: const Icon(Icons.edit_square, size: 21),
+            onPressed: _startNewChat,
           ),
+          const SizedBox(width: 4),
+        ],
+        bottom: const PreferredSize(
+          preferredSize: Size.fromHeight(1),
+          child: Divider(height: 1, color: AppColors.border),
         ),
       ),
-
-      // ========================================================
-      // SIDEBAR
-      // ========================================================
       drawer: _buildSidebar(),
-
-      // ========================================================
-      // CHAT BODY
-      // ========================================================
       body: _buildChatBody(),
+    ));
+  }
+
+  Widget _coachAvatar(double size) {
+    return Container(
+      width: size,
+      height: size,
+      decoration: const BoxDecoration(
+        color: AppColors.primary,
+        shape: BoxShape.circle,
+      ),
+      child: Icon(
+        Icons.fitness_center_rounded,
+        color: Colors.white,
+        size: size * 0.5,
+      ),
     );
   }
 
@@ -625,132 +630,52 @@ class _AiCoachScreenState extends State<AiCoachScreen> {
   // ============================================================
 
   Widget _buildChatBody() {
-    return Container(
-      width: double.infinity,
-      height: double.infinity,
-
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            _currentChatColor.withOpacity(0.16),
-            Colors.white.withOpacity(0.90),
-            _currentChatColor.withOpacity(0.08),
-            _currentChatColor.withOpacity(0.14),
-          ],
-        ),
-      ),
-
-      child: Stack(
-        children: [
-          // ======================================================
-          // DECORATIVE GLOW 1
-          // ======================================================
-          Positioned(
-            top: -80,
-            right: -50,
-            child: _glowCircle(220, _currentChatColor),
-          ),
-
-          // ======================================================
-          // DECORATIVE GLOW 2
-          // ======================================================
-          Positioned(
-            top: 220,
-            left: -100,
-            child: _glowCircle(230, _currentChatColor),
-          ),
-
-          // ======================================================
-          // DECORATIVE GLOW 3
-          // ======================================================
-          Positioned(
-            bottom: 100,
-            right: -80,
-            child: _glowCircle(240, _currentChatColor),
-          ),
-
-          // ======================================================
-          // BLUR LAYER
-          // ======================================================
-          Positioned.fill(
-            child: BackdropFilter(
-              filter: ImageFilter.blur(sigmaX: 35, sigmaY: 35),
-              child: Container(color: Colors.white.withOpacity(0.05)),
-            ),
-          ),
-
-          // ======================================================
-          // CHAT CONTENT
-          // ======================================================
-          Column(
+    return SafeArea(
+      top: false,
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: _contentWidth),
+          child: Column(
             children: [
               Expanded(
                 child: _messages.isEmpty
                     ? _buildNewChatPlaceholder()
                     : ListView.builder(
                         controller: _scrollController,
-                        padding: const EdgeInsets.fromLTRB(16, 20, 16, 16),
+                        padding: const EdgeInsets.fromLTRB(16, 20, 16, 8),
                         itemCount: _messages.length,
                         itemBuilder: (context, index) {
                           final message = _messages[index];
 
-                          final isUser = message["sender"] == "user";
-
                           return _buildMessageBubble(
                             message["message"] ?? "",
-                            isUser,
+                            message["sender"] == "user",
                           );
                         },
                       ),
               ),
-
-              // ==================================================
-              // LOADING INDICATOR
-              // ==================================================
               if (_isLoading)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 8),
-                  child: SizedBox(
-                    width: 22,
-                    height: 22,
-                    child: CircularProgressIndicator(
-                      strokeWidth: 2,
-                      color: _currentChatColor,
-                    ),
+                const Padding(
+                  padding: EdgeInsets.fromLTRB(16, 4, 16, 4),
+                  child: Row(
+                    children: [
+                      SizedBox(
+                        width: 14,
+                        height: 14,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      ),
+                      SizedBox(width: 10),
+                      Text(
+                        'Coach is typing...',
+                        style: TextStyle(fontSize: 12, color: AppColors.muted),
+                      ),
+                    ],
                   ),
                 ),
-
-              // ==================================================
-              // INPUT
-              // ==================================================
               _buildInput(),
             ],
           ),
-        ],
-      ),
-    );
-  }
-
-  // ============================================================
-  // GLOW CIRCLE
-  // ============================================================
-
-  Widget _glowCircle(double size, Color color) {
-    return Container(
-      width: size,
-      height: size,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        color: color.withOpacity(0.18),
-        boxShadow: [
-          BoxShadow(
-            color: color.withOpacity(0.25),
-            blurRadius: 80,
-            spreadRadius: 30,
-          ),
-        ],
+        ),
       ),
     );
   }
@@ -760,73 +685,43 @@ class _AiCoachScreenState extends State<AiCoachScreen> {
   // ============================================================
 
   Widget _buildMessageBubble(String message, bool isUser) {
-    return Align(
-      alignment: isUser ? Alignment.centerRight : Alignment.centerLeft,
-
-      child: Container(
-        margin: const EdgeInsets.only(bottom: 14),
-
-        constraints: BoxConstraints(
-          maxWidth: MediaQuery.of(context).size.width * 0.82,
+    final bubble = Container(
+      padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 11),
+      decoration: BoxDecoration(
+        color: isUser ? AppColors.primary : Colors.white,
+        border: isUser ? null : Border.all(color: AppColors.border),
+        borderRadius: BorderRadius.only(
+          topLeft: const Radius.circular(16),
+          topRight: const Radius.circular(16),
+          bottomLeft: Radius.circular(isUser ? 16 : 4),
+          bottomRight: Radius.circular(isUser ? 4 : 16),
         ),
-
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(22),
-
-          child: BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
-
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 17, vertical: 14),
-
-              decoration: BoxDecoration(
-                // ==================================================
-                // USER MESSAGE
-                // ==================================================
-                gradient: isUser
-                    ? LinearGradient(
-                        colors: [
-                          _currentChatColor,
-                          _currentChatColor.withOpacity(0.72),
-                        ],
-                      )
-                    // =================================================
-                    // AI MESSAGE
-                    // =================================================
-                    : LinearGradient(
-                        colors: [
-                          Colors.white.withOpacity(0.88),
-                          Colors.white.withOpacity(0.62),
-                        ],
-                      ),
-
-                borderRadius: BorderRadius.circular(22),
-
-                border: Border.all(color: Colors.white.withOpacity(0.75)),
-
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withOpacity(0.06),
-                    blurRadius: 15,
-                    offset: const Offset(0, 5),
-                  ),
-                ],
-              ),
-
-              child: Text(
-                isUser ? message : toPlainText(message),
-
-                style: TextStyle(
-                  color: isUser ? Colors.white : const Color(0xFF234536),
-
-                  fontSize: 15,
-
-                  height: 1.45,
-                ),
-              ),
-            ),
-          ),
+      ),
+      child: SelectableText(
+        isUser ? message : toPlainText(message),
+        style: TextStyle(
+          color: isUser ? Colors.white : AppColors.ink,
+          fontSize: 14,
+          height: 1.5,
         ),
+      ),
+    );
+
+    return Padding(
+      padding: EdgeInsets.only(
+        bottom: 14,
+        left: isUser ? 48 : 0,
+        right: isUser ? 0 : 24,
+      ),
+      child: Row(
+        mainAxisAlignment: isUser
+            ? MainAxisAlignment.end
+            : MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (!isUser) ...[_coachAvatar(28), const SizedBox(width: 8)],
+          Flexible(child: bubble),
+        ],
       ),
     );
   }
@@ -835,85 +730,63 @@ class _AiCoachScreenState extends State<AiCoachScreen> {
   // NEW CHAT PLACEHOLDER
   // ============================================================
 
+  static const List<(IconData, String)> _starters = [
+    (Icons.restaurant_rounded, 'What should I eat after a workout?'),
+    (Icons.fitness_center_rounded, 'How can I build muscle safely?'),
+    (Icons.bedtime_rounded, 'How much sleep do I need to recover?'),
+  ];
+
   Widget _buildNewChatPlaceholder() {
     return Center(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 30),
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(24),
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            // ====================================================
-            // AI ICON
-            // ====================================================
-            Container(
-              width: 90,
-              height: 90,
-
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-
-                gradient: LinearGradient(
-                  colors: [
-                    _currentChatColor,
-                    _currentChatColor.withOpacity(0.65),
-                    const Color(0xFF9CC5AE),
-                  ],
-                ),
-
-                boxShadow: [
-                  BoxShadow(
-                    color: _currentChatColor.withOpacity(0.30),
-                    blurRadius: 30,
-                    spreadRadius: 5,
-                  ),
-                ],
-              ),
-
-              child: const Icon(
-                Icons.smart_toy_rounded,
-                color: Colors.white,
-                size: 48,
-              ),
-            ),
-
-            const SizedBox(height: 22),
-
-            // ====================================================
-            // TITLE
-            // ====================================================
+            _coachAvatar(64),
+            const SizedBox(height: 18),
             const Text(
-              "Hi, I'm FitNova AI",
-              style: TextStyle(fontSize: 23, fontWeight: FontWeight.bold),
-            ),
-
-            const SizedBox(height: 8),
-
-            Text(
-              "Your personal fitness & wellness coach",
+              'How can I help you today?',
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 13, color: Colors.grey.shade700),
-            ),
-
-            const SizedBox(height: 20),
-
-            // ====================================================
-            // DESCRIPTION
-            // ====================================================
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
-
-              decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.55),
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: Colors.white),
-              ),
-
-              child: const Text(
-                "Ask me anything about your health, diet or workout.",
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 12),
+              style: TextStyle(
+                fontSize: 21,
+                fontWeight: FontWeight.w700,
+                color: AppColors.primaryDark,
               ),
             ),
+            const SizedBox(height: 8),
+            const Text(
+              'Ask about your health, diet or workout.',
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 13, color: AppColors.muted),
+            ),
+            const SizedBox(height: 24),
+            for (final starter in _starters)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 10),
+                child: Material(
+                  color: Colors.white,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                    side: const BorderSide(color: AppColors.border),
+                  ),
+                  clipBehavior: Clip.antiAlias,
+                  child: ListTile(
+                    leading: Icon(
+                      starter.$1,
+                      size: 20,
+                      color: AppColors.primary,
+                    ),
+                    title: Text(
+                      starter.$2,
+                      style: const TextStyle(fontSize: 13),
+                    ),
+                    onTap: () {
+                      _controller.text = starter.$2;
+                      _sendMessage();
+                    },
+                  ),
+                ),
+              ),
           ],
         ),
       ),
@@ -926,119 +799,37 @@ class _AiCoachScreenState extends State<AiCoachScreen> {
 
   Widget _buildInput() {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(14, 8, 14, 18),
-
+      padding: const EdgeInsets.fromLTRB(14, 8, 14, 12),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.end,
         children: [
-          // ======================================================
-          // TEXT FIELD
-          // ======================================================
           Expanded(
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(30),
-
-              child: BackdropFilter(
-                filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
-
-                child: TextField(
-                  controller: _controller,
-
-                  textInputAction: TextInputAction.send,
-
-                  onSubmitted: (_) {
-                    _sendMessage();
-                  },
-
-                  decoration: InputDecoration(
-                    hintText: "Ask FitNova AI...",
-
-                    hintStyle: TextStyle(color: Colors.grey.shade600),
-
-                    filled: true,
-
-                    fillColor: Colors.white.withOpacity(0.72),
-
-                    contentPadding: const EdgeInsets.symmetric(
-                      horizontal: 20,
-                      vertical: 15,
-                    ),
-
-                    // ==================================================
-                    // NORMAL BORDER
-                    // ==================================================
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(30),
-
-                      borderSide: BorderSide(
-                        color: Colors.white.withOpacity(0.8),
-                      ),
-                    ),
-
-                    // ==================================================
-                    // ENABLED BORDER
-                    // ==================================================
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(30),
-
-                      borderSide: BorderSide(
-                        color: Colors.white.withOpacity(0.8),
-                      ),
-                    ),
-
-                    // ==================================================
-                    // FOCUSED BORDER
-                    // ==================================================
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(30),
-
-                      borderSide: BorderSide(
-                        color: _currentChatColor,
-                        width: 1.5,
-                      ),
-                    ),
-                  ),
-                ),
+            child: TextField(
+              controller: _controller,
+              minLines: 1,
+              maxLines: 4,
+              textInputAction: TextInputAction.send,
+              onSubmitted: (_) {
+                if (!_isLoading) _sendMessage();
+              },
+              style: const TextStyle(fontSize: 14),
+              decoration: const InputDecoration(
+                hintText: 'Message your coach',
+                filled: true,
+                fillColor: Colors.white,
               ),
             ),
           ),
-
-          const SizedBox(width: 9),
-
-          // ======================================================
-          // SEND BUTTON
-          // ======================================================
-          Container(
-            width: 52,
-            height: 52,
-
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-
-              gradient: LinearGradient(
-                colors: [
-                  _currentChatColor,
-                  _currentChatColor.withOpacity(0.72),
-                ],
-              ),
-
-              boxShadow: [
-                BoxShadow(
-                  color: _currentChatColor.withOpacity(0.25),
-                  blurRadius: 12,
-                  spreadRadius: 1,
-                ),
-              ],
+          const SizedBox(width: 8),
+          IconButton.filled(
+            tooltip: 'Send',
+            onPressed: _isLoading ? null : _sendMessage,
+            style: IconButton.styleFrom(
+              backgroundColor: AppColors.primary,
+              foregroundColor: Colors.white,
+              fixedSize: const Size(48, 48),
             ),
-
-            child: IconButton(
-              onPressed: _isLoading ? null : _sendMessage,
-
-              icon: const Icon(
-                Icons.send_rounded,
-                color: Colors.white,
-                size: 22,
-              ),
-            ),
+            icon: const Icon(Icons.arrow_upward_rounded),
           ),
         ],
       ),
@@ -1051,234 +842,82 @@ class _AiCoachScreenState extends State<AiCoachScreen> {
 
   Widget _buildSidebar() {
     return Drawer(
-      width: 315,
-
-      backgroundColor: Colors.transparent,
-
-      elevation: 0,
-
-      child: ClipRRect(
-        borderRadius: const BorderRadius.only(
-          topRight: Radius.circular(30),
-          bottomRight: Radius.circular(30),
-        ),
-
-        child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 25, sigmaY: 25),
-
-          child: Container(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [
-                  Colors.white.withOpacity(0.78),
-                  const Color(0xFFE8F0E5).withOpacity(0.70),
-                  const Color(0xffdff7ff).withOpacity(0.65),
-                ],
-              ),
-
-              border: Border.all(color: Colors.white.withOpacity(0.8)),
-            ),
-
-            child: SafeArea(
-              child: Column(
+      width: 300,
+      backgroundColor: Colors.white,
+      surfaceTintColor: Colors.white,
+      child: SafeArea(
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 14, 8, 12),
+              child: Row(
                 children: [
-                  // =================================================
-                  // SIDEBAR HEADER
-                  // =================================================
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(18, 18, 12, 10),
-
-                    child: Row(
-                      children: [
-                        Container(
-                          width: 48,
-                          height: 48,
-
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-
-                            gradient: LinearGradient(
-                              colors: [
-                                _currentChatColor,
-                                _currentChatColor.withOpacity(0.70),
-                                const Color(0xff54d8d0),
-                              ],
-                            ),
-                          ),
-
-                          child: const Icon(
-                            Icons.smart_toy_rounded,
-                            color: Colors.white,
-                            size: 26,
-                          ),
-                        ),
-
-                        const SizedBox(width: 12),
-
-                        const Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                "FitNova AI Coach",
-                                style: TextStyle(
-                                  fontSize: 17,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                              SizedBox(height: 3),
-                              Text(
-                                "Your personal health coach",
-                                style: TextStyle(
-                                  fontSize: 11,
-                                  color: Colors.black54,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-
-                        IconButton(
-                          icon: const Icon(Icons.close_rounded),
-                          onPressed: () {
-                            Navigator.pop(context);
-                          },
-                        ),
-                      ],
-                    ),
-                  ),
-
-                  // =================================================
-                  // NEW CHAT
-                  // =================================================
-                  Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 8,
-                    ),
-
-                    child: GestureDetector(
-                      onTap: () {
-                        Navigator.pop(context);
-
-                        // IMPORTANT:
-                        // Does NOT create a database row.
-                        _startNewChat();
-                      },
-
-                      child: Container(
-                        height: 52,
-
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            colors: [
-                              _currentChatColor.withOpacity(0.14),
-                              _currentChatColor.withOpacity(0.08),
-                            ],
-                          ),
-
-                          borderRadius: BorderRadius.circular(18),
-
-                          border: Border.all(
-                            color: Colors.white.withOpacity(0.9),
-                          ),
-                        ),
-
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-
-                          children: [
-                            Icon(Icons.add_rounded, color: _currentChatColor),
-
-                            const SizedBox(width: 8),
-
-                            Text(
-                              "New Chat",
-                              style: TextStyle(
-                                color: _currentChatColor,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ],
-                        ),
+                  const Expanded(
+                    child: Text(
+                      'Your chats',
+                      style: TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.primaryDark,
                       ),
                     ),
                   ),
-
-                  const SizedBox(height: 8),
-
-                  // =================================================
-                  // LOADING
-                  // =================================================
-                  if (_isLoadingChats)
-                    Expanded(
-                      child: Center(
-                        child: CircularProgressIndicator(
-                          color: _currentChatColor,
-                        ),
-                      ),
-                    )
-                  else ...[
-                    // ===============================================
-                    // PINNED
-                    // ===============================================
-                    if (_chats.any((chat) => chat["is_pinned"] == true))
-                      _buildChatSection("PINNED", true),
-
-                    // ===============================================
-                    // RECENT
-                    // ===============================================
-                    _buildChatSection("RECENT CHATS", false),
-                  ],
-
-                  // =================================================
-                  // FOOTER
-                  // =================================================
-                  Padding(
-                    padding: const EdgeInsets.all(16),
-
-                    child: Container(
-                      padding: const EdgeInsets.all(14),
-
-                      decoration: BoxDecoration(
-                        color: Colors.white.withOpacity(0.45),
-
-                        borderRadius: BorderRadius.circular(18),
-
-                        border: Border.all(
-                          color: Colors.white.withOpacity(0.8),
-                        ),
-                      ),
-
-                      child: Row(
-                        children: [
-                          Icon(
-                            Icons.auto_awesome,
-                            size: 20,
-                            color: _currentChatColor,
-                          ),
-
-                          const SizedBox(width: 10),
-
-                          const Expanded(
-                            child: Text(
-                              "Chats older than 30 days are automatically removed.",
-                              style: TextStyle(
-                                fontSize: 11,
-                                color: Colors.black54,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
+                  IconButton(
+                    icon: const Icon(Icons.close_rounded),
+                    onPressed: () => Navigator.pop(context),
                   ),
                 ],
               ),
             ),
-          ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 14),
+              child: SizedBox(
+                width: double.infinity,
+                height: 44,
+                child: FilledButton.icon(
+                  onPressed: () {
+                    Navigator.pop(context);
+
+                    // Does NOT create a database row.
+                    _startNewChat();
+                  },
+                  icon: const Icon(Icons.add_rounded, size: 20),
+                  label: const Text('New chat'),
+                  style: FilledButton.styleFrom(
+                    backgroundColor: AppColors.primary,
+                    foregroundColor: Colors.white,
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 8),
+            if (_isLoadingChats)
+              const Expanded(child: Center(child: CircularProgressIndicator()))
+            else if (_chats.isEmpty)
+              const Expanded(
+                child: Center(
+                  child: Text(
+                    'No chats yet',
+                    style: TextStyle(fontSize: 13, color: AppColors.muted),
+                  ),
+                ),
+              )
+            else ...[
+              if (_chats.any((chat) => chat["is_pinned"] == true))
+                _buildChatSection("PINNED", true),
+              _buildChatSection("RECENT", false),
+              if (_chats.every((chat) => chat["is_pinned"] == true))
+                const Spacer(),
+            ],
+            const Divider(height: 1, color: AppColors.border),
+            const Padding(
+              padding: EdgeInsets.all(14),
+              child: Text(
+                'Chats older than 30 days are removed automatically.',
+                style: TextStyle(fontSize: 11, color: AppColors.muted),
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -1341,20 +980,19 @@ class _AiCoachScreenState extends State<AiCoachScreen> {
 
                 final color = _getChatColor(chat);
 
-                return Container(
-                  margin: const EdgeInsets.only(bottom: 7),
-
-                  decoration: BoxDecoration(
-                    color: isCurrent
-                        ? color.withOpacity(0.13)
-                        : Colors.white.withOpacity(0.35),
-
-                    borderRadius: BorderRadius.circular(16),
-
-                    border: Border.all(color: Colors.white.withOpacity(0.75)),
-                  ),
+                return Padding(
+                  padding: const EdgeInsets.only(bottom: 4),
 
                   child: ListTile(
+                    dense: true,
+                    selected: isCurrent,
+                    selectedTileColor: AppColors.tint,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    contentPadding: const EdgeInsets.only(left: 12, right: 0),
+                    horizontalTitleGap: 10,
+
                     // =================================================
                     // OPEN CHAT
                     // =================================================
@@ -1367,25 +1005,12 @@ class _AiCoachScreenState extends State<AiCoachScreen> {
                     // =================================================
                     // CHAT ICON
                     // =================================================
-                    leading: Container(
-                      width: 38,
-                      height: 38,
-
-                      decoration: BoxDecoration(
-                        color: color.withOpacity(0.15),
-
-                        borderRadius: BorderRadius.circular(11),
-                      ),
-
-                      child: Icon(
-                        chat["is_pinned"] == true
-                            ? Icons.push_pin_rounded
-                            : Icons.chat_bubble_outline_rounded,
-
-                        color: color,
-
-                        size: 19,
-                      ),
+                    leading: Icon(
+                      chat["is_pinned"] == true
+                          ? Icons.push_pin_rounded
+                          : Icons.chat_bubble_outline_rounded,
+                      color: color,
+                      size: 18,
                     ),
 
                     // =================================================
@@ -1401,6 +1026,7 @@ class _AiCoachScreenState extends State<AiCoachScreen> {
                       style: const TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
+                        color: AppColors.ink,
                       ),
                     ),
 
@@ -1467,7 +1093,7 @@ class _AiCoachScreenState extends State<AiCoachScreen> {
 
                                 SizedBox(width: 10),
 
-                                Text("Change color"),
+                                Text("Icon color"),
                               ],
                             ),
                           ),
@@ -1540,14 +1166,14 @@ class _AiCoachScreenState extends State<AiCoachScreen> {
 
   // Chats saved with the old purple default follow the app theme.
   Color _themedColor(int value) =>
-      Color(value == 0xFF7652E8 ? 0xFF245B47 : value);
+      Color(value == 0xFF7652E8 || value == 0xFF245B47 ? 0xFF235844 : value);
 
   Color _getChatColor(Map<String, dynamic> chat) {
     final value = chat["color"];
 
     // Default color
     if (value == null) {
-      return const Color(0xFF245B47);
+      return AppColors.primary;
     }
 
     // Supabase integer
@@ -1564,7 +1190,7 @@ class _AiCoachScreenState extends State<AiCoachScreen> {
       }
     }
 
-    return const Color(0xFF245B47);
+    return AppColors.primary;
   }
 
   // ============================================================

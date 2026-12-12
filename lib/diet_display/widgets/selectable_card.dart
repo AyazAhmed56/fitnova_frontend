@@ -26,11 +26,11 @@ class SelectableCard extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: selected
-              ? const Color(0xFF245B47).withOpacity(.08)
+              ? const Color(0xFF235844).withOpacity(.08)
               : Colors.white,
           borderRadius: BorderRadius.circular(18),
           border: Border.all(
-            color: selected ? const Color(0xFF245B47) : Colors.grey.shade300,
+            color: selected ? const Color(0xFF235844) : Colors.grey.shade300,
             width: selected ? 2 : 1,
           ),
           boxShadow: [
@@ -46,7 +46,7 @@ class SelectableCard extends StatelessWidget {
             CircleAvatar(
               radius: 24,
               backgroundColor: selected
-                  ? const Color(0xFF245B47)
+                  ? const Color(0xFF235844)
                   : Colors.grey.shade200,
               child: Icon(
                 icon,
@@ -76,7 +76,7 @@ class SelectableCard extends StatelessWidget {
             ),
 
             if (selected)
-              const Icon(Icons.check_circle, color: Color(0xFF245B47)),
+              const Icon(Icons.check_circle, color: Color(0xFF235844)),
           ],
         ),
       ),

@@ -1,17 +1,22 @@
-import 'dart:ui';
-
-import 'package:fitnova/ai_coach/ai_coach_screen.dart';
-import 'package:fitnova/diet_display/display_screen/dailymeal.dart';
-import 'package:fitnova/diet_display/display_screen/macro_nutrition_page.dart';
-import 'package:fitnova/diet_display/display_screen/shoppinglist.dart';
-import 'package:fitnova/planner_screens/diet/dietprefer.dart';
-import 'package:fitnova/planner_screens/diet/skin.dart';
-import 'package:fitnova/planner_screens/diet/hair.dart';
-import 'package:fitnova/diet_display/widgets/nutrition_search_bar.dart';
-import 'package:fitnova/models/user_profile_model.dart';
-import 'package:fitnova/services/supabase_service.dart';
+import '../../theme/app_background.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+
+import '../../navigation/main_tab.dart';
+import '../../planner_screens/diet/hair.dart';
+import '../../planner_screens/diet/skin.dart';
+import '../../planner_screens/meal_plan_setup.dart';
+import '../../services/daily_log.dart';
+import '../../services/supabase_service.dart';
+import '../../utils/plan_data.dart';
+import '../../widgets/design.dart';
+import '../../widgets/tracker.dart';
+import '../widgets/nutrition_search_bar.dart';
+import 'dailymeal.dart';
+import 'diet_view.dart';
+import 'macro_nutrition_page.dart';
+import 'mealreceipe.dart';
+import 'shoppinglist.dart';
 
 class DietHome extends StatefulWidget {
   const DietHome({super.key});
@@ -21,1157 +26,125 @@ class DietHome extends StatefulWidget {
 }
 
 class _DietHomeState extends State<DietHome> {
-  static const Color darkGreen = Color(0xFF174634);
-  static const Color primaryGreen = Color(0xFF174634);
-  static const Color textGreen = Color(0xFF174634);
+  final _service = SupabaseService();
 
-  final SupabaseService _supabase = SupabaseService();
-
-  UserProfileModel? _profile;
-  Map<String, dynamic>? _mealPlan;
-
-  bool _pageLoading = true;
-  bool generateMealPlan = false;
-  String? _pageError;
+  Map<String, dynamic>? _plan;
+  bool _loading = true;
+  bool _failed = false;
 
   @override
   void initState() {
     super.initState();
-    _loadPageData();
+    mainTab.addListener(_onTab);
+    _load();
   }
 
-  Future<void> _loadPageData() async {
+  @override
+  void dispose() {
+    mainTab.removeListener(_onTab);
+    super.dispose();
+  }
+
+  void _onTab() {
+    if (mainTab.value == 1) _load();
+  }
+
+  Future<void> _load() async {
     try {
-      final user = Supabase.instance.client.auth.currentUser;
-
-      if (user == null) {
-        if (!mounted) return;
-        setState(() {
-          _pageLoading = false;
-          _pageError = 'User is not logged in.';
-        });
-        return;
-      }
-
-      final results = await Future.wait([
-        _supabase.getUserProfile(user.id),
-        _supabase.getMealPlan(user.id),
-      ]);
-
+      final uid = Supabase.instance.client.auth.currentUser!.id;
+      await DailyLog.load();
+      final plan = await _service.getMealPlan(uid);
       if (!mounted) return;
-
       setState(() {
-        _profile = results[0] as UserProfileModel?;
-        _mealPlan = results[1] as Map<String, dynamic>?;
-        _pageLoading = false;
-        _pageError = null;
+        _plan = plan != null && !_service.isPlanExpired(plan) ? plan : null;
+        _loading = false;
+        _failed = false;
       });
     } catch (e) {
-      if (!mounted) return;
-
-      setState(() {
-        _pageLoading = false;
-        _pageError = e.toString().replaceFirst('Exception: ', '');
-      });
+      debugPrint('Diet load error: $e');
+      if (mounted) {
+        setState(() {
+          _loading = false;
+          _failed = true;
+        });
+      }
     }
   }
 
-  Future<void> _generateNewMealPlan() async {
-    // Ask diet-specific questions every time the user starts/restarts a plan.
-    await Navigator.push(
-      context,
-      MaterialPageRoute(builder: (_) => const DietPreference()),
-    );
-    if (mounted) await _loadPageData();
+  Future<void> _push(Widget page) async {
+    await Navigator.push(context, MaterialPageRoute(builder: (_) => page));
+    if (mounted) await _load();
   }
 
   @override
   Widget build(BuildContext context) {
-    // Prevent the entire DietHome layout from being resized when the
-    // browser/mobile keyboard opens. This keeps the TextField mounted
-    // and prevents focus/cursor from being lost.
-    return Container(
-      decoration: const BoxDecoration(
-        image: DecorationImage(
-          image: AssetImage("assets/diet_background.png"),
-          fit: BoxFit.cover,
-        ),
-      ),
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
-        child: Scaffold(
-          backgroundColor: Colors.transparent,
-          resizeToAvoidBottomInset: false,
-
-          appBar: AppBar(
-            backgroundColor: Colors.transparent,
-            elevation: 0,
-            centerTitle: true,
-            toolbarHeight: 52,
-            title: const Text(
-              "Dashboard",
-              style: TextStyle(
-                fontSize: 21,
-                fontWeight: FontWeight.w700,
-                color: Color(0xFF174634),
-              ),
-            ),
-          ),
-
-          body: _buildBody(context),
-
-          floatingActionButton: FloatingActionButton(
-            heroTag: "diet_ai_coach_fab",
-            backgroundColor: const Color(0xffA8DB69),
-            elevation: 5,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(50),
-            ),
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (_) => const AiCoachScreen(),
-                ),
-              );
-            },
-            child: const Icon(
-              Icons.smart_toy_rounded,
-              color: Color(0xFF174634),
-            ),
+    if (_loading) {
+      return const AppBackground.diet(child: Scaffold(body: Center(child: CircularProgressIndicator())));
+    }
+    if (_failed) {
+      return AppBackground.diet(child: Scaffold(
+        body: Center(
+          child: TextButton(
+            onPressed: _load,
+            child: const Text('Could not load your meals. Tap to retry.'),
           ),
         ),
-      ),
-    );
-  }
-
-  Widget _buildBody(BuildContext context) {
-    final size = MediaQuery.sizeOf(context);
-    final sw = size.width;
-    final sh = size.height;
-
-    if (_pageLoading) {
-      return const Center(
-        child: CircularProgressIndicator(),
-      );
+      ));
     }
 
-    if (_pageError != null) {
-      return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Text(
-            _pageError!,
-            textAlign: TextAlign.center,
-          ),
-        ),
-      );
-    }
+    final day = todayOfMealPlan(_plan);
+    final expiry = _plan == null
+        ? null
+        : _service.formatRemainingTime(_service.getRemainingTime(_plan!));
 
-    if (_profile == null) {
-      return const Center(
-        child: Text("Profile not found"),
-      );
-    }
-
-    if (generateMealPlan) {
-      return const Center(
-        child: CircularProgressIndicator(),
-      );
-    }
-
-    if (_mealPlan == null) {
-      return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Icon(Icons.restaurant_menu, size: 54, color: primaryGreen),
-              const SizedBox(height: 14),
-              const Text("No Meal Plan Generated Yet", textAlign: TextAlign.center),
-              const SizedBox(height: 16),
-              ElevatedButton.icon(
-                onPressed: _generateNewMealPlan,
-                icon: const Icon(Icons.auto_awesome),
-                label: const Text("Answer Diet Questions"),
-              ),
-              const SizedBox(height: 10),
-              OutlinedButton.icon(
-                onPressed: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (_) => const SkinScreen()),
-                ),
-                icon: const Icon(Icons.face_retouching_natural),
-                label: const Text("Skin Questions"),
-              ),
-              OutlinedButton.icon(
-                onPressed: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (_) => const HairScreen()),
-                ),
-                icon: const Icon(Icons.content_cut),
-                label: const Text("Hair Questions"),
-              ),
-            ],
-          ),
-        ),
-      );
-    }
-
-    final mealPlan = _mealPlan!;
-
-    final bool planExpired =
-        _supabase.isPlanExpired(mealPlan);
-
-    final String remainingTime =
-        _supabase.formatRemainingTime(
-      _supabase.getRemainingTime(mealPlan),
-    );
-
-    final double progress =
-        _supabase.getPlanProgress(mealPlan);
-
-    if (planExpired) {
-      return _buildExpiredPlan(
-        context,
-        sw,
-        sh,
-      );
-    }
-
-    final days = Map<String, dynamic>.from(
-      mealPlan["days"] ?? {},
-    );
-
-    final day = Map<String, dynamic>.from(
-      days["Day1"] ?? {},
-    );
-
-    final dailyTarget = Map<String, dynamic>.from(
-      day["dailyTarget"] ?? {},
-    );
-
-    return SafeArea(
-      child: SingleChildScrollView(
-        physics: const BouncingScrollPhysics(),
-        keyboardDismissBehavior:
-            ScrollViewKeyboardDismissBehavior.manual,
-        padding: EdgeInsets.only(
-          left: sw * .045,
-          right: sw * .045,
-          top: 4,
-          bottom: 28,
-        ),
-        child: Column(
-          children: [
-            _buildMealPlanStatus(
-              remainingTime: remainingTime,
-              progress: progress,
-            ),
-
-            SizedBox(height: sh * .018),
-
-            // ==========================================================
-            // NUTRITION SEARCH
-            // ==========================================================
-
-            GlassCard(
-              padding: const EdgeInsets.all(14),
-              borderRadius: BorderRadius.circular(22),
-              child: Column(
-                crossAxisAlignment:
-                    CrossAxisAlignment.start,
-                children: [
-                  const Row(
-                    children: [
-                      Icon(
-                        Icons.search_rounded,
-                        size: 21,
-                        color: primaryGreen,
-                      ),
-                      SizedBox(width: 8),
-                      Text(
-                        "Nutrition Search",
-                        style: TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.w700,
-                          color: textGreen,
-                        ),
-                      ),
-                    ],
+    return AppBackground.diet(child: Scaffold(
+      body: SafeArea(
+        child: RefreshIndicator(
+          onRefresh: _load,
+          child: ValueListenableBuilder<Set<String>>(
+            valueListenable: DailyLog.done,
+            builder: (context, done, _) => DietView(
+              meals: mealsOf(day),
+              dailyTarget: asMap(day['dailyTarget']),
+              done: done,
+              onMeal: (meal) => _push(MealRecipeScreen(meal: meal)),
+              onGenerate: () => _push(const MealPlanSetup()),
+              onAllMeals: () => _push(const DailyMeal()),
+              more: [
+                if (_plan != null) ...[
+                  Text('Plan expires in $expiry', style: mutedStyle),
+                  const SizedBox(height: 8),
+                  LinkTile(
+                    Icons.restaurant_menu,
+                    '2-day meal plan',
+                    () => _push(const DailyMeal()),
                   ),
-
-                  const SizedBox(height: 5),
-
-                  Text(
-                    "Find foods rich in protein, calcium, iron and more",
-                    style: TextStyle(
-                      fontSize: 12.5,
-                      height: 1.25,
-                      color: Colors.grey.shade700,
-                    ),
-                  ),
-
-                  const SizedBox(height: 11),
-
-                  // IMPORTANT:
-                  // This widget owns its controller and focus node.
-                  // Typing here does NOT rebuild DietHome.
-                  NutritionSearchBar(
-                    onSearch: (query) {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) =>
-                              MacroNutritionPage(
-                            initialQuery: query,
-                          ),
-                        ),
-                      );
-                    },
+                  LinkTile(
+                    Icons.shopping_cart_outlined,
+                    'Shopping list',
+                    () => _push(const ShoppingList()),
                   ),
                 ],
-              ),
-            ),
-
-            SizedBox(height: sh * .018),
-
-            ActionButton(
-              icon: Icons.restaurant_menu_rounded,
-              title: "View 2-Day Meal Plan",
-              onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => const DailyMeal(),
-                  ),
-                );
-              },
-            ),
-
-            const SizedBox(height: 10),
-
-            ActionButton(
-              icon: Icons.shopping_cart_outlined,
-              title: "Shopping List",
-              onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => const ShoppingList(),
-                  ),
-                );
-              },
-            ),
-
-            SizedBox(height: sh * .018),
-
-            ActionButton(
-              icon: Icons.face_retouching_natural_rounded,
-              title: "Skin Care",
-              onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => const SkinScreen(),
-                  ),
-                );
-              },
-            ),
-
-            const SizedBox(height: 10),
-
-            ActionButton(
-              icon: Icons.face_3_rounded,
-              title: "Hair Care",
-              onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => const HairScreen(),
-                  ),
-                );
-              },
-            ),
-
-            SizedBox(height: sh * .022),
-
-            _buildStatsGrid(
-              dailyTarget: dailyTarget,
-            ),
-
-            const SizedBox(height: 12),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildMealPlanStatus({
-    required String remainingTime,
-    required double progress,
-  }) {
-    return GlassCard(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
-      borderRadius: BorderRadius.circular(22),
-
-      child: Column(
-        children: [
-          Row(
-            children: [
-              // ICON
-              Container(
-                height: 37,
-                width: 37,
-
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: darkGreen,
-
-                  boxShadow: [
-                    BoxShadow(
-                      color: darkGreen.withOpacity(.20),
-                      blurRadius: 10,
-                      offset: const Offset(0, 4),
-                    ),
-                  ],
+                LinkTile(
+                  Icons.face_retouching_natural,
+                  'Skin care',
+                  () => _push(const SkinScreen()),
                 ),
-
-                child: const Icon(
-                  Icons.timer_rounded,
-                  color: Colors.white,
-                  size: 20,
+                LinkTile(
+                  Icons.content_cut,
+                  'Hair care',
+                  () => _push(const HairScreen()),
                 ),
-              ),
-
-              const SizedBox(width: 11),
-
-              // TEXT
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-
-                  children: [
-                    const Text(
-                      "Meal Plan",
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700,
-                        color: textGreen,
-                      ),
-                    ),
-
-                    const SizedBox(height: 3),
-
-                    RichText(
-                      text: TextSpan(
-                        style: TextStyle(
-                          fontSize: 11.5,
-                          color: Colors.grey.shade700,
-                        ),
-
-                        children: [
-                          const TextSpan(text: "Plan expires in "),
-
-                          TextSpan(
-                            text: remainingTime,
-
-                            style: const TextStyle(
-                              color: Color(0xFF245B47),
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-
-              // PERCENTAGE
-              Text(
-                "${(progress * 100).toInt()}%",
-
-                style: const TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w700,
-                  color: Colors.black87,
-                ),
-              ),
-            ],
-          ),
-
-          const SizedBox(height: 9),
-
-          ClipRRect(
-            borderRadius: BorderRadius.circular(20),
-
-            child: LinearProgressIndicator(
-              value: progress,
-              minHeight: 7,
-
-              backgroundColor: Colors.white.withOpacity(.65),
-
-              valueColor: const AlwaysStoppedAnimation(Color(0xff39D353)),
-            ),
-          ),
-
-          const SizedBox(height: 8),
-
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  "Your meal plan is",
-
-                  style: TextStyle(fontSize: 11.5, color: Colors.grey.shade700),
-                ),
-              ),
-
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 5,
-                ),
-
-                decoration: BoxDecoration(
-                  color: darkGreen,
-                  borderRadius: BorderRadius.circular(30),
-                ),
-
-                child: const Row(
-                  mainAxisSize: MainAxisSize.min,
-
-                  children: [
-                    Icon(Icons.check_rounded, size: 12, color: Colors.white),
-
-                    SizedBox(width: 4),
-
-                    Text(
-                      "Active",
-                      style: TextStyle(
-                        fontSize: 11,
-                        color: Colors.white,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-
-  // ================================================================
-  // NEW 2 × 2 STATISTICS GRID
-  // ================================================================
-
-  Widget _buildStatsGrid({required Map<String, dynamic> dailyTarget}) {
-    return Column(
-      children: [
-        // ------------------------------------------------------------
-        // ROW 1
-        // ------------------------------------------------------------
-        Row(
-          children: [
-            Expanded(
-              child: LargeStatCard(
-                icon: Icons.local_fire_department_rounded,
-                iconColor: Colors.orange,
-                backgroundColor: const Color(0xfffff5e8),
-                value: "${dailyTarget["calories"]}",
-                unit: "kcal",
-                title: "Calories",
-              ),
-            ),
-
-            const SizedBox(width: 10),
-
-            Expanded(
-              child: LargeStatCard(
-                icon: Icons.eco_rounded,
-                iconColor: const Color(0xff4E9F62),
-                backgroundColor: const Color(0xffeef8ee),
-                value: "${dailyTarget["protein"]}",
-                unit: "g",
-                title: "Protein",
-              ),
-            ),
-          ],
-        ),
-
-        const SizedBox(height: 10),
-
-        // ------------------------------------------------------------
-        // ROW 2
-        // ------------------------------------------------------------
-        Row(
-          children: [
-            Expanded(
-              child: LargeStatCard(
-                icon: Icons.water_drop_rounded,
-                iconColor: const Color(0xff318BEA),
-                backgroundColor: const Color(0xffedf6ff),
-                value: "${dailyTarget["water"]}",
-                unit: "L",
-                title: "Water",
-              ),
-            ),
-
-            const SizedBox(width: 10),
-
-            Expanded(
-              child: LargeStatCard(
-                icon: Icons.nightlight_round,
-                iconColor: const Color(0xFF245B47),
-                backgroundColor: const Color(0xFFF7F9F5),
-                value: "${dailyTarget["sleep"]}",
-                unit: "hrs",
-                title: "Sleep",
-              ),
-            ),
-          ],
-        ),
-      ],
-    );
-  }
-
-  // ================================================================
-  // EXPIRED PLAN
-  // ================================================================
-
-  Widget _buildExpiredPlan(BuildContext context, double sw, double sh) {
-    return SafeArea(
-      child: Padding(
-        padding: EdgeInsets.all(sw * .06),
-
-        child: Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-
-            children: [
-              Icon(
-                Icons.fitness_center_rounded,
-                size: sw * .22,
-                color: Colors.orange,
-              ),
-
-              SizedBox(height: sh * .03),
-
-              Text(
-                "Meal Plan Expired",
-                textAlign: TextAlign.center,
-
-                style: TextStyle(
-                  fontSize: sw * .065,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-
-              SizedBox(height: sh * .018),
-
-              Text(
-                "Your meal plan has completed its 2-day diet cycle.",
-                textAlign: TextAlign.center,
-
-                style: TextStyle(
-                  fontSize: sw * .042,
-                  color: Colors.grey.shade700,
-                ),
-              ),
-
-              SizedBox(height: sh * .012),
-
-              Text(
-                "Generate a fresh meal plan based on your latest fitness progress to continue improving safely and effectively.",
-                textAlign: TextAlign.center,
-
-                style: TextStyle(
-                  fontSize: sw * .038,
-                  color: Colors.grey.shade600,
-                ),
-              ),
-
-              SizedBox(height: sh * .05),
-
-              SizedBox(
-                width: double.infinity,
-                height: sh * .065,
-
-                child: ElevatedButton.icon(
-                  icon: const Icon(Icons.refresh),
-
-                  label: const Text("Generate New Meal"),
-
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF245B47),
-                    foregroundColor: Colors.white,
-
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                  ),
-
-                  onPressed: generateMealPlan
-                      ? null
-                      : () async {
-                          final confirm = await showDialog<bool>(
-                            context: context,
-
-                            builder: (context) {
-                              return AlertDialog(
-                                title: const Text("Generate New Plan"),
-
-                                content: const Text(
-                                  "This will replace your current meal plan. Continue?",
-                                ),
-
-                                actions: [
-                                  TextButton(
-                                    onPressed: () {
-                                      Navigator.pop(context, false);
-                                    },
-
-                                    child: const Text("Cancel"),
-                                  ),
-
-                                  ElevatedButton(
-                                    onPressed: () {
-                                      Navigator.pop(context, true);
-                                    },
-
-                                    child: const Text("Generate"),
-                                  ),
-                                ],
-                              );
-                            },
-                          );
-
-                          if (confirm != true) {
-                            return;
-                          }
-
-                          final messenger = ScaffoldMessenger.of(context);
-
-                          try {
-                            setState(() {
-                              generateMealPlan = true;
-                            });
-
-                            final user =
-                                Supabase.instance.client.auth.currentUser;
-
-                            if (user == null) return;
-
-                            await SupabaseService().generateAndSaveMealPlan(
-                              user.id,
-                            );
-
-                            if (mounted) {
-                              setState(() {});
-                            }
-
-                            if (!mounted) return;
-
-                            messenger.showSnackBar(
-                              const SnackBar(
-                                content: Text(
-                                  "New meal plan generated successfully",
-                                ),
-                              ),
-                            );
-                          } catch (e) {
-                            if (!mounted) return;
-
-                            messenger.showSnackBar(
-                              SnackBar(content: Text(e.toString())),
-                            );
-                          } finally {
-                            if (mounted) {
-                              setState(() {
-                                generateMealPlan = false;
-                              });
-                            }
-                          }
-                        },
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-// ====================================================================
-// ACTION BUTTON
-// ====================================================================
-
-class ActionButton extends StatelessWidget {
-  final IconData icon;
-  final String title;
-  final VoidCallback onTap;
-
-  const ActionButton({
-    super.key,
-    required this.icon,
-    required this.title,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: Colors.transparent,
-
-      child: InkWell(
-        onTap: onTap,
-
-        borderRadius: BorderRadius.circular(17),
-
-        child: Ink(
-          height: 50,
-
-          decoration: BoxDecoration(
-            gradient: const LinearGradient(
-              begin: Alignment.centerLeft,
-              end: Alignment.centerRight,
-
-              colors: [Color(0xFF174634), Color(0xFF245B47)],
-            ),
-
-            borderRadius: BorderRadius.circular(17),
-
-            boxShadow: [
-              BoxShadow(
-                color: const Color(0xFF174634).withOpacity(.20),
-
-                blurRadius: 10,
-                offset: const Offset(0, 4),
-              ),
-            ],
-          ),
-
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 15),
-
-            child: Row(
-              children: [
-                Container(
-                  height: 31,
-                  width: 31,
-
-                  decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(.14),
-                    shape: BoxShape.circle,
-                  ),
-
-                  child: Icon(icon, color: Colors.white, size: 17),
-                ),
-
-                const SizedBox(width: 11),
-
-                Expanded(
-                  child: Text(
-                    title,
-
-                    style: const TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w700,
-                      color: Colors.white,
-                    ),
-                  ),
-                ),
-
-                Container(
-                  height: 25,
-                  width: 25,
-
-                  decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(.10),
-                    shape: BoxShape.circle,
-                  ),
-
-                  child: const Icon(
-                    Icons.arrow_forward_ios_rounded,
-                    color: Colors.white,
-                    size: 12,
-                  ),
+                const SizedBox(height: 8),
+                NutritionSearchBar(
+                  onSearch: (query) =>
+                      _push(MacroNutritionPage(initialQuery: query)),
                 ),
               ],
             ),
           ),
         ),
       ),
-    );
-  }
-}
-
-// ====================================================================
-// NEW LARGE STAT CARD
-// ====================================================================
-
-class LargeStatCard extends StatelessWidget {
-  final IconData icon;
-  final Color iconColor;
-  final Color backgroundColor;
-  final String value;
-  final String unit;
-  final String title;
-
-  const LargeStatCard({
-    super.key,
-    required this.icon,
-    required this.iconColor,
-    required this.backgroundColor,
-    required this.value,
-    required this.unit,
-    required this.title,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      height: 125,
-
-      padding: const EdgeInsets.all(14),
-
-      decoration: BoxDecoration(
-        color: Colors.white.withOpacity(.50),
-
-        borderRadius: BorderRadius.circular(22),
-
-        border: Border.all(color: Colors.white.withOpacity(.75), width: 1.2),
-
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(.07),
-            blurRadius: 14,
-            offset: const Offset(0, 6),
-          ),
-        ],
-      ),
-
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-
-        children: [
-          // ----------------------------------------------------------
-          // TOP ICON + TITLE
-          // ----------------------------------------------------------
-          Row(
-            children: [
-              Container(
-                height: 35,
-                width: 35,
-
-                decoration: BoxDecoration(
-                  color: backgroundColor,
-                  shape: BoxShape.circle,
-                ),
-
-                child: Icon(icon, color: iconColor, size: 19),
-              ),
-
-              const SizedBox(width: 9),
-
-              Expanded(
-                child: Text(
-                  title,
-
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-
-                  style: const TextStyle(
-                    fontSize: 13.5,
-                    fontWeight: FontWeight.w700,
-                    color: Color(0xFF174634),
-                  ),
-                ),
-              ),
-            ],
-          ),
-
-          const Spacer(),
-
-          // ----------------------------------------------------------
-          // VALUE
-          // ----------------------------------------------------------
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.baseline,
-
-            textBaseline: TextBaseline.alphabetic,
-
-            children: [
-              Flexible(
-                child: Text(
-                  value,
-
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-
-                  style: const TextStyle(
-                    fontSize: 21,
-                    fontWeight: FontWeight.w800,
-                    color: Color(0xFF234536),
-                  ),
-                ),
-              ),
-
-              const SizedBox(width: 4),
-
-              Text(
-                unit,
-
-                style: TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w600,
-                  color: Colors.grey.shade700,
-                ),
-              ),
-            ],
-          ),
-
-          const SizedBox(height: 2),
-
-          Text(
-            "Daily target",
-
-            style: TextStyle(
-              fontSize: 10.5,
-              color: Colors.grey.shade600,
-              fontWeight: FontWeight.w500,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-// ====================================================================
-// GLASS CARD
-// ====================================================================
-
-class GlassCard extends StatelessWidget {
-  final Widget child;
-  final EdgeInsetsGeometry padding;
-  final BorderRadius? borderRadius;
-
-  const GlassCard({
-    super.key,
-    required this.child,
-    this.padding = const EdgeInsets.all(20),
-    this.borderRadius,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final radius = borderRadius ?? BorderRadius.circular(24);
-
-    return ClipRRect(
-      borderRadius: radius,
-
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
-
-        child: Container(
-          padding: padding,
-
-          decoration: BoxDecoration(
-            color: Colors.white.withOpacity(.30),
-
-            borderRadius: radius,
-
-            border: Border.all(color: Colors.white.withOpacity(.55), width: 1),
-
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withOpacity(.06),
-                blurRadius: 14,
-                offset: const Offset(0, 6),
-              ),
-            ],
-          ),
-
-          child: child,
-        ),
-      ),
-    );
-  }
-}
-
-// ====================================================================
-// OPTIONAL GRADIENT BUTTON
-// ====================================================================
-
-class GradientButton extends StatelessWidget {
-  final VoidCallback onTap;
-  final String text;
-  final IconData icon;
-
-  const GradientButton({
-    super.key,
-    required this.onTap,
-    required this.text,
-    required this.icon,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: Colors.transparent,
-
-      child: InkWell(
-        borderRadius: BorderRadius.circular(18),
-
-        onTap: onTap,
-
-        child: Ink(
-          height: 50,
-
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(18),
-
-            gradient: const LinearGradient(
-              colors: [Color(0xFF245B47), Color(0xFF174634)],
-            ),
-
-            boxShadow: [
-              BoxShadow(
-                color: Colors.green.withOpacity(.18),
-                blurRadius: 12,
-                offset: const Offset(0, 5),
-              ),
-            ],
-          ),
-
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-
-            children: [
-              Icon(icon, color: Colors.white, size: 18),
-
-              const SizedBox(width: 8),
-
-              Text(
-                text,
-
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
+    ));
   }
 }

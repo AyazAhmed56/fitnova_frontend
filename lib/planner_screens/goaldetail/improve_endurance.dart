@@ -1,3 +1,4 @@
+import '../../theme/app_background.dart';
 import 'package:fitnova/diet_display/widgets/selectable_card.dart';
 import 'package:flutter/material.dart';
 import 'package:fitnova/models/onboarding_data.dart';
@@ -109,7 +110,7 @@ class _ImproveEnduranceDetailsState extends State<ImproveEnduranceDetails> {
       },
     ];
 
-    return Scaffold(
+    return AppBackground.main(child: Scaffold(
       appBar: AppBar(title: const Text("Improve Endurance"), centerTitle: true),
 
       body: SafeArea(
@@ -385,6 +386,6 @@ class _ImproveEnduranceDetailsState extends State<ImproveEnduranceDetails> {
           },
         ),
       ),
-    );
+    ));
   }
 }

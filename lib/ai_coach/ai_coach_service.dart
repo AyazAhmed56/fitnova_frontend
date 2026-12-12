@@ -168,12 +168,24 @@ class AiCoachService {
     required String userId,
     required String message,
   }) async {
+    Future<http.Response> post() => http
+        .post(
+          Uri.parse("$baseUrl/api/ai-coach/chat"),
+          headers: {"Content-Type": "application/json"},
+          body: jsonEncode({"user_id": userId, "message": message}),
+        )
+        // The free Render server can take about a minute to wake up.
+        .timeout(const Duration(seconds: 90));
+
     try {
-      final response = await http.post(
-        Uri.parse("$baseUrl/api/ai-coach/chat"),
-        headers: {"Content-Type": "application/json"},
-        body: jsonEncode({"user_id": userId, "message": message}),
-      );
+      http.Response response;
+      try {
+        response = await post();
+      } on http.ClientException {
+        // Usually a restart or redeploy in progress. Try once more.
+        await Future<void>.delayed(const Duration(seconds: 5));
+        response = await post();
+      }
 
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body);

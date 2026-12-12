@@ -1,3 +1,4 @@
+import '../../theme/app_background.dart';
 import 'package:fitnova/models/onboarding_data.dart';
 import 'package:fitnova/planner_screens/workout/splitprefer.dart';
 import 'package:flutter/material.dart';
@@ -10,7 +11,7 @@ class EquipmentPreferences extends StatefulWidget {
 }
 
 class _EquipmentPreferencesState extends State<EquipmentPreferences> {
-  static const Color primaryColor = Color(0xFF245B47);
+  static const Color primaryColor = Color(0xFF235844);
 
   final Set<String> selectedPreferences = {};
 
@@ -104,7 +105,7 @@ class _EquipmentPreferencesState extends State<EquipmentPreferences> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WorkoutBackground(child: Scaffold(
       appBar: AppBar(
         title: const Text('Workout Preferences'),
         centerTitle: true,
@@ -159,7 +160,7 @@ class _EquipmentPreferencesState extends State<EquipmentPreferences> {
                                 padding: const EdgeInsets.all(16),
                                 decoration: BoxDecoration(
                                   color: isSelected
-                                      ? const Color(0xFFE8F3E9)
+                                      ? const Color(0xFFE8F3EE)
                                       : Colors.white,
                                   borderRadius: BorderRadius.circular(14),
                                   border: Border.all(
@@ -244,6 +245,6 @@ class _EquipmentPreferencesState extends State<EquipmentPreferences> {
           },
         ),
       ),
-    );
+    ));
   }
 }

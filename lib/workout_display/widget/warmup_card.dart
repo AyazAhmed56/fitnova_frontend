@@ -1,3 +1,4 @@
+import '../../theme/app_theme.dart';
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
@@ -56,10 +57,10 @@ class WarmupCard extends StatelessWidget {
                   children: [
                     CircleAvatar(
                       radius: 22,
-                      backgroundColor: Colors.orange.withOpacity(.15),
+                      backgroundColor: AppColors.primary.withOpacity(.15),
                       child: const Icon(
                         Icons.local_fire_department,
-                        color: Colors.orange,
+                        color: AppColors.primary,
                       ),
                     ),
 
@@ -99,13 +100,13 @@ class WarmupCard extends StatelessWidget {
                     vertical: 8,
                   ),
                   decoration: BoxDecoration(
-                    color: Colors.blue.withOpacity(.12),
+                    color: Colors.green.withOpacity(.12),
                     borderRadius: BorderRadius.circular(30),
                   ),
                   child: Text(
                     warmup.bodyPart,
                     style: const TextStyle(
-                      color: Colors.blue,
+                      color: Color(0xFF1F2933),
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -119,7 +120,7 @@ class WarmupCard extends StatelessWidget {
                     const Icon(
                       Icons.timer_outlined,
                       size: 20,
-                      color: Colors.greenAccent,
+                      color: Colors.lightGreenAccent,
                     ),
 
                     const SizedBox(width: 5),
@@ -166,7 +167,7 @@ class WarmupCard extends StatelessWidget {
                       children: [
                         CircleAvatar(
                           radius: 11,
-                          backgroundColor: Colors.orange,
+                          backgroundColor: AppColors.primary,
                           child: Text(
                             "${index + 1}",
                             style: const TextStyle(

@@ -10,9 +10,9 @@ class EquipmentChip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
       decoration: BoxDecoration(
-        color: const Color.fromARGB(255, 100, 248, 1).withOpacity(.10),
+        color: const Color(0xFF44B582).withOpacity(.10),
         borderRadius: BorderRadius.circular(30),
-        border: Border.all(color: Colors.teal.withOpacity(.25)),
+        border: Border.all(color: Colors.green.withOpacity(.25)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -20,7 +20,7 @@ class EquipmentChip extends StatelessWidget {
           const Icon(
             Icons.fitness_center,
             size: 18,
-            color: Color.fromARGB(255, 100, 248, 1),
+            color: Color(0xFF44B582),
           ),
 
           const SizedBox(width: 8),
@@ -30,7 +30,7 @@ class EquipmentChip extends StatelessWidget {
               equipment,
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(
-                color: Color.fromARGB(255, 100, 248, 1),
+                color: Color(0xFF6B7280),
                 fontWeight: FontWeight.w600,
               ),
             ),

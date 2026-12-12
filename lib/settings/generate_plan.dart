@@ -1,3 +1,4 @@
+import '../theme/app_background.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -17,8 +18,7 @@ class _GeneratePlanScreenState extends State<GeneratePlanScreen> {
   bool generatingWorkout = false;
   bool generatingBoth = false;
 
-  static const Color primary = Color(0xFF245B47);
-  static const Color background = Color(0xFFF5F8F5);
+  static const Color primary = Color(0xFF235844);
 
   bool get anyGenerating =>
       generatingMeal || generatingWorkout || generatingBoth;
@@ -235,7 +235,7 @@ class _GeneratePlanScreenState extends State<GeneratePlanScreen> {
                 width: 55,
                 height: 55,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFEAF4ED),
+                  color: const Color(0xFFEAF4F0),
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: Icon(icon, color: primary, size: 28),
@@ -299,11 +299,10 @@ class _GeneratePlanScreenState extends State<GeneratePlanScreen> {
     final user = Supabase.instance.client.auth.currentUser;
 
     if (user == null) {
-      return const Scaffold(body: Center(child: Text('Please login first.')));
+      return const AppBackground.main(child: Scaffold(body: Center(child: Text('Please login first.'))));
     }
 
-    return Scaffold(
-      backgroundColor: background,
+    return AppBackground.main(child: Scaffold(
 
       appBar: AppBar(
         title: const Text(
@@ -311,7 +310,6 @@ class _GeneratePlanScreenState extends State<GeneratePlanScreen> {
           style: TextStyle(fontWeight: FontWeight.w600),
         ),
         centerTitle: true,
-        backgroundColor: background,
         elevation: 0,
       ),
 
@@ -329,7 +327,7 @@ class _GeneratePlanScreenState extends State<GeneratePlanScreen> {
 
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(
-                    colors: [Color(0xFFEAF4ED), Color(0xFFDCEDE1)],
+                    colors: [Color(0xFFEAF4F0), Color(0xFFDCEDE5)],
                   ),
                   borderRadius: BorderRadius.circular(22),
                 ),
@@ -399,6 +397,6 @@ class _GeneratePlanScreenState extends State<GeneratePlanScreen> {
           ),
         ),
       ),
-    );
+    ));
   }
 }

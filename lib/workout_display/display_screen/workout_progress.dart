@@ -1,3 +1,4 @@
+import '../../theme/app_background.dart';
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
@@ -41,23 +42,13 @@ class _WorkoutProgressScreenState extends State<WorkoutProgressScreen> {
       width: double.infinity,
       height: double.infinity,
       decoration: BoxDecoration(
-        image: DecorationImage(
-          image: AssetImage('assets/workout_background.png'),
-          fit: BoxFit.cover,
-          colorFilter: ColorFilter.mode(
-            Colors.white.withOpacity(0.9),
-            BlendMode.modulate,
-          ),
-        ),
+        color: const Color(0xFFF8F9F5),
       ),
-      child: Scaffold(
-        backgroundColor: Colors.transparent,
+      child: WorkoutBackground(child: Scaffold(
 
         appBar: AppBar(
           elevation: 0,
           centerTitle: true,
-          backgroundColor: Colors.white,
-          surfaceTintColor: Colors.white,
           title: const Text(
             "Workout Progress",
             style: TextStyle(fontWeight: FontWeight.bold),
@@ -389,7 +380,7 @@ class _WorkoutProgressScreenState extends State<WorkoutProgressScreen> {
             },
           ),
         ),
-      ),
+      )),
     );
   }
 }
@@ -418,7 +409,7 @@ class _StatTile extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(icon, color: const Color.fromARGB(255, 1, 252, 9)),
+              Icon(icon, color: const Color(0xFF46B784)),
               const SizedBox(width: 10),
               Text(
                 title,

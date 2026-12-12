@@ -1,3 +1,4 @@
+import '../theme/app_background.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -26,8 +27,8 @@ class _SkinHairScreenState extends State<SkinHairScreen> {
   List<String> skinConcerns = [];
   List<String> hairConcerns = [];
 
-  final Color primary = const Color(0xFF245B47);
-  final Color lightGreen = const Color(0xFFEAF4ED);
+  final Color primary = const Color(0xFF235844);
+  final Color lightGreen = const Color(0xFFEAF4F0);
 
   final List<String> skinTones = [
     "Fair",
@@ -204,7 +205,7 @@ class _SkinHairScreenState extends State<SkinHairScreen> {
             return FilterChip(
               label: Text(item),
               selected: isSelected,
-              selectedColor: const Color(0xFFCFE8D7),
+              selectedColor: const Color(0xFFCFE8DD),
               checkmarkColor: primary,
 
               onSelected: (value) {
@@ -230,17 +231,16 @@ class _SkinHairScreenState extends State<SkinHairScreen> {
   @override
   Widget build(BuildContext context) {
     if (isLoading) {
-      return Scaffold(
+      return AppBackground.diet(child: Scaffold(
         body: Center(child: CircularProgressIndicator(color: primary)),
-      );
+      ));
     }
 
     if (profile == null) {
-      return const Scaffold(body: Center(child: Text("Profile not found")));
+      return const AppBackground.diet(child: Scaffold(body: Center(child: Text("Profile not found"))));
     }
 
-    return Scaffold(
-      backgroundColor: const Color(0xFFF5F8F5),
+    return AppBackground.diet(child: Scaffold(
 
       appBar: AppBar(
         title: const Text(
@@ -248,7 +248,6 @@ class _SkinHairScreenState extends State<SkinHairScreen> {
           style: TextStyle(fontWeight: FontWeight.w600),
         ),
         centerTitle: true,
-        backgroundColor: const Color(0xFFF5F8F5),
         elevation: 0,
       ),
 
@@ -292,7 +291,7 @@ class _SkinHairScreenState extends State<SkinHairScreen> {
                             style: TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.bold,
-                              color: primary,
+                              color: Color(0xFF1F2933),
                             ),
                           ),
 
@@ -440,6 +439,6 @@ class _SkinHairScreenState extends State<SkinHairScreen> {
           ),
         ),
       ),
-    );
+    ));
   }
 }

@@ -1,3 +1,4 @@
+import '../theme/app_background.dart';
 import 'package:fitnova/mainscreen.dart';
 import 'package:fitnova/diet_display/display_screen/skincare_screen.dart';
 import 'package:fitnova/diet_display/display_screen/haircare_screen.dart';
@@ -219,8 +220,7 @@ class _PlanGeneratorState extends State<PlanGenerator> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
+    return AppBackground.main(child: Scaffold(
 
       body: SafeArea(
         child: LayoutBuilder(
@@ -307,6 +307,6 @@ class _PlanGeneratorState extends State<PlanGenerator> {
           },
         ),
       ),
-    );
+    ));
   }
 }

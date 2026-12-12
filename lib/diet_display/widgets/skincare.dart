@@ -1,3 +1,4 @@
+import '../../theme/app_theme.dart';
 import 'package:flutter/material.dart';
 
 class SkinCareCard extends StatelessWidget {
@@ -29,16 +30,16 @@ class SkinCareCard extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(sw * .045),
       decoration: BoxDecoration(
-        color: Colors.orange.shade50,
+        color: AppColors.tint,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: Colors.orange.shade200),
+        border: Border.all(color: AppColors.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              const Icon(Icons.auto_awesome, color: Colors.orange),
+              const Icon(Icons.auto_awesome, color: AppColors.primary),
 
               SizedBox(width: sw * .02),
 

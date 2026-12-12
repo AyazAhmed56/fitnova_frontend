@@ -1,4 +1,5 @@
 
+import '../../theme/app_background.dart';
 import 'package:fitnova/models/onboarding_data.dart';
 import 'package:fitnova/planner_screens/diet/lifestyle.dart';
 import 'package:fitnova/planner_screens/workout/custom_split.dart';
@@ -13,7 +14,7 @@ class SplitPreference extends StatefulWidget {
 }
 
 class _SplitPreferenceState extends State<SplitPreference> {
-  static const Color primaryColor = Color(0xFF245B47);
+  static const Color primaryColor = Color(0xFF235844);
 
   String selectedSplit = '';
 
@@ -96,7 +97,7 @@ class _SplitPreferenceState extends State<SplitPreference> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WorkoutBackground(child: Scaffold(
       appBar: AppBar(
         title: const Text('Information Details'),
         centerTitle: true,
@@ -153,7 +154,7 @@ class _SplitPreferenceState extends State<SplitPreference> {
                             ),
                             decoration: BoxDecoration(
                               color: isSelected
-                                  ? const Color(0xFFE8F3E9)
+                                  ? const Color(0xFFE8F3EE)
                                   : Colors.white,
                               borderRadius: BorderRadius.circular(14),
                               border: Border.all(
@@ -240,6 +241,6 @@ class _SplitPreferenceState extends State<SplitPreference> {
           },
         ),
       ),
-    );
+    ));
   }
 }

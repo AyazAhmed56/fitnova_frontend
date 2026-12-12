@@ -1,3 +1,4 @@
+import '../../theme/app_theme.dart';
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
@@ -111,21 +112,16 @@ class ExerciseCard extends StatelessWidget {
                           ),
                           decoration: BoxDecoration(
                             color: exercise.isCompound
-                                ? const Color.fromARGB(
-                                    255,
-                                    2,
-                                    248,
-                                    10,
-                                  ).withOpacity(.15)
-                                : Colors.orange.withOpacity(.15),
+                                ? const Color(0xFF45B583).withOpacity(.15)
+                                : AppColors.primary.withOpacity(.15),
                             borderRadius: BorderRadius.circular(20),
                           ),
                           child: Text(
                             exercise.isCompound ? "Compound" : "Isolation",
                             style: TextStyle(
                               color: exercise.isCompound
-                                  ? const Color.fromARGB(255, 1, 247, 9)
-                                  : Colors.orange,
+                                  ? const Color(0xFF6B7280)
+                                  : AppColors.primary,
                               fontWeight: FontWeight.bold,
                             ),
                           ),
@@ -195,7 +191,7 @@ class ExerciseCard extends StatelessWidget {
                         Text(
                           exercise.difficulty,
                           style: TextStyle(
-                            color: const Color.fromARGB(255, 2, 247, 10),
+                            color: const Color(0xFF6B7280),
                             fontWeight: FontWeight.bold,
                           ),
                         ),

@@ -1,3 +1,4 @@
+import '../../theme/app_background.dart';
 import 'package:fitnova/models/onboarding_data.dart';
 import 'package:fitnova/planner_screens/plangenerator.dart';
 // import 'package:dietplan/planner_screens/review.dart';
@@ -51,7 +52,7 @@ class _LifeStyleAndHabitsState extends State<LifeStyleAndHabits> {
       decoration: InputDecoration(
         labelText: label,
         hintText: 'Select time',
-        prefixIcon: Icon(icon, color: const Color(0xFF245B47)),
+        prefixIcon: Icon(icon, color: const Color(0xFF235844)),
         suffixIcon: const Icon(Icons.access_time),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(sw * 0.03),
@@ -72,7 +73,7 @@ class _LifeStyleAndHabitsState extends State<LifeStyleAndHabits> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return AppBackground.diet(child: Scaffold(
       appBar: AppBar(
         title: const Text('Information Details'),
         centerTitle: true,
@@ -381,7 +382,7 @@ class _LifeStyleAndHabitsState extends State<LifeStyleAndHabits> {
                       height: sh * 0.06,
                       child: ElevatedButton(
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF245B47),
+                          backgroundColor: const Color(0xFF235844),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(sw * 0.03),
                           ),
@@ -433,7 +434,7 @@ class _LifeStyleAndHabitsState extends State<LifeStyleAndHabits> {
           },
         ),
       ),
-    );
+    ));
   }
 
   Widget _buildQuestion({

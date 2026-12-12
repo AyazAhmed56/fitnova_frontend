@@ -1,9 +1,11 @@
+import '../../theme/app_background.dart';
 import 'package:fitnova/models/onboarding_data.dart';
 import 'package:fitnova/models/selection_item.dart';
 import 'package:fitnova/diet_display/widgets/selection_card.dart';
 import 'package:fitnova/diet_display/widgets/selection_chip.dart';
 import 'package:fitnova/planner_screens/plangenerator.dart';
 import 'package:flutter/material.dart';
+import '../../widgets/home_back_button.dart';
 
 class HairScreen extends StatefulWidget {
   const HairScreen({super.key});
@@ -67,8 +69,9 @@ class _HairScreenState extends State<HairScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return AppBackground.diet(child: Scaffold(
       appBar: AppBar(
+        leading: const HomeBackButton(),
         title: const Text("Information Details"),
         centerTitle: true,
       ),
@@ -272,7 +275,7 @@ class _HairScreenState extends State<HairScreen> {
 
                         child: ElevatedButton(
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF245B47),
+                            backgroundColor: const Color(0xFF235844),
 
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(16),
@@ -344,6 +347,6 @@ class _HairScreenState extends State<HairScreen> {
           },
         ),
       ),
-    );
+    ));
   }
 }

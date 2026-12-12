@@ -1,3 +1,4 @@
+import '../../theme/app_background.dart';
 import 'package:fitnova/diet_display/widgets/selectable_card.dart';
 import 'package:flutter/material.dart';
 import 'package:fitnova/models/onboarding_data.dart';
@@ -78,7 +79,7 @@ class _BuildMuscleDetailsState extends State<BuildMuscleDetails> {
   Widget build(BuildContext context) {
     final data = OnboardingData.instance;
 
-    return Scaffold(
+    return AppBackground.main(child: Scaffold(
       appBar: AppBar(title: const Text("Build Muscle"), centerTitle: true),
       body: SafeArea(
         child: LayoutBuilder(
@@ -97,7 +98,7 @@ class _BuildMuscleDetailsState extends State<BuildMuscleDetails> {
                       child: Icon(
                         Icons.fitness_center,
                         size: sw * 0.16,
-                        color: const Color(0xFF245B47),
+                        color: const Color(0xFF235844),
                       ),
                     ),
 
@@ -304,7 +305,7 @@ class _BuildMuscleDetailsState extends State<BuildMuscleDetails> {
                       height: sh * 0.065,
                       child: ElevatedButton(
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF245B47),
+                          backgroundColor: const Color(0xFF235844),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(sw * 0.03),
                           ),
@@ -370,6 +371,6 @@ class _BuildMuscleDetailsState extends State<BuildMuscleDetails> {
           },
         ),
       ),
-    );
+    ));
   }
 }

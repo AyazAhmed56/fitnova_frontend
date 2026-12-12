@@ -1,3 +1,4 @@
+import '../../theme/app_background.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -238,19 +239,13 @@ class _ExerciseLibraryScreenState extends State<ExerciseLibraryScreen> {
 
     return Container(
       decoration: const BoxDecoration(
-        image: DecorationImage(
-          image: AssetImage('assets/workout_background.png'),
-          fit: BoxFit.cover,
-        ),
+        color: const Color(0xFFF8F9F5),
       ),
-      child: Scaffold(
-        backgroundColor: Colors.transparent,
+      child: WorkoutBackground(child: Scaffold(
 
         appBar: AppBar(
           elevation: 0,
           centerTitle: true,
-          backgroundColor: Colors.white,
-          surfaceTintColor: Colors.white,
           title: const Text(
             'Exercise Library',
             style: TextStyle(fontWeight: FontWeight.bold),
@@ -281,7 +276,7 @@ class _ExerciseLibraryScreenState extends State<ExerciseLibraryScreen> {
                         width: 52,
                         height: 52,
                         decoration: BoxDecoration(
-                          color: const Color(0xFF245B47).withOpacity(.18),
+                          color: const Color(0xFF235844).withOpacity(.18),
                           borderRadius: BorderRadius.circular(16),
                         ),
                         child: const Icon(
@@ -382,7 +377,7 @@ class _ExerciseLibraryScreenState extends State<ExerciseLibraryScreen> {
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(18),
                       borderSide: const BorderSide(
-                        color: Color(0xFF245B47),
+                        color: Color(0xFF235844),
                         width: 1.5,
                       ),
                     ),
@@ -435,7 +430,7 @@ class _ExerciseLibraryScreenState extends State<ExerciseLibraryScreen> {
             ],
           ),
         ),
-      ),
+      )),
     );
   }
 
@@ -515,9 +510,9 @@ class _ExerciseLibraryScreenState extends State<ExerciseLibraryScreen> {
           ),
 
           style: ElevatedButton.styleFrom(
-            backgroundColor: const Color(0xFF245B47),
+            backgroundColor: const Color(0xFF235844),
             foregroundColor: Colors.white,
-            disabledBackgroundColor: const Color(0xFF245B47).withOpacity(.55),
+            disabledBackgroundColor: const Color(0xFF235844).withOpacity(.55),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(18),
             ),
@@ -758,7 +753,7 @@ class _CatalogExerciseCard extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 6),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF245B47).withOpacity(.25),
+                  color: const Color(0xFF235844).withOpacity(.25),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(

@@ -123,7 +123,7 @@ class _NutritionSearchBarState
           style: const TextStyle(
             fontSize: 13,
             fontWeight: FontWeight.w500,
-            color: Color(0xff26352A),
+            color: Color(0xFF1F2933),
           ),
 
           decoration:
@@ -140,7 +140,7 @@ class _NutritionSearchBarState
                 const Icon(
               Icons.search_rounded,
               size: 19,
-              color: Color(0xFF245B47),
+              color: Color(0xFF235844),
             ),
 
             suffixIcon:
@@ -163,7 +163,7 @@ class _NutritionSearchBarState
                     size: 18,
                   ),
                   color:
-                      const Color(0xFF245B47),
+                      const Color(0xFF235844),
                 );
               },
             ),
@@ -201,7 +201,7 @@ class _NutritionSearchBarState
                   BorderRadius.circular(16),
               borderSide:
                   const BorderSide(
-                color: Color(0xff6A9270),
+                color: Color(0xFF6A9280),
                 width: 1,
               ),
             ),
@@ -311,7 +311,7 @@ class _NutritionSearchBarState
                       decoration:
                           const BoxDecoration(
                         color:
-                            Color(0xffEDF5EE),
+                            Color(0xFFEDF5F1),
                         shape:
                             BoxShape.circle,
                       ),
@@ -322,7 +322,7 @@ class _NutritionSearchBarState
                             .restaurant_rounded,
                         size: 16,
                         color:
-                            Color(0xFF245B47),
+                            Color(0xFF235844),
                       ),
                     ),
 
@@ -335,7 +335,7 @@ class _NutritionSearchBarState
                         fontWeight:
                             FontWeight.w600,
                         color:
-                            Color(0xFF234536),
+                            Color(0xFF1F2933),
                       ),
                     ),
 
@@ -345,7 +345,7 @@ class _NutritionSearchBarState
                           .arrow_forward_ios_rounded,
                       size: 12,
                       color:
-                          Color(0xff6B806F),
+                          Color(0xFF6B8077),
                     ),
 
                     onTap: () {

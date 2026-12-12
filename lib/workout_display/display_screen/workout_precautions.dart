@@ -1,3 +1,5 @@
+import '../../theme/app_background.dart';
+import '../../theme/app_theme.dart';
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
@@ -19,23 +21,13 @@ class WorkoutPrecautionsScreen extends StatelessWidget {
       width: double.infinity,
       height: double.infinity,
       decoration: BoxDecoration(
-        image: DecorationImage(
-          image: AssetImage('assets/workout_background.png'),
-          fit: BoxFit.cover,
-          colorFilter: ColorFilter.mode(
-            Colors.white.withOpacity(0.9),
-            BlendMode.modulate,
-          ),
-        ),
+        color: const Color(0xFFF8F9F5),
       ),
-      child: Scaffold(
-        backgroundColor: Colors.transparent,
+      child: WorkoutBackground(child: Scaffold(
 
         appBar: AppBar(
           elevation: 0,
           centerTitle: true,
-          backgroundColor: Colors.white,
-          surfaceTintColor: Colors.white,
           title: const Text(
             "Workout Precautions",
             style: TextStyle(fontWeight: FontWeight.bold),
@@ -212,7 +204,7 @@ class WorkoutPrecautionsScreen extends StatelessWidget {
                         children: [
                           const Icon(
                             Icons.tips_and_updates,
-                            color: Colors.orange,
+                            color: AppColors.primary,
                             size: 34,
                           ),
 
@@ -247,7 +239,7 @@ class WorkoutPrecautionsScreen extends StatelessWidget {
                             children: [
                               const Icon(
                                 Icons.check_circle_outline,
-                                color: Colors.blue,
+                                color: Colors.green,
                               ),
 
                               const SizedBox(width: 10),
@@ -338,7 +330,7 @@ class WorkoutPrecautionsScreen extends StatelessWidget {
                   ],
                 ),
               ),
-      ),
+      )),
     );
   }
 }

@@ -217,7 +217,7 @@ class _InfoTile extends StatelessWidget {
       children: [
         Row(
           children: [
-            Icon(icon, size: 22, color: const Color.fromARGB(255, 1, 248, 10)),
+            Icon(icon, size: 22, color: const Color(0xFF44B582)),
             
             const SizedBox(width: 10),
             

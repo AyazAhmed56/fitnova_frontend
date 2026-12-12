@@ -1,3 +1,4 @@
+import '../../theme/app_background.dart';
 import 'package:flutter/material.dart';
 
 import '../models/exercise_catalog_model.dart';
@@ -15,19 +16,13 @@ class ExerciseDetailsScreen extends StatelessWidget {
 
     return Container(
       decoration: const BoxDecoration(
-        image: DecorationImage(
-          image: AssetImage('assets/workout_background.png'),
-          fit: BoxFit.cover,
-        ),
+        color: const Color(0xFFF8F9F5),
       ),
-      child: Scaffold(
-        backgroundColor: Colors.transparent,
+      child: WorkoutBackground(child: Scaffold(
 
         appBar: AppBar(
           elevation: 0,
           centerTitle: true,
-          backgroundColor: Colors.white,
-          surfaceTintColor: Colors.white,
 
           title: const Text(
             'Exercise Details',
@@ -251,7 +246,7 @@ class ExerciseDetailsScreen extends StatelessWidget {
                             height: 30,
                             alignment: Alignment.center,
                             decoration: BoxDecoration(
-                              color: const Color(0xFF245B47).withOpacity(.25),
+                              color: const Color(0xFF235844).withOpacity(.25),
                               borderRadius: BorderRadius.circular(10),
                             ),
                             child: Text(
@@ -328,7 +323,7 @@ class ExerciseDetailsScreen extends StatelessWidget {
             ),
           ),
         ),
-      ),
+      )),
     );
   }
 }

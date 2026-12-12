@@ -1,3 +1,4 @@
+import '../../theme/app_background.dart';
 import 'package:flutter/material.dart';
 
 import '../models/workout_day_model.dart';
@@ -84,8 +85,7 @@ class _TodayWorkoutPlanState extends State<TodayWorkoutPlan> {
   Widget build(BuildContext context) {
     final today = _getTodayName();
 
-    return Scaffold(
-      backgroundColor: const Color(0xFFF7F9F5),
+    return WorkoutBackground(child: Scaffold(
 
       // ========================================================================
       // APP BAR
@@ -97,8 +97,6 @@ class _TodayWorkoutPlanState extends State<TodayWorkoutPlan> {
         ),
 
         centerTitle: true,
-
-        backgroundColor: Colors.white,
 
         elevation: 0,
 
@@ -181,7 +179,7 @@ class _TodayWorkoutPlanState extends State<TodayWorkoutPlan> {
                   const Icon(
                     Icons.calendar_today_outlined,
                     size: 60,
-                    color: Color(0xFF245B47),
+                    color: Color(0xFF235844),
                   ),
 
                   const SizedBox(height: 18),
@@ -290,7 +288,7 @@ class _TodayWorkoutPlanState extends State<TodayWorkoutPlan> {
                       ),
 
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF245B47),
+                        backgroundColor: const Color(0xFF235844),
                         foregroundColor: Colors.white,
 
                         elevation: 0,
@@ -312,7 +310,7 @@ class _TodayWorkoutPlanState extends State<TodayWorkoutPlan> {
           },
         ),
       ),
-    );
+    ));
   }
 }
 
@@ -344,7 +342,7 @@ class _TodayHeaderCard extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
 
-          colors: [Color(0xFF245B47), Color(0xFF789486)],
+          colors: [Color(0xFF235844), Color(0xFF8AB8A3)],
         ),
       ),
 
@@ -581,7 +579,7 @@ class _ExercisePreviewCard extends StatelessWidget {
               alignment: Alignment.center,
 
               decoration: BoxDecoration(
-                color: const Color(0xFFE3EAE2),
+                color: const Color(0xFFE2E9E0),
                 borderRadius: BorderRadius.circular(12),
               ),
 
@@ -590,7 +588,7 @@ class _ExercisePreviewCard extends StatelessWidget {
 
                 style: const TextStyle(
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF174634),
+                  color: Color(0xFF1F2933),
                 ),
               ),
             ),
@@ -664,7 +662,7 @@ class _RestDayCard extends StatelessWidget {
 
         borderRadius: BorderRadius.circular(22),
 
-        border: Border.all(color: const Color(0xFFE3EAE2)),
+        border: Border.all(color: const Color(0xFFE2E9E0)),
       ),
 
       child: Column(
@@ -674,13 +672,13 @@ class _RestDayCard extends StatelessWidget {
             height: 70,
 
             decoration: BoxDecoration(
-              color: const Color(0xFFE3EAE2),
+              color: const Color(0xFFE2E9E0),
               borderRadius: BorderRadius.circular(22),
             ),
 
             child: const Icon(
               Icons.self_improvement,
-              color: Color(0xFF174634),
+              color: Color(0xFF14342A),
               size: 36,
             ),
           ),

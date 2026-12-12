@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:fitnova/diet_display/services/meal_image_service.dart';
 import 'package:fitnova/models/user_profile_model.dart';
 import 'package:http/http.dart' as http;
 
@@ -102,7 +103,9 @@ class AIService {
           'The meal plan root must be a JSON object.',
         );
       }
-      return Map<String, dynamic>.from(decoded);
+      final plan = Map<String, dynamic>.from(decoded);
+      await MealImageService().attachImages(plan);
+      return plan;
     } catch (e) {
       throw Exception('Could not parse Gemini meal-plan JSON: $e');
     }
@@ -189,6 +192,9 @@ TIMELINE AND RECIPE RULES
 - Green or black tea is optional. Include it on one or both days only if it suits preferences and health context. Avoid caffeine near bedtime; do not force morning and evening tea.
 - Include a sleep entry with a plausible time consistent with wake-up time and sleep target.
 - Keep dish titles short and meals varied but not unnecessarily complicated.
+- Set "prepTime" to a short estimate such as "20 min" for each food entry.
+- Set "servings" to the number of people the recipe serves, such as "1", and "difficulty" to "easy", "medium" or "hard".
+- For every food or drink entry set "imageQuery" to the common name of the main dish in 1-3 English words (for example "poha", "dal tadka", "curd rice") so a photo can be found. Never write a URL. Use an empty string for Hydration and Sleep.
 - Give exact practical quantities (g, ml, pieces, katori, roti) for each ingredient.
 - Every edible meal must have an ingredients list with quantities and 3-5 short preparation steps. For simple drinks or ready-to-eat foods, give brief preparation/assembly steps.
 - Every timeline item must have calories, protein, carbs, and fat as strings with units or estimates. Water and unsweetened non-caloric drinks may use zero or near-zero values.
@@ -249,6 +255,10 @@ REQUIRED JSON STRUCTURE
           "time": "",
           "type": "",
           "title": "",
+          "imageQuery": "",
+          "prepTime": "",
+          "servings": "",
+          "difficulty": "",
           "quantity": "",
           "calories": "",
           "protein": "",
@@ -291,6 +301,10 @@ REQUIRED JSON STRUCTURE
           "time": "",
           "type": "",
           "title": "",
+          "imageQuery": "",
+          "prepTime": "",
+          "servings": "",
+          "difficulty": "",
           "quantity": "",
           "calories": "",
           "protein": "",

@@ -1,3 +1,4 @@
+import '../theme/app_background.dart';
 import 'package:fitnova/models/onboarding_data.dart';
 import 'package:fitnova/planner_screens/goaldetail.dart';
 import 'package:flutter/material.dart';
@@ -53,7 +54,7 @@ class _GoalscreenState extends State<Goalscreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return AppBackground.main(child: Scaffold(
       appBar: AppBar(
         title: const Text('Information Details'),
         centerTitle: true,
@@ -114,7 +115,7 @@ class _GoalscreenState extends State<Goalscreen> {
                               borderRadius: BorderRadius.circular(sw * 0.035),
                               border: Border.all(
                                 color: selectedGoal == goal['title']
-                                    ? const Color(0xFF245B47)
+                                    ? const Color(0xFF235844)
                                     : Colors.grey.shade300,
                                 width: 1.4,
                               ),
@@ -155,7 +156,7 @@ class _GoalscreenState extends State<Goalscreen> {
                                 Radio<String>(
                                   value: goal['title'],
                                   groupValue: selectedGoal,
-                                  activeColor: const Color(0xFF245B47),
+                                  activeColor: const Color(0xFF235844),
                                   onChanged: (value) {
                                     setState(() {
                                       selectedGoal = value!;
@@ -178,7 +179,7 @@ class _GoalscreenState extends State<Goalscreen> {
 
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF245B47),
+                        backgroundColor: const Color(0xFF235844),
 
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(sw * 0.03),
@@ -221,6 +222,6 @@ class _GoalscreenState extends State<Goalscreen> {
           },
         ),
       ),
-    );
+    ));
   }
 }

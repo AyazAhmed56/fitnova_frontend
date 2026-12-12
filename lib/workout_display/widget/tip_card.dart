@@ -1,3 +1,4 @@
+import '../../theme/app_theme.dart';
 import 'package:flutter/material.dart';
 
 class TipCard extends StatelessWidget {
@@ -23,11 +24,11 @@ class TipCard extends StatelessWidget {
             /// Number Badge
             CircleAvatar(
               radius: 22,
-              backgroundColor: Colors.amber.withOpacity(.15),
+              backgroundColor: AppColors.primary.withOpacity(.15),
               child: Text(
                 "${index + 1}",
                 style: const TextStyle(
-                  color: Colors.orange,
+                  color: AppColors.primary,
                   fontWeight: FontWeight.bold,
                   fontSize: 16,
                 ),

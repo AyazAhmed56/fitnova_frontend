@@ -1,3 +1,4 @@
+import '../theme/app_background.dart';
 import 'package:fitnova/settings/body_profile.dart';
 import 'package:fitnova/settings/daily_routine.dart';
 import 'package:fitnova/settings/diet_preferences.dart';
@@ -22,8 +23,8 @@ class Settings extends StatefulWidget {
 }
 
 class _SettingsState extends State<Settings> {
-  final Color primary = const Color(0xFF245B47);
-  final Color background = const Color(0xFFF5F8F6);
+  final Color primary = const Color(0xFF235844);
+  final Color background = const Color(0xFFF5F8F7);
 
   bool generatingBoth = false;
   bool generatingMeal = false;
@@ -213,7 +214,7 @@ class _SettingsState extends State<Settings> {
                   width: 44,
                   height: 44,
                   decoration: BoxDecoration(
-                    color: const Color(0xFFEAF4ED),
+                    color: const Color(0xFFEAF4F0),
                     borderRadius: BorderRadius.circular(13),
                   ),
                   child: Icon(icon, color: primary, size: 21),
@@ -267,7 +268,7 @@ class _SettingsState extends State<Settings> {
       child: Text(
         title,
         style: TextStyle(
-          color: primary,
+          color: Color(0xFF1F2933),
           fontSize: 13,
           fontWeight: FontWeight.w700,
         ),
@@ -290,10 +291,10 @@ class _SettingsState extends State<Settings> {
       margin: const EdgeInsets.only(bottom: 10),
       decoration: BoxDecoration(
         gradient: const LinearGradient(
-          colors: [Color(0xFFEAF4ED), Color(0xFFF7FBF8)],
+          colors: [Color(0xFFEAF4F0), Color(0xFFF7FBF9)],
         ),
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0xFFD8EADD)),
+        border: Border.all(color: const Color(0xFFD8EAE2)),
       ),
       child: InkWell(
         borderRadius: BorderRadius.circular(18),
@@ -361,11 +362,10 @@ class _SettingsState extends State<Settings> {
     final user = Supabase.instance.client.auth.currentUser;
 
     if (user == null) {
-      return const Scaffold(body: Center(child: Text("User not logged in")));
+      return const AppBackground.main(child: Scaffold(body: Center(child: Text("User not logged in"))));
     }
 
-    return Scaffold(
-      backgroundColor: background,
+    return AppBackground.main(child: Scaffold(
 
       appBar: AppBar(
         title: const Text(
@@ -373,7 +373,6 @@ class _SettingsState extends State<Settings> {
           style: TextStyle(fontWeight: FontWeight.w700),
         ),
         centerTitle: true,
-        backgroundColor: background,
         elevation: 0,
       ),
 
@@ -419,7 +418,7 @@ class _SettingsState extends State<Settings> {
                             padding: const EdgeInsets.all(16),
                             decoration: BoxDecoration(
                               gradient: LinearGradient(
-                                colors: [primary, const Color(0xFF245B47)],
+                                colors: [primary, const Color(0xFF235844)],
                               ),
                               borderRadius: BorderRadius.circular(20),
                             ),
@@ -434,7 +433,7 @@ class _SettingsState extends State<Settings> {
                                         ? profile.fullName[0].toUpperCase()
                                         : "U",
                                     style: TextStyle(
-                                      color: primary,
+                                      color: Color(0xFF1F2933),
                                       fontSize: 22,
                                       fontWeight: FontWeight.bold,
                                     ),
@@ -627,6 +626,6 @@ class _SettingsState extends State<Settings> {
           );
         },
       ),
-    );
+    ));
   }
 }

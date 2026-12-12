@@ -1,3 +1,4 @@
+import '../theme/app_background.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -68,8 +69,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   bool isSaving = false;
   UserProfileModel? profile;
 
-  final Color primary = const Color(0xFF245B47);
-  final Color background = const Color(0xFFF5F8F6);
+  final Color primary = const Color(0xFF235844);
+  final Color background = const Color(0xFFF5F8F7);
 
   @override
   void initState() {
@@ -251,7 +252,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       child: Text(
         title,
         style: TextStyle(
-          color: primary,
+          color: Color(0xFF1F2933),
           fontWeight: FontWeight.bold,
           fontSize: 14,
         ),
@@ -288,33 +289,28 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   @override
   Widget build(BuildContext context) {
     if (isLoading) {
-      return Scaffold(
-        backgroundColor: background,
+      return AppBackground.main(child: Scaffold(
         body: Center(child: CircularProgressIndicator(color: primary)),
-      );
+      ));
     }
 
     if (profile == null) {
-      return Scaffold(
-        backgroundColor: background,
+      return AppBackground.main(child: Scaffold(
         appBar: AppBar(
           title: const Text('Edit Profile'),
-          backgroundColor: background,
           elevation: 0,
         ),
         body: const Center(child: Text('Profile not found')),
-      );
+      ));
     }
 
-    return Scaffold(
-      backgroundColor: background,
+    return AppBackground.main(child: Scaffold(
       appBar: AppBar(
         title: const Text(
           'Edit Profile',
           style: TextStyle(fontWeight: FontWeight.w700),
         ),
         centerTitle: true,
-        backgroundColor: background,
         elevation: 0,
       ),
       body: SafeArea(
@@ -537,7 +533,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                           width: double.infinity,
                           padding: const EdgeInsets.all(16),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFEAF4ED),
+                            color: const Color(0xFFEAF4F0),
                             borderRadius: BorderRadius.circular(18),
                           ),
                           child: Column(
@@ -602,7 +598,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
           },
         ),
       ),
-    );
+    ));
   }
 
   @override

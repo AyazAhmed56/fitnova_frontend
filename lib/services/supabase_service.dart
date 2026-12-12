@@ -800,7 +800,12 @@ class SupabaseService {
       return null;
     }
 
-    return Map<String, dynamic>.from(response['plan']);
+    final plan = Map<String, dynamic>.from(response['plan']);
+    final profile = await getUserProfile(uid);
+
+    return profile == null
+        ? plan
+        : WorkoutAIService().completeSavedPlan(plan, profile);
   }
 
   // ============================================================
@@ -1019,7 +1024,10 @@ class SupabaseService {
   // GENERATE AND SAVE WORKOUT PLAN
   // ============================================================
 
-  Future<void> generateAndSaveWorkoutPlan(String uid) async {
+  Future<void> generateAndSaveWorkoutPlan(
+    String uid, {
+    String request = '',
+  }) async {
     try {
       final profile = await getUserProfile(uid);
 
@@ -1027,7 +1035,10 @@ class SupabaseService {
         throw Exception('User profile not found for user: $uid');
       }
 
-      final workoutPlan = await WorkoutAIService().generateWorkoutPlan(profile);
+      final workoutPlan = await WorkoutAIService().generateWorkoutPlan(
+        profile,
+        request: request,
+      );
 
       if (workoutPlan.isEmpty) {
         throw Exception('Workout AI returned an empty workout plan.');

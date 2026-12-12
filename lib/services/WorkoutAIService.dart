@@ -1,3 +1,4 @@
+import 'workout_fill.dart';
 import 'dart:convert';
 
 import 'package:fitnova/models/user_profile_model.dart';
@@ -20,8 +21,9 @@ class WorkoutAIService {
 
   // GENERATE WORKOUT PLAN
   Future<Map<String, dynamic>> generateWorkoutPlan(
-    UserProfileModel profile,
-  ) async {
+    UserProfileModel profile, {
+    String request = '',
+  }) async {
     final catalog = await _getExerciseCatalog();
 
     if (catalog.isEmpty) {
@@ -49,25 +51,50 @@ class WorkoutAIService {
       catalogMap[normalized] = exercise;
     }
 
-    final prompt = _buildPrompt(profile, catalogNames);
+    var prompt = _buildPrompt(profile, catalogNames);
+    if (request.isNotEmpty) {
+      prompt +=
+          '\n\nUSER REQUEST FOR THIS PLAN (follow it unless a medical or safety '
+          'rule above says otherwise):\n$request';
+    }
 
-    final response = await _callGemini(prompt);
+    var workoutPlan = await _requestPlan(prompt, catalogMap);
 
-    final workoutPlan = _parseGeminiResponse(response);
+    // Ask once more if a training day came back incomplete.
+    final problems = _incompleteDays(workoutPlan);
+    if (problems.isNotEmpty) {
+      try {
+        final retry = await _requestPlan(
+          '$prompt\n\nYOUR PREVIOUS ANSWER WAS INCOMPLETE: '
+          '${problems.join('; ')}. Return the full plan again with this fixed.',
+          catalogMap,
+        );
+        if (_incompleteDays(retry).length < problems.length) {
+          workoutPlan = retry;
+        }
+      } catch (_) {
+        // Keep the first valid plan.
+      }
+    }
 
-    // ----------------------------------------------------------
-    // IMPORTANT
-    // Repair obvious catalog-name formatting/alias problems
-    // BEFORE validation.
-    // ----------------------------------------------------------
+    // The AI can still come back short. Fill from the catalog, unless the user
+    // has a medical limitation that automatic picks could not respect.
+    if (hasMedicalLimit(profile.medical)) {
+      if (_incompleteDays(workoutPlan).isNotEmpty) {
+        workoutPlan['note'] =
+            '${workoutPlan['note'] ?? ''} Some days have fewer exercises '
+            'because of your medical notes.';
+      }
+    } else {
+      fillMainExercises(
+        workoutPlan,
+        catalogMap,
+        equipment: '${profile.equipmentPrefer} ${profile.workoutPrefer}',
+      );
+    }
 
-    _resolveGeminiCatalogNames(workoutPlan, catalogMap);
-
-    // ----------------------------------------------------------
-    // Validate after names have been resolved.
-    // ----------------------------------------------------------
-
-    _validateWorkoutPlan(workoutPlan, catalogMap);
+    _limitMainExercises(workoutPlan);
+    completePreparation(workoutPlan);
 
     // ----------------------------------------------------------
     // Generate substitutes automatically from Supabase.
@@ -82,6 +109,110 @@ class WorkoutAIService {
     _enrichWorkoutPlan(workoutPlan, catalogMap);
 
     return workoutPlan;
+  }
+
+  static List<Map<String, String>>? _savedCatalog;
+
+  /// Brings a plan saved earlier up to the current rules: enough main
+  /// exercises, plus separate warm-up, stretching and cool down. It gives the
+  /// same result every time and does not write anything back.
+  Future<Map<String, dynamic>> completeSavedPlan(
+    Map<String, dynamic> saved,
+    UserProfileModel profile,
+  ) async {
+    final rawDays = saved['days'];
+    if (rawDays is! Map) return saved;
+
+    final days = <String, dynamic>{
+      for (final entry in rawDays.entries)
+        entry.key.toString(): entry.value is Map
+            ? Map<String, dynamic>.from(entry.value as Map)
+            : entry.value,
+    };
+    final plan = <String, dynamic>{...saved, 'days': days};
+
+    final short = days.values.any(
+      (day) =>
+          day is Map &&
+          day['restDay'] != true &&
+          day['workout'] is List &&
+          (day['workout'] as List).length < minimumExercises(day),
+    );
+
+    if (short && hasMedicalLimit(profile.medical)) {
+      for (final day in days.values) {
+        if (day is Map && day['restDay'] != true) {
+          day['motivation'] =
+              'No exercises were added automatically because your profile '
+              'lists: "${profile.medical.trim()}".';
+        }
+      }
+    } else if (short) {
+      final catalog = _savedCatalog ??= await _getExerciseCatalog();
+      final catalogMap = {
+        for (final exercise in catalog) exercise['normalized_name']!: exercise,
+      };
+      fillMainExercises(
+        plan,
+        catalogMap,
+        equipment: '${profile.equipmentPrefer} ${profile.workoutPrefer}',
+      );
+      _enrichWorkoutPlan(plan, catalogMap);
+    }
+
+    completePreparation(plan);
+    return plan;
+  }
+
+  Future<Map<String, dynamic>> _requestPlan(
+    String prompt,
+    Map<String, Map<String, String>> catalogMap,
+  ) async {
+    final response = await _callGemini(prompt);
+    final plan = _parseGeminiResponse(response);
+
+    // Repair catalog-name formatting/alias problems before validation.
+    _resolveGeminiCatalogNames(plan, catalogMap);
+    _validateWorkoutPlan(plan, catalogMap);
+
+    return plan;
+  }
+
+  List<String> _incompleteDays(Map<String, dynamic> plan) {
+    final problems = <String>[];
+
+    for (final entry in (plan['days'] as Map).entries) {
+      final day = entry.value as Map;
+      if (day['restDay'] == true) continue;
+
+      final count = (day['workout'] as List).length;
+      final minimum = minimumExercises(day);
+      if (count < minimum) {
+        problems.add(
+          '${entry.key} has only $count main exercises, needs at least $minimum',
+        );
+      }
+
+      for (final key in const ['warmUp', 'stretching', 'coolDown']) {
+        final list = day[key];
+        if (list is! List || list.isEmpty) {
+          problems.add('${entry.key} has no $key');
+        }
+      }
+    }
+
+    return problems;
+  }
+
+  void _limitMainExercises(Map<String, dynamic> plan) {
+    for (final value in (plan['days'] as Map).values) {
+      final day = value as Map;
+      final workout = day['workout'];
+      final maximum = isBigDay(day) ? 12 : 8;
+      if (workout is List && workout.length > maximum) {
+        day['workout'] = workout.sublist(0, maximum);
+      }
+    }
   }
 
   // GEMINI REQUEST
@@ -1384,7 +1515,7 @@ SCHEDULE AND RECOVERY
 - Every training day MUST have "restDay": false and a non-empty "workout" list.
 - Respect the selected split. Use custom split details only when split is custom.
 - Avoid hard training of the same muscle group on consecutive days unless overlap and recovery are deliberately managed.
-- Keep session duration realistic for the user's schedule and experience.
+- Keep estimatedDuration realistic. A short session length is met with shorter rest, supersets, and fewer sets, never with fewer exercises than the counts below.
 - Do not cram a full week's training volume into a small number of workout days.
 - Rest-day activity may suggest gentle walking/mobility, but do not put resistance exercises in a rest-day workout list.
 
@@ -1393,12 +1524,18 @@ PROGRAMMING QUALITY
 - Order exercises sensibly: skill/compound movements first, accessories next, then core or conditioning as appropriate.
 - Use realistic sets, reps, duration, tempo, and rest. Use duration for timed/cardio exercises and reps for resistance exercises.
 - Beginners should use manageable volume and prioritize technique; intermediate/advanced complexity is allowed only if supported by experience and recovery.
-- Avoid junk volume. Most sessions should usually contain around 4-8 main exercises, adjusted to split, time, goal, and level. Do not force 4+ exercises for every muscle in every session.
+- MAIN EXERCISE COUNT (required for every non-rest day, in "workout"):
+  * Upper body days and full body days: 10-12 main exercises.
+  * All other training days: 7-8 main exercises.
+  * Never exceed these maximums and never repeat an exercise within a day.
+  * For beginners keep the count and reduce sets (2-3) and intensity. Go below the count only when a medical or safety restriction truly requires it, and say why in "note".
+- Put "Upper" or "Full Body" in "focus" for upper body and full body days.
 - Focused muscle days should have a coherent sequence rather than random muscle mixing.
-- Upper days can cover chest, back, shoulders, biceps, and triceps as time allows; do not force 2-3 exercises for every body part if this makes the session excessive.
+- Upper days cover chest, back, shoulders, biceps, and triceps.
 - Lower days can cover quadriceps, hamstrings, glutes, calves, and core as appropriate. Forearms are optional.
 - Cardio/endurance days should use relevant catalog exercises compatible with available equipment. Never invent an uncatalogued exercise name.
-- Include concise warm-up and cooldown/stretching suggestions. These supporting entries need not have catalogName unless they are main workout exercises.
+- Every non-rest day must have all four parts: warmUp, workout, stretching, coolDown.
+- warmUp, stretching, and coolDown entries are objects, never plain strings: {"exerciseName": "name", "bodyPart": "area", "duration": "e.g. 45 seconds", "instructions": ["1-2 short steps"]}. Use an exact catalog name when one fits; otherwise a simple common name. They do not need catalogName.
 - Explain gradual progression briefly: add reps or load only when form is controlled and the current target is completed comfortably.
 - Include adequate recovery and avoid high-intensity training every day.
 
@@ -1440,10 +1577,10 @@ Every day must use this complete structure:
   "restDay": false,
   "activity": "short activity/recovery suggestion",
   "recoveryTips": ["short tips"],
-  "warmUp": ["3-5 concise entries"],
+  "warmUp": [4-5 entry objects],
   "workout": [],
-  "stretching": ["2-4 concise entries"],
-  "coolDown": ["1-3 concise entries"],
+  "stretching": [4-5 entry objects],
+  "coolDown": [2-3 entry objects],
   "motivation": "short realistic encouragement",
   "scientificEvidence": "one short accepted training principle"
 }
@@ -1462,6 +1599,7 @@ Before returning, verify:
 6. Every catalogName is an exact catalog value.
 7. Every exercise has all required fields and substituteExercises=[].
 8. No invented IDs, GIFs, catalog metadata, studies, or citations.
+   Also count: 10-12 main exercises on upper/full body days, 7-8 on other training days, and no empty warmUp, stretching, or coolDown.
 9. Plan is safe, realistic, goal-specific, and recoverable.
 10. JSON strings are escaped, with no trailing commas.
 11. Return no text before or after JSON.

@@ -1,3 +1,4 @@
+import '../../theme/app_background.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -201,14 +202,10 @@ class _EquipmentLibraryScreenState extends State<EquipmentLibraryScreen> {
       // SAME BACKGROUND AS EXERCISE LIBRARY
       // =======================================================================
       decoration: const BoxDecoration(
-        image: DecorationImage(
-          image: AssetImage('assets/workout_background.png'),
-          fit: BoxFit.cover,
-        ),
+        color: const Color(0xFFF8F9F5),
       ),
 
-      child: Scaffold(
-        backgroundColor: Colors.transparent,
+      child: WorkoutBackground(child: Scaffold(
 
         // =====================================================================
         // APP BAR
@@ -216,8 +213,6 @@ class _EquipmentLibraryScreenState extends State<EquipmentLibraryScreen> {
         appBar: AppBar(
           elevation: 0,
           centerTitle: true,
-          backgroundColor: Colors.white,
-          surfaceTintColor: Colors.white,
 
           title: const Text(
             'Equipment Library',
@@ -268,7 +263,7 @@ class _EquipmentLibraryScreenState extends State<EquipmentLibraryScreen> {
                         height: 52,
 
                         decoration: BoxDecoration(
-                          color: const Color(0xFF245B47).withOpacity(.18),
+                          color: const Color(0xFF235844).withOpacity(.18),
                           borderRadius: BorderRadius.circular(16),
                         ),
 
@@ -385,7 +380,7 @@ class _EquipmentLibraryScreenState extends State<EquipmentLibraryScreen> {
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(18),
                       borderSide: const BorderSide(
-                        color: Color(0xFF245B47),
+                        color: Color(0xFF235844),
                         width: 1.5,
                       ),
                     ),
@@ -442,7 +437,7 @@ class _EquipmentLibraryScreenState extends State<EquipmentLibraryScreen> {
             ],
           ),
         ),
-      ),
+      )),
     );
   }
 
@@ -484,7 +479,7 @@ class _EquipmentLibraryScreenState extends State<EquipmentLibraryScreen> {
     // -------------------------------------------------------------------------
 
     return RefreshIndicator(
-      color: const Color(0xFF245B47),
+      color: const Color(0xFF235844),
       onRefresh: _loadEquipment,
 
       child: ListView.builder(
@@ -611,7 +606,7 @@ class _EquipmentLibraryScreenState extends State<EquipmentLibraryScreen> {
               label: const Text('Try Again'),
 
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF245B47),
+                backgroundColor: const Color(0xFF235844),
                 foregroundColor: Colors.white,
 
                 shape: RoundedRectangleBorder(
@@ -801,7 +796,7 @@ class _EquipmentCardState extends State<_EquipmentCard> {
                     ),
 
                     decoration: BoxDecoration(
-                      color: const Color(0xFF245B47).withOpacity(.25),
+                      color: const Color(0xFF235844).withOpacity(.25),
                       borderRadius: BorderRadius.circular(12),
                     ),
 
@@ -927,11 +922,11 @@ class _ExpandedEquipmentDetails extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
 
             decoration: BoxDecoration(
-              color: const Color(0xFF245B47).withOpacity(.18),
+              color: const Color(0xFF235844).withOpacity(.18),
               borderRadius: BorderRadius.circular(20),
 
               border: Border.all(
-                color: const Color(0xFF245B47).withOpacity(.25),
+                color: const Color(0xFF235844).withOpacity(.25),
               ),
             ),
 

@@ -8,23 +8,23 @@ import 'package:flutter/material.dart';
 class WorkoutColors {
   WorkoutColors._();
 
-  static const Color background = Color(0xFFF7F9F5);
+  static const Color background = Color(0xFFF8F9F5);
   static const Color secondaryBackground = Color(0xFFE8F0E5);
   static const Color cardBackground = Color(0xFFFFFFFF); // Pure White
 
-  static const Color primaryGradientStart = Color(0xFF4F7A57);
-  static const Color primaryGradientEnd = Color(0xFF245B47);
+  static const Color primaryGradientStart = Color(0xFF4F7A67);
+  static const Color primaryGradientEnd = Color(0xFF235844);
 
-  static const Color buttonGradientStart = Color(0xFF2F6E56);
-  static const Color buttonGradientEnd = Color(0xFF174634);
+  static const Color buttonGradientStart = Color(0xFF2F6E52);
+  static const Color buttonGradientEnd = Color(0xFF14342A);
 
-  static const Color border = Color(0xFFE3EAE2);
+  static const Color border = Color(0xFFE2E9E0);
 
-  static const Color primaryText = Color(0xFF234536);
-  static const Color secondaryText = Color(0xFF65766C);
+  static const Color primaryText = Color(0xFF1F4F39);
+  static const Color secondaryText = Color(0xFF6B907F);
 
-  static const Color icon = Color(0xFF245B47);
-  static const Color accent = Color(0xFF4F7A57);
+  static const Color icon = Color(0xFF235844);
+  static const Color accent = Color(0xFF4F7A67);
 
   static const Color shadow = Color(0x14000000); // 8% opacity black
 }
@@ -69,7 +69,7 @@ class WorkoutGradients {
 /// flutter:
 ///   assets:
 ///     - assets/images/gym_background.png
-const String kWorkoutBackgroundImage = 'assets/images/gym_background.png';
+const String kWorkoutBackgroundImage = 'assets/workout_background.jpg';
 
 /// Consistent soft drop shadow used across cards/tiles.
 List<BoxShadow> workoutCardShadow({double blur = 22, double dy = 10}) => [

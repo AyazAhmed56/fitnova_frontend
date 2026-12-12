@@ -1,3 +1,4 @@
+import '../theme/app_background.dart';
 import 'package:fitnova/planner_screens/goaldetail/athleticperformance.dart';
 import 'package:fitnova/planner_screens/goaldetail/buildmuscle.dart';
 import 'package:fitnova/planner_screens/goaldetail/generalfitness.dart';
@@ -39,7 +40,7 @@ class GoalDetails extends StatelessWidget {
         return const AthleticPerformanceDetails();
 
       default:
-        return Scaffold(
+        return AppBackground.main(child: Scaffold(
           appBar: AppBar(title: const Text("Goal Details"), centerTitle: true),
           body: const Center(
             child: Text(
@@ -47,7 +48,7 @@ class GoalDetails extends StatelessWidget {
               style: TextStyle(fontSize: 18),
             ),
           ),
-        );
+        ));
     }
   }
 }

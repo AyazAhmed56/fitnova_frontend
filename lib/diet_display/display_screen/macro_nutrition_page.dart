@@ -1,7 +1,7 @@
-import 'dart:ui';
-
+import '../../theme/app_background.dart';
 import 'package:fitnova/diet_display/models/nutrition_food.dart';
 import 'package:fitnova/diet_display/services/nutrition_service.dart';
+import 'package:fitnova/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 
 class MacroNutritionPage extends StatefulWidget {
@@ -24,8 +24,23 @@ class _MacroNutritionPageState extends State<MacroNutritionPage> {
 
   String? _error;
 
-  static const Color darkGreen = Color(0xFF174634);
-  static const Color primaryGreen = Color(0xFF245B47);
+  static const List<String> _nutrients = [
+    'Protein',
+    'Calcium',
+    'Iron',
+    'Fiber',
+    'Potassium',
+    'Magnesium',
+    'Zinc',
+    'Vitamin A',
+    'Vitamin C',
+    'Vitamin D',
+    'Vitamin B12',
+    'Folate',
+    'Omega 3',
+    'Healthy Fats',
+    'Carbohydrates',
+  ];
 
   @override
   void initState() {
@@ -78,204 +93,82 @@ class _MacroNutritionPageState extends State<MacroNutritionPage> {
     }
   }
 
-  // ================================================================
-  // BUILD
-  // ================================================================
+  void _pick(String nutrient) {
+    _searchController.text = nutrient;
+    _search(nutrient);
+  }
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: const BoxDecoration(
-        image: DecorationImage(
-          image: AssetImage("assets/diet_background.png"),
-          fit: BoxFit.cover,
-        ),
+    final selected = _searchController.text.trim().toLowerCase();
+
+    return AppBackground.diet(child: Scaffold(
+      appBar: AppBar(
+        leading: const BackButton(),
+        title: const Text('Macro Nutrition'),
       ),
-
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 2, sigmaY: 2),
-
-        child: Scaffold(
-          backgroundColor: Colors.transparent,
-
-          // ========================================================
-          // APP BAR
-          // ========================================================
-          appBar: AppBar(
-            backgroundColor: Colors.white.withOpacity(.72),
-
-            elevation: 0,
-
-            scrolledUnderElevation: 0,
-
-            centerTitle: true,
-
-            leading: IconButton(
-              onPressed: () {
-                Navigator.pop(context);
-              },
-
-              icon: const Icon(
-                Icons.arrow_back_ios_new_rounded,
-                size: 19,
-                color: Color(0xFF234536),
-              ),
-            ),
-
-            title: const Text(
-              "Macro Nutrition",
-              style: TextStyle(
-                fontSize: 19,
-                fontWeight: FontWeight.w700,
-                color: Color(0xFF234536),
-              ),
-            ),
-          ),
-
-          // ========================================================
-          // BODY
-          // ========================================================
-          body: Stack(
+      body: SafeArea(
+        top: false,
+        child: RefreshIndicator(
+          onRefresh: () => _search(_searchController.text),
+          child: ListView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
             children: [
-              // ----------------------------------------------------
-              // LIGHT OVERLAY
-              // ----------------------------------------------------
-              Positioned.fill(
-                child: Container(color: Colors.white.withOpacity(.30)),
-              ),
-
-              // ----------------------------------------------------
-              // CONTENT
-              // ----------------------------------------------------
-              SafeArea(
-                top: false,
-
-                child: RefreshIndicator(
-                  color: primaryGreen,
-
-                  backgroundColor: Colors.white,
-
-                  onRefresh: () => _search(_searchController.text),
-
-                  child: ListView(
-                    physics: const AlwaysScrollableScrollPhysics(
-                      parent: BouncingScrollPhysics(),
-                    ),
-
-                    padding: const EdgeInsets.fromLTRB(16, 15, 16, 30),
-
-                    children: [
-                      // ==================================================
-                      // SEARCH BAR
-                      // ==================================================
-                      _buildSearchBar(),
-
-                      const SizedBox(height: 20),
-
-                      // ==================================================
-                      // CONTENT
-                      // ==================================================
-                      if (_loading)
-                        const _LoadingState()
-                      else if (_error != null)
-                        _ErrorState(
-                          message: _error!,
-                          onRetry: () => _search(_searchController.text),
-                        )
-                      else if (_result != null)
-                        _ResultView(result: _result!)
-                      else
-                        const _EmptyState(),
-                    ],
+              TextField(
+                controller: _searchController,
+                textInputAction: TextInputAction.search,
+                onSubmitted: _search,
+                decoration: InputDecoration(
+                  hintText: 'Search calcium, protein, iron...',
+                  prefixIcon: const Icon(Icons.search_rounded),
+                  suffixIcon: IconButton(
+                    tooltip: 'Search',
+                    onPressed: () => _search(_searchController.text),
+                    icon: const Icon(Icons.arrow_forward_rounded),
                   ),
                 ),
               ),
+              const SizedBox(height: 12),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final nutrient in _nutrients)
+                    ChoiceChip(
+                      label: Text(nutrient),
+                      selected: selected == nutrient.toLowerCase(),
+                      showCheckmark: false,
+                      selectedColor: AppColors.primary,
+                      backgroundColor: Colors.white,
+                      side: const BorderSide(color: AppColors.border),
+                      labelStyle: TextStyle(
+                        fontSize: 12,
+                        color: selected == nutrient.toLowerCase()
+                            ? Colors.white
+                            : AppColors.ink,
+                      ),
+                      onSelected: (_) => _pick(nutrient),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 20),
+              if (_loading)
+                const _LoadingState()
+              else if (_error != null)
+                _ErrorState(
+                  message: _error!,
+                  onRetry: () => _search(_searchController.text),
+                )
+              else if (_result != null)
+                _ResultView(result: _result!)
+              else
+                const _EmptyState(),
             ],
           ),
         ),
       ),
-    );
-  }
-
-  // ================================================================
-  // SEARCH BAR
-  // ================================================================
-
-  Widget _buildSearchBar() {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(18),
-
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
-
-        child: Container(
-          height: 55,
-
-          decoration: BoxDecoration(
-            color: Colors.white.withOpacity(.68),
-
-            borderRadius: BorderRadius.circular(18),
-
-            border: Border.all(color: Colors.white.withOpacity(.85), width: 1),
-
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withOpacity(.07),
-                blurRadius: 12,
-                offset: const Offset(0, 4),
-              ),
-            ],
-          ),
-
-          child: TextField(
-            controller: _searchController,
-
-            textInputAction: TextInputAction.search,
-
-            onSubmitted: _search,
-
-            style: const TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w500,
-              color: Color(0xff26352A),
-            ),
-
-            decoration: InputDecoration(
-              hintText: "Search calcium, protein, iron...",
-
-              hintStyle: TextStyle(fontSize: 13, color: Colors.grey.shade600),
-
-              prefixIcon: const Icon(
-                Icons.search_rounded,
-                size: 20,
-                color: Color(0xFF245B47),
-              ),
-
-              suffixIcon: IconButton(
-                onPressed: () {
-                  _search(_searchController.text);
-                },
-
-                icon: const Icon(
-                  Icons.arrow_forward_rounded,
-                  size: 20,
-                  color: darkGreen,
-                ),
-              ),
-
-              filled: false,
-
-              border: InputBorder.none,
-
-              contentPadding: const EdgeInsets.symmetric(
-                horizontal: 4,
-                vertical: 17,
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
+    ));
   }
 }
 
@@ -290,100 +183,33 @@ class _ResultView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final total = result.foods.length;
+    if (result.foods.isEmpty) return const _EmptyState();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-
       children: [
-        // ============================================================
-        // HEADER
-        // ============================================================
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.end,
-
-          children: [
-            Expanded(
-              child: Text(
-                '${result.nutrientName} Rich Foods',
-
-                style: const TextStyle(
-                  fontSize: 21,
-                  fontWeight: FontWeight.w800,
-                  color: Color(0xFF234536),
-                ),
-              ),
-            ),
-
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
-
-              decoration: BoxDecoration(
-                color: Colors.white.withOpacity(.65),
-
-                borderRadius: BorderRadius.circular(20),
-
-                border: Border.all(color: Colors.white.withOpacity(.8)),
-              ),
-
-              child: Text(
-                '$total',
-
-                style: const TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w800,
-                  color: Color(0xFF174634),
-                ),
-              ),
-            ),
-          ],
-        ),
-
-        const SizedBox(height: 4),
-
         Text(
-          '$total foods found for "${result.query}"',
-
-          style: TextStyle(fontSize: 12, color: Colors.grey.shade700),
-        ),
-
-        const SizedBox(height: 17),
-
-        // ============================================================
-        // FOODS TITLE
-        // ============================================================
-        const Row(
-          children: [
-            Icon(Icons.restaurant_rounded, size: 18, color: Color(0xFF245B47)),
-
-            SizedBox(width: 7),
-
-            Text(
-              "Foods",
-              style: TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w800,
-                color: Color(0xFF174634),
-              ),
-            ),
-          ],
-        ),
-
-        const SizedBox(height: 10),
-
-        // ============================================================
-        // FOOD LIST
-        // ============================================================
-        if (result.foods.isNotEmpty)
-          ...result.foods.map(
-            (food) => _FoodCard(
-              food: food,
-              nutrientName: result.nutrientName,
-              nutrientUnit: result.nutrientUnit,
-            ),
+          '${result.nutrientName} rich foods',
+          style: const TextStyle(
+            fontSize: 20,
+            fontWeight: FontWeight.w800,
+            color: AppColors.primaryDark,
           ),
-
-        if (result.foods.isEmpty) const _EmptyState(),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          '${result.foods.length} foods, values per 100 g. '
+          'Tap a food for all its nutrients.',
+          style: const TextStyle(fontSize: 12, color: AppColors.muted),
+        ),
+        const SizedBox(height: 14),
+        for (final food in result.foods)
+          _FoodCard(
+            key: ValueKey('${result.nutrientKey}-${food.id}-${food.name}'),
+            food: food,
+            nutrientName: result.nutrientName,
+            nutrientUnit: result.nutrientUnit,
+          ),
       ],
     );
   }
@@ -395,12 +221,11 @@ class _ResultView extends StatelessWidget {
 
 class _FoodCard extends StatelessWidget {
   final NutritionFood food;
-
   final String nutrientName;
-
   final String nutrientUnit;
 
   const _FoodCard({
+    super.key,
     required this.food,
     required this.nutrientName,
     required this.nutrientUnit,
@@ -408,241 +233,123 @@ class _FoodCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    final details = <(String, double?, String)>[
+      ('Fiber', food.fiberG, 'g'),
+      ('Calcium', food.calciumMg, 'mg'),
+      ('Iron', food.ironMg, 'mg'),
+      ('Magnesium', food.magnesiumMg, 'mg'),
+      ('Potassium', food.potassiumMg, 'mg'),
+      ('Zinc', food.zincMg, 'mg'),
+      ('Vitamin A', food.vitaminAUg, 'µg'),
+      ('Vitamin C', food.vitaminCMg, 'mg'),
+      ('Vitamin D', food.vitaminDUg, 'µg'),
+      ('Vitamin B12', food.vitaminB12Ug, 'µg'),
+      ('Folate', food.folateUg, 'µg'),
+      ('Omega 3', food.omega3G, 'g'),
+    ].where((d) => d.$2 != null).toList();
+
+    return Card(
       margin: const EdgeInsets.only(bottom: 12),
-
-      decoration: BoxDecoration(
-        color: Colors.white.withOpacity(.76),
-
-        borderRadius: BorderRadius.circular(20),
-
-        border: Border.all(color: Colors.white.withOpacity(.90), width: 1),
-
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(.07),
-            blurRadius: 13,
-            offset: const Offset(0, 5),
-          ),
-        ],
+      color: Colors.white,
+      elevation: 0,
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: const BorderSide(color: AppColors.border),
       ),
-
-      child: Padding(
-        padding: const EdgeInsets.all(14),
-
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-
-          children: [
-            // ========================================================
-            // FOOD NAME
-            // ========================================================
-            Text(
-              food.name,
-
-              maxLines: 2,
-
-              overflow: TextOverflow.ellipsis,
-
-              style: const TextStyle(
-                fontSize: 15,
-                height: 1.25,
-                fontWeight: FontWeight.w700,
-                color: Color(0xFF234536),
+      child: ExpansionTile(
+        shape: const Border(),
+        collapsedShape: const Border(),
+        tilePadding: const EdgeInsets.fromLTRB(14, 8, 12, 8),
+        childrenPadding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
+        expandedCrossAxisAlignment: CrossAxisAlignment.start,
+        title: Text(
+          food.name,
+          style: const TextStyle(
+            fontSize: 14,
+            fontWeight: FontWeight.w700,
+            color: AppColors.ink,
+          ),
+        ),
+        subtitle: Padding(
+          padding: const EdgeInsets.only(top: 8),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                '${_format(food.nutrientValue, nutrientUnit)} $nutrientName',
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w800,
+                  color: AppColors.primary,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 6,
+                runSpacing: 6,
+                children: [
+                  _Chip('${_format(food.calories, 'kcal')}'),
+                  _Chip('Protein ${_format(food.proteinG, 'g')}'),
+                  _Chip('Carbs ${_format(food.carbohydratesG, 'g')}'),
+                  _Chip('Fat ${_format(food.fatG, 'g')}'),
+                ],
+              ),
+            ],
+          ),
+        ),
+        children: [
+          const Divider(),
+          if (details.isEmpty)
+            const Text(
+              'No further nutrient data for this food.',
+              style: TextStyle(fontSize: 12, color: AppColors.muted),
+            ),
+          for (final d in details)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 3),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(d.$1, style: const TextStyle(fontSize: 12.5)),
+                  ),
+                  Text(
+                    _format(d.$2, d.$3),
+                    style: const TextStyle(
+                      fontSize: 12.5,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ],
               ),
             ),
-
-            const SizedBox(height: 5),
-
-            // ========================================================
-            // SOURCE
-            // ========================================================
-            Row(
-              children: [
-                Container(
-                  height: 6,
-                  width: 6,
-
-                  decoration: const BoxDecoration(
-                    color: Color(0xff4F9A5E),
-                    shape: BoxShape.circle,
-                  ),
-                ),
-
-                const SizedBox(width: 6),
-
-                Text(
-                  'USDA food • per 100 g',
-
-                  style: TextStyle(fontSize: 10.5, color: Colors.grey.shade600),
-                ),
-              ],
-            ),
-
-            const SizedBox(height: 13),
-
-            // ========================================================
-            // MAIN NUTRITION VALUES
-            // ========================================================
-            Row(
-              children: [
-                Expanded(
-                  child: _NutritionValue(
-                    label: nutrientName,
-                    value: _format(food.nutrientValue, nutrientUnit),
-                    highlighted: true,
-                  ),
-                ),
-
-                Container(width: 1, height: 34, color: Colors.grey.shade300),
-
-                const SizedBox(width: 15),
-
-                Expanded(
-                  child: _NutritionValue(
-                    label: 'Calories',
-                    value: _format(food.calories, 'kcal'),
-                  ),
-                ),
-              ],
-            ),
-
-            const SizedBox(height: 13),
-
-            // ========================================================
-            // MACRO CHIPS
-            // ========================================================
-            Wrap(
-              spacing: 6,
-              runSpacing: 6,
-
-              children: [
-                _Chip(
-                  icon: Icons.fitness_center_rounded,
-                  text: 'Protein ${_format(food.proteinG, 'g')}',
-                ),
-
-                _Chip(
-                  icon: Icons.grain_rounded,
-                  text: 'Carbs ${_format(food.carbohydratesG, 'g')}',
-                ),
-
-                _Chip(
-                  icon: Icons.opacity_rounded,
-                  text: 'Fat ${_format(food.fatG, 'g')}',
-                ),
-              ],
-            ),
-          ],
-        ),
+          const SizedBox(height: 8),
+          const Text(
+            'Source: USDA FoodData Central',
+            style: TextStyle(fontSize: 10.5, color: AppColors.muted),
+          ),
+        ],
       ),
     );
   }
 }
 
-// ====================================================================
-// NUTRITION VALUE
-// ====================================================================
-
-class _NutritionValue extends StatelessWidget {
-  final String label;
-
-  final String value;
-
-  final bool highlighted;
-
-  const _NutritionValue({
-    required this.label,
-    required this.value,
-    this.highlighted = false,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-
-      children: [
-        Text(
-          value,
-
-          maxLines: 1,
-
-          overflow: TextOverflow.ellipsis,
-
-          style: TextStyle(
-            fontSize: 18,
-
-            fontWeight: FontWeight.w800,
-
-            color: highlighted
-                ? const Color(0xFF245B47)
-                : const Color(0xFF234536),
-          ),
-        ),
-
-        const SizedBox(height: 2),
-
-        Text(
-          label,
-
-          maxLines: 1,
-
-          overflow: TextOverflow.ellipsis,
-
-          style: TextStyle(
-            fontSize: 10.5,
-            color: Colors.grey.shade600,
-            fontWeight: FontWeight.w500,
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-// ====================================================================
-// CHIP
-// ====================================================================
-
 class _Chip extends StatelessWidget {
-  final IconData icon;
-
   final String text;
 
-  const _Chip({required this.icon, required this.text});
+  const _Chip(this.text);
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
-
+      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
       decoration: BoxDecoration(
-        color: const Color(0xffF2F5F1),
-
+        color: AppColors.tint,
         borderRadius: BorderRadius.circular(20),
-
-        border: Border.all(color: Colors.white, width: 1),
       ),
-
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-
-        children: [
-          Icon(icon, size: 11, color: const Color(0xFF245B47)),
-
-          const SizedBox(width: 4),
-
-          Text(
-            text,
-
-            style: const TextStyle(
-              fontSize: 9.5,
-              fontWeight: FontWeight.w600,
-              color: Color(0xff405146),
-            ),
-          ),
-        ],
+      child: Text(
+        text,
+        style: const TextStyle(fontSize: 11, color: AppColors.ink),
       ),
     );
   }
@@ -685,7 +392,7 @@ class _LoadingState extends StatelessWidget {
 
                 child: CircularProgressIndicator(
                   strokeWidth: 3,
-                  color: Color(0xFF245B47),
+                  color: Color(0xFF235844),
                 ),
               ),
             ),
@@ -725,86 +432,78 @@ class _ErrorState extends StatelessWidget {
       padding: const EdgeInsets.only(top: 60),
 
       child: Center(
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(22),
+        child: Container(
+          width: double.infinity,
 
-          child: BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+          padding: const EdgeInsets.all(22),
 
-            child: Container(
-              width: double.infinity,
+          decoration: BoxDecoration(
+            color: Colors.white.withOpacity(.65),
 
-              padding: const EdgeInsets.all(22),
+            borderRadius: BorderRadius.circular(22),
 
-              decoration: BoxDecoration(
-                color: Colors.white.withOpacity(.65),
+            border: Border.all(color: Colors.white.withOpacity(.8)),
+          ),
 
-                borderRadius: BorderRadius.circular(22),
+          child: Column(
+            children: [
+              Container(
+                height: 52,
+                width: 52,
 
-                border: Border.all(color: Colors.white.withOpacity(.8)),
+                decoration: const BoxDecoration(
+                  color: Color(0xFFFFEEEE),
+                  shape: BoxShape.circle,
+                ),
+
+                child: const Icon(
+                  Icons.error_outline_rounded,
+                  color: Colors.redAccent,
+                  size: 27,
+                ),
               ),
 
-              child: Column(
-                children: [
-                  Container(
-                    height: 52,
-                    width: 52,
+              const SizedBox(height: 12),
 
-                    decoration: const BoxDecoration(
-                      color: Color(0xffffeeee),
-                      shape: BoxShape.circle,
-                    ),
-
-                    child: const Icon(
-                      Icons.error_outline_rounded,
-                      color: Colors.redAccent,
-                      size: 27,
-                    ),
-                  ),
-
-                  const SizedBox(height: 12),
-
-                  const Text(
-                    "Something went wrong",
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
-                  ),
-
-                  const SizedBox(height: 7),
-
-                  Text(
-                    message,
-                    textAlign: TextAlign.center,
-
-                    style: TextStyle(fontSize: 12, color: Colors.grey.shade700),
-                  ),
-
-                  const SizedBox(height: 16),
-
-                  FilledButton.icon(
-                    onPressed: onRetry,
-
-                    icon: const Icon(Icons.refresh_rounded, size: 18),
-
-                    label: const Text("Try Again"),
-
-                    style: FilledButton.styleFrom(
-                      backgroundColor: const Color(0xFF245B47),
-
-                      foregroundColor: Colors.white,
-
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 20,
-                        vertical: 10,
-                      ),
-
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(14),
-                      ),
-                    ),
-                  ),
-                ],
+              const Text(
+                "Something went wrong",
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
               ),
-            ),
+
+              const SizedBox(height: 7),
+
+              Text(
+                message,
+                textAlign: TextAlign.center,
+
+                style: TextStyle(fontSize: 12, color: Colors.grey.shade700),
+              ),
+
+              const SizedBox(height: 16),
+
+              FilledButton.icon(
+                onPressed: onRetry,
+
+                icon: const Icon(Icons.refresh_rounded, size: 18),
+
+                label: const Text("Try Again"),
+
+                style: FilledButton.styleFrom(
+                  backgroundColor: const Color(0xFF235844),
+
+                  foregroundColor: Colors.white,
+
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 20,
+                    vertical: 10,
+                  ),
+
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
       ),
@@ -840,7 +539,7 @@ class _EmptyState extends StatelessWidget {
               child: const Icon(
                 Icons.search_off_rounded,
                 size: 30,
-                color: Color(0xFF245B47),
+                color: Color(0xFF235844),
               ),
             ),
 
@@ -851,7 +550,7 @@ class _EmptyState extends StatelessWidget {
               style: TextStyle(
                 fontSize: 17,
                 fontWeight: FontWeight.w700,
-                color: Color(0xFF234536),
+                color: Color(0xFF1F2933),
               ),
             ),
 

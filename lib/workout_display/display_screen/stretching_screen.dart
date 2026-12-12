@@ -1,3 +1,5 @@
+import '../../theme/app_background.dart';
+import '../../theme/app_theme.dart';
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
@@ -21,8 +23,8 @@ class _StretchingScreenState extends State<StretchingScreen> {
   late final PageController _pageController;
 
   final buttonStyle = ElevatedButton.styleFrom(
-    backgroundColor: const Color.fromARGB(255, 248, 134, 3),
-    foregroundColor: Colors.grey.shade700,
+    backgroundColor: AppColors.primary,
+    foregroundColor: Colors.white,
     disabledBackgroundColor: Colors.grey.shade400,
     disabledForegroundColor: Colors.grey,
     elevation: 0,
@@ -95,17 +97,9 @@ class _StretchingScreenState extends State<StretchingScreen> {
         width: double.infinity,
         height: double.infinity,
         decoration: BoxDecoration(
-          image: DecorationImage(
-            image: const AssetImage('assets/workout_background.png'),
-            fit: BoxFit.cover,
-            colorFilter: ColorFilter.mode(
-              Colors.white.withOpacity(0.9),
-              BlendMode.modulate,
-            ),
-          ),
+          color: const Color(0xFFF8F9F5),
         ),
-        child: Scaffold(
-          backgroundColor: Colors.transparent,
+        child: WorkoutBackground(child: Scaffold(
           appBar: AppBar(title: const Text("Stretching")),
           body: const Center(
             child: Text(
@@ -113,7 +107,7 @@ class _StretchingScreenState extends State<StretchingScreen> {
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
             ),
           ),
-        ),
+        )),
       );
     }
 
@@ -121,23 +115,13 @@ class _StretchingScreenState extends State<StretchingScreen> {
       width: double.infinity,
       height: double.infinity,
       decoration: BoxDecoration(
-        image: DecorationImage(
-          image: const AssetImage('assets/workout_background.png'),
-          fit: BoxFit.cover,
-          colorFilter: ColorFilter.mode(
-            Colors.white.withOpacity(0.9),
-            BlendMode.modulate,
-          ),
-        ),
+        color: const Color(0xFFF8F9F5),
       ),
-      child: Scaffold(
-        backgroundColor: Colors.transparent,
+      child: WorkoutBackground(child: Scaffold(
 
         appBar: AppBar(
           elevation: 0,
           centerTitle: true,
-          backgroundColor: Colors.white,
-          surfaceTintColor: Colors.white,
           title: const Text(
             "Stretching",
             style: TextStyle(fontWeight: FontWeight.bold),
@@ -231,7 +215,7 @@ class _StretchingScreenState extends State<StretchingScreen> {
                                 children: [
                                   const Icon(
                                     Icons.info_outline,
-                                    color: Colors.blue,
+                                    color: Colors.green,
                                   ),
 
                                   const SizedBox(width: 12),
@@ -520,7 +504,7 @@ class _StretchingScreenState extends State<StretchingScreen> {
             ],
           ),
         ),
-      ),
+      )),
     );
   }
 }

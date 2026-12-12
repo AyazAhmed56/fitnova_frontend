@@ -1,3 +1,4 @@
+import '../../theme/app_background.dart';
 import 'package:fitnova/models/onboarding_data.dart';
 import 'package:fitnova/planner_screens/diet/lifestyle.dart';
 import 'package:flutter/material.dart';
@@ -10,7 +11,7 @@ class CustomSplitScreen extends StatefulWidget {
 }
 
 class _CustomSplitScreenState extends State<CustomSplitScreen> {
-  static const Color primaryColor = Color(0xFF245B47);
+  static const Color primaryColor = Color(0xFF235844);
 
   final List<String> days = const [
     'Monday',
@@ -54,7 +55,7 @@ class _CustomSplitScreenState extends State<CustomSplitScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return WorkoutBackground(child: Scaffold(
       appBar: AppBar(
         title: const Text('Custom Workout Split'),
         centerTitle: true,
@@ -179,6 +180,6 @@ class _CustomSplitScreenState extends State<CustomSplitScreen> {
           ],
         ),
       ),
-    );
+    ));
   }
 }

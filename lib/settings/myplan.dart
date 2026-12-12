@@ -1,3 +1,5 @@
+import '../theme/app_background.dart';
+import '../theme/app_theme.dart';
 import 'package:fitnova/diet_display/display_screen/dailymeal.dart';
 import 'package:fitnova/workout_display/display_screen/weekly_workout_plan.dart';
 import 'package:flutter/material.dart';
@@ -19,8 +21,7 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
   bool hasMealPlan = false;
   bool hasWorkoutPlan = false;
 
-  static const Color primary = Color(0xFF245B47);
-  static const Color background = Color(0xFFF5F8F5);
+  static const Color primary = Color(0xFF235844);
 
   @override
   void initState() {
@@ -56,7 +57,7 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
 
   Future<void> _openMealPlan() async {
     if (!hasMealPlan) {
-      _showMessage('No active meal plan. Generate one first.', Colors.orange);
+      _showMessage('No active meal plan. Generate one first.', AppColors.primary);
       return;
     }
     await Navigator.push(
@@ -70,7 +71,7 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
     if (!hasWorkoutPlan) {
       _showMessage(
         'No active workout plan. Generate one first.',
-        Colors.orange,
+        AppColors.primary,
       );
       return;
     }
@@ -120,7 +121,7 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
                 width: 55,
                 decoration: BoxDecoration(
                   color: available
-                      ? const Color(0xFFEAF4ED)
+                      ? const Color(0xFFEAF4F0)
                       : Colors.grey.shade100,
                   borderRadius: BorderRadius.circular(16),
                 ),
@@ -154,7 +155,7 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
                     Text(
                       available ? 'Available' : 'Not generated',
                       style: TextStyle(
-                        color: available ? primary : Colors.grey,
+                        color: available ? Color(0xFF1F2933) : Colors.grey,
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
                       ),
@@ -176,20 +177,18 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
   @override
   Widget build(BuildContext context) {
     if (isLoading) {
-      return const Scaffold(
+      return const AppBackground.main(child: Scaffold(
         body: Center(child: CircularProgressIndicator(color: primary)),
-      );
+      ));
     }
 
-    return Scaffold(
-      backgroundColor: background,
+    return AppBackground.main(child: Scaffold(
       appBar: AppBar(
         title: const Text(
           'My Plan',
           style: TextStyle(fontWeight: FontWeight.w600),
         ),
         centerTitle: true,
-        backgroundColor: background,
         elevation: 0,
       ),
       body: SafeArea(
@@ -203,7 +202,7 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(
-                    colors: [Color(0xFFEAF4ED), Color(0xFFDCEDE1)],
+                    colors: [Color(0xFFEAF4F0), Color(0xFFDCEDE5)],
                   ),
                   borderRadius: BorderRadius.circular(22),
                 ),
@@ -261,6 +260,6 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
           ),
         ),
       ),
-    );
+    ));
   }
 }

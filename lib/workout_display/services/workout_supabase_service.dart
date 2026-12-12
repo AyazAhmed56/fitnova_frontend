@@ -1,5 +1,7 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../services/WorkoutAIService.dart';
+import '../../services/supabase_service.dart';
 import '../models/workout_plan_model.dart';
 
 class WorkoutSupabaseService {
@@ -76,7 +78,13 @@ class WorkoutSupabaseService {
       return null;
     }
 
-    return WorkoutPlanModel.fromMap(Map<String, dynamic>.from(plan));
+    var map = Map<String, dynamic>.from(plan);
+    final profile = await SupabaseService().getUserProfile(_uid);
+    if (profile != null) {
+      map = await WorkoutAIService().completeSavedPlan(map, profile);
+    }
+
+    return WorkoutPlanModel.fromMap(map);
   }
 
   // ============================================================

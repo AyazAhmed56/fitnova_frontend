@@ -1,3 +1,5 @@
+import '../../theme/app_background.dart';
+import '../../theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:fitnova/models/onboarding_data.dart';
 import 'package:fitnova/planner_screens/diet/activity.dart';
@@ -143,7 +145,7 @@ class _AthleticPerformanceDetailsState
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return AppBackground.main(child: Scaffold(
       appBar: AppBar(
         title: const Text("Athletic Performance"),
         centerTitle: true,
@@ -168,7 +170,7 @@ class _AthleticPerformanceDetailsState
                     Center(
                       child: Icon(
                         Icons.emoji_events,
-                        color: Colors.amber,
+                        color: AppColors.primary,
                         size: sw * .16,
                       ),
                     ),
@@ -384,7 +386,7 @@ class _AthleticPerformanceDetailsState
                       height: sh * .065,
                       child: ElevatedButton(
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.amber.shade700,
+                          backgroundColor: AppColors.primary,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(sw * .03),
                           ),
@@ -472,6 +474,6 @@ class _AthleticPerformanceDetailsState
           },
         ),
       ),
-    );
+    ));
   }
 }

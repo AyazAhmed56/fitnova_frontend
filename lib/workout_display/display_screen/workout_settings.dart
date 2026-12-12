@@ -1,3 +1,4 @@
+import '../../theme/app_background.dart';
 import 'package:flutter/material.dart';
 
 class WorkoutSettingsScreen extends StatefulWidget {
@@ -28,14 +29,11 @@ class _WorkoutSettingsScreenState extends State<WorkoutSettingsScreen> {
     final sw = MediaQuery.of(context).size.width;
     final sh = MediaQuery.of(context).size.height;
 
-    return Scaffold(
-      backgroundColor: Colors.grey.shade50,
+    return WorkoutBackground(child: Scaffold(
 
       appBar: AppBar(
         centerTitle: true,
         elevation: 0,
-        backgroundColor: Colors.white,
-        surfaceTintColor: Colors.white,
         title: const Text(
           "Workout Settings",
           style: TextStyle(fontWeight: FontWeight.bold),
@@ -54,7 +52,7 @@ class _WorkoutSettingsScreenState extends State<WorkoutSettingsScreen> {
               padding: const EdgeInsets.all(22),
               decoration: BoxDecoration(
                 gradient: LinearGradient(
-                  colors: [Colors.teal, Colors.teal.shade300],
+                  colors: [Colors.green, Colors.green.shade300],
                 ),
                 borderRadius: BorderRadius.circular(24),
               ),
@@ -280,6 +278,6 @@ class _WorkoutSettingsScreenState extends State<WorkoutSettingsScreen> {
           ],
         ),
       ),
-    );
+    ));
   }
 }

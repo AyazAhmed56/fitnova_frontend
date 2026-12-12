@@ -1,3 +1,5 @@
+import '../../theme/app_background.dart';
+import '../../theme/app_theme.dart';
 import 'package:fitnova/diet_display/widgets/selectable_card.dart';
 import 'package:flutter/material.dart';
 import 'package:fitnova/models/onboarding_data.dart';
@@ -56,7 +58,7 @@ class _WeightGainDetailsState extends State<WeightGainDetails> {
   Widget build(BuildContext context) {
     final data = OnboardingData.instance;
 
-    return Scaffold(
+    return AppBackground.main(child: Scaffold(
       appBar: AppBar(title: const Text("Weight Gain"), centerTitle: true),
 
       body: SafeArea(
@@ -76,7 +78,7 @@ class _WeightGainDetailsState extends State<WeightGainDetails> {
                       child: Icon(
                         Icons.local_fire_department,
                         size: sw * .16,
-                        color: Colors.orange,
+                        color: AppColors.primary,
                       ),
                     ),
 
@@ -251,7 +253,7 @@ class _WeightGainDetailsState extends State<WeightGainDetails> {
                       height: sh * .065,
                       child: ElevatedButton(
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.orange,
+                          backgroundColor: AppColors.primary,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(sw * .03),
                           ),
@@ -303,6 +305,6 @@ class _WeightGainDetailsState extends State<WeightGainDetails> {
           },
         ),
       ),
-    );
+    ));
   }
 }

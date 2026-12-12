@@ -1,3 +1,5 @@
+import '../../theme/app_background.dart';
+import '../../theme/app_theme.dart';
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
@@ -19,23 +21,13 @@ class DailyTipsScreen extends StatelessWidget {
       width: double.infinity,
       height: double.infinity,
       decoration: BoxDecoration(
-        image: DecorationImage(
-          image: AssetImage('assets/workout_background.png'),
-          fit: BoxFit.cover,
-          colorFilter: ColorFilter.mode(
-            Colors.white.withOpacity(0.9),
-            BlendMode.modulate,
-          ),
-        ),
+        color: const Color(0xFFF8F9F5),
       ),
-      child: Scaffold(
-        backgroundColor: Colors.transparent,
+      child: WorkoutBackground(child: Scaffold(
 
         appBar: AppBar(
           elevation: 0,
           centerTitle: true,
-          backgroundColor: Colors.white,
-          surfaceTintColor: Colors.white,
           title: const Text(
             "Daily Tips",
             style: TextStyle(fontWeight: FontWeight.bold),
@@ -157,7 +149,7 @@ class DailyTipsScreen extends StatelessWidget {
                         children: [
                           const Icon(
                             Icons.tips_and_updates,
-                            color: Colors.amber,
+                            color: AppColors.primary,
                           ),
 
                           const SizedBox(width: 10),
@@ -253,7 +245,7 @@ class DailyTipsScreen extends StatelessWidget {
                   ],
                 ),
               ),
-      ),
+      )),
     );
   }
 }

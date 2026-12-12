@@ -1,3 +1,4 @@
+import '../../theme/app_theme.dart';
 import 'package:flutter/material.dart';
 
 class PrecautionCard extends StatelessWidget {
@@ -27,10 +28,10 @@ class PrecautionCard extends StatelessWidget {
             /// Warning Badge
             CircleAvatar(
               radius: 22,
-              backgroundColor: Colors.orange.withOpacity(.15),
+              backgroundColor: AppColors.primary.withOpacity(.15),
               child: const Icon(
                 Icons.warning_amber_rounded,
-                color: Colors.orange,
+                color: AppColors.primary,
               ),
             ),
 

@@ -1,3 +1,4 @@
+import '../../theme/app_theme.dart';
 import 'package:flutter/material.dart';
 
 class ProgressCard extends StatelessWidget {
@@ -81,14 +82,14 @@ class ProgressCard extends StatelessWidget {
                   icon: Icons.pending_actions,
                   title: "Remaining",
                   value: (totalExercises - completedExercises).toString(),
-                  color: Colors.orange,
+                  color: AppColors.primary,
                 ),
 
                 _ProgressTile(
                   icon: Icons.fitness_center,
                   title: "Total",
                   value: totalExercises.toString(),
-                  color: Colors.blue,
+                  color: Colors.green,
                 ),
               ],
             ),
@@ -101,12 +102,12 @@ class ProgressCard extends StatelessWidget {
                   child: Container(
                     padding: const EdgeInsets.all(14),
                     decoration: BoxDecoration(
-                      color: Colors.blue.withOpacity(.1),
+                      color: Colors.green.withOpacity(.1),
                       borderRadius: BorderRadius.circular(14),
                     ),
                     child: Column(
                       children: [
-                        const Icon(Icons.timer, color: Colors.blue),
+                        const Icon(Icons.timer, color: Colors.green),
 
                         const SizedBox(height: 8),
 
@@ -176,7 +177,7 @@ class ProgressCard extends StatelessWidget {
                   child: Text(
                     "🎉 Workout Completed!",
                     style: TextStyle(
-                      color: Colors.green,
+                      color: Color(0xFF1F2933),
                       fontWeight: FontWeight.bold,
                       fontSize: 16,
                     ),

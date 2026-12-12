@@ -1,3 +1,4 @@
+import '../theme/app_background.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -106,7 +107,7 @@ class _DietPreferencesScreenState extends State<DietPreferencesScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Diet preferences updated successfully.'),
-          backgroundColor: Color(0xFF245B47),
+          backgroundColor: Color(0xFF235844),
         ),
       );
 
@@ -160,7 +161,7 @@ class _DietPreferencesScreenState extends State<DietPreferencesScreen> {
           style: const TextStyle(
             fontSize: 17,
             fontWeight: FontWeight.bold,
-            color: Color(0xFF245B47),
+            color: Color(0xFF6B7280),
           ),
         ),
       ),
@@ -170,13 +171,11 @@ class _DietPreferencesScreenState extends State<DietPreferencesScreen> {
   @override
   Widget build(BuildContext context) {
     if (isLoading) {
-      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+      return const AppBackground.diet(child: Scaffold(body: Center(child: CircularProgressIndicator())));
     }
 
-    return Scaffold(
+    return AppBackground.diet(child: Scaffold(
       appBar: AppBar(title: const Text("Diet Preferences"), centerTitle: true),
-
-      backgroundColor: const Color(0xFFF5F8F5),
 
       body: SafeArea(
         child: SingleChildScrollView(
@@ -196,8 +195,8 @@ class _DietPreferencesScreenState extends State<DietPreferencesScreen> {
                   return FilterChip(
                     label: Text(diet),
                     selected: selected,
-                    selectedColor: const Color(0xFFCFE8D7),
-                    checkmarkColor: const Color(0xFF245B47),
+                    selectedColor: const Color(0xFFCFE8DD),
+                    checkmarkColor: const Color(0xFF235844),
 
                     onSelected: (value) {
                       setState(() {
@@ -240,18 +239,18 @@ class _DietPreferencesScreenState extends State<DietPreferencesScreen> {
               Container(
                 padding: const EdgeInsets.all(15),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFE8F3EB),
+                  color: const Color(0xFFE8F3EE),
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: const Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Icon(Icons.info_outline, color: Color(0xFF245B47)),
+                    Icon(Icons.info_outline, color: Color(0xFF235844)),
                     SizedBox(width: 10),
                     Expanded(
                       child: Text(
                         "These preferences are used when FitNova generates your personalized meal plan.",
-                        style: TextStyle(color: Color(0xFF245B47)),
+                        style: TextStyle(color: Color(0xFF6B7280)),
                       ),
                     ),
                   ],
@@ -267,7 +266,7 @@ class _DietPreferencesScreenState extends State<DietPreferencesScreen> {
                   onPressed: isSaving ? null : updateDietPreferences,
 
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF245B47),
+                    backgroundColor: const Color(0xFF235844),
                     foregroundColor: Colors.white,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16),
@@ -291,7 +290,7 @@ class _DietPreferencesScreenState extends State<DietPreferencesScreen> {
           ),
         ),
       ),
-    );
+    ));
   }
 
   @override

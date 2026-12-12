@@ -67,15 +67,10 @@ class CooldownCard extends StatelessWidget {
                       children: [
                         CircleAvatar(
                           radius: 22,
-                          backgroundColor: const Color.fromARGB(
-                            255,
-                            1,
-                            255,
-                            9,
-                          ).withOpacity(.15),
+                          backgroundColor: const Color(0xFF47B986).withOpacity(.15),
                           child: const Icon(
                             Icons.self_improvement,
-                            color: Color.fromARGB(255, 1, 255, 9),
+                            color: Color(0xFF47B986),
                           ),
                         ),
 
@@ -132,7 +127,7 @@ class CooldownCard extends StatelessWidget {
                         Text(
                           cooldown.duration,
                           style: TextStyle(
-                            color: Colors.greenAccent,
+                            color: Colors.lightGreenAccent,
                             fontWeight: FontWeight.bold,
                           ),
                         ),

@@ -6,7 +6,7 @@ class NutritionService {
   // Use the same Railway URL as your FitNova AI backend.
   // Change only this one line if your deployment URL changes.
   static const String baseUrl =
-      'https://fitnovabackend-production.up.railway.app';
+      'https://fitnova-backend-6a7l.onrender.com';
 
   Future<NutritionSearchResponse> searchNutrition(
     String query, {

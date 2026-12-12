@@ -1,3 +1,4 @@
+import '../../theme/app_background.dart';
 import 'package:flutter/material.dart';
 import 'package:fitnova/models/onboarding_data.dart';
 import 'package:fitnova/planner_screens/diet/activity.dart';
@@ -103,7 +104,7 @@ class _GeneralFitnessDetailsState extends State<GeneralFitnessDetails> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return AppBackground.main(child: Scaffold(
       appBar: AppBar(title: const Text("General Fitness"), centerTitle: true),
 
       body: SafeArea(
@@ -313,7 +314,7 @@ class _GeneralFitnessDetailsState extends State<GeneralFitnessDetails> {
                       height: sh * .065,
                       child: ElevatedButton(
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF245B47),
+                          backgroundColor: const Color(0xFF235844),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(sw * .03),
                           ),
@@ -389,6 +390,6 @@ class _GeneralFitnessDetailsState extends State<GeneralFitnessDetails> {
           },
         ),
       ),
-    );
+    ));
   }
 }

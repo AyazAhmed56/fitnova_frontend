@@ -1,3 +1,5 @@
+import '../../theme/app_background.dart';
+import 'exercise_tutorial.dart';
 import 'package:flutter/material.dart';
 import '../models/exercise_catalog_model.dart';
 import 'package:flutter/foundation.dart';
@@ -303,15 +305,13 @@ class _WorkoutDayDetailsState extends State<WorkoutDayDetails> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: const Color(0xFFF7F9F5),
+    return WorkoutBackground(child: Scaffold(
       appBar: AppBar(
         title: Text(
           widget.workoutDay.dayName,
           style: const TextStyle(fontWeight: FontWeight.bold),
         ),
         centerTitle: true,
-        backgroundColor: Colors.white,
         elevation: 0,
         actions: [
           IconButton(
@@ -523,7 +523,7 @@ class _WorkoutDayDetailsState extends State<WorkoutDayDetails> {
           ],
         ),
       ),
-    );
+    ));
   }
 
   // ============================================================
@@ -618,7 +618,7 @@ class _Header extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(22),
         gradient: const LinearGradient(
-          colors: [Color(0xFF245B47), Color(0xFF789486)],
+          colors: [Color(0xFF235844), Color(0xFF8AB8A3)],
         ),
       ),
       child: Column(
@@ -694,6 +694,18 @@ class _ExerciseCardState extends State<_ExerciseCard> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          if (_isExpanded)
+            TextButton.icon(
+              onPressed: () => Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => ExerciseTutorialScreen(exercise: exercise),
+                ),
+              ),
+              icon: const Icon(Icons.play_circle_outline),
+              label: const Text('Open tutorial'),
+            ),
+
           // ========================================================
           // LARGE GIF WHEN EXPANDED
           // ========================================================
@@ -727,7 +739,7 @@ class _ExerciseCardState extends State<_ExerciseCard> {
                       style: const TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF385D4B),
+                        color: Color(0xFF1F2933),
                       ),
                     ),
                   ),
@@ -749,7 +761,7 @@ class _ExerciseCardState extends State<_ExerciseCard> {
                       style: const TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF234536),
+                        color: Color(0xFF1F2933),
                       ),
                     ),
                   ),
@@ -763,7 +775,7 @@ class _ExerciseCardState extends State<_ExerciseCard> {
                     child: const Icon(
                       Icons.keyboard_arrow_down_rounded,
                       size: 27,
-                      color: Color(0xFF385D4B),
+                      color: Color(0xFF2F5C48),
                     ),
                   ),
                 ],
@@ -880,7 +892,7 @@ class _ExerciseCardState extends State<_ExerciseCard> {
                                     '${entry.key + 1}',
                                     style: const TextStyle(
                                       fontWeight: FontWeight.bold,
-                                      color: Color(0xFF385D4B),
+                                      color: Color(0xFF1F2933),
                                     ),
                                   ),
                                 ),
@@ -1033,7 +1045,7 @@ class _PreparationExerciseCardState extends State<_PreparationExerciseCard> {
                       style: const TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF385D4B),
+                        color: Color(0xFF1F2933),
                       ),
                     ),
                   ),
@@ -1055,7 +1067,7 @@ class _PreparationExerciseCardState extends State<_PreparationExerciseCard> {
                       style: const TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF234536),
+                        color: Color(0xFF1F2933),
                       ),
                     ),
                   ),
@@ -1069,7 +1081,7 @@ class _PreparationExerciseCardState extends State<_PreparationExerciseCard> {
                     child: const Icon(
                       Icons.keyboard_arrow_down_rounded,
                       size: 27,
-                      color: Color(0xFF385D4B),
+                      color: Color(0xFF2F5C48),
                     ),
                   ),
                 ],
@@ -1121,7 +1133,7 @@ class _PreparationExerciseCardState extends State<_PreparationExerciseCard> {
                       exercise.exerciseId,
                       style: const TextStyle(
                         fontSize: 13,
-                        color: Color(0xFF385D4B),
+                        color: Color(0xFF1F2933),
                       ),
                     ),
                   ],
@@ -1190,7 +1202,7 @@ class _SmallGif extends StatelessWidget {
       width: 52,
       height: 52,
       decoration: BoxDecoration(
-        color: const Color(0xFFF7F9F5),
+        color: const Color(0xFFF8F9F5),
         borderRadius: BorderRadius.circular(10),
       ),
       clipBehavior: Clip.antiAlias,
@@ -1216,14 +1228,14 @@ class _SmallGif extends StatelessWidget {
                 return const Icon(
                   Icons.fitness_center,
                   size: 23,
-                  color: Color(0xFF65766C),
+                  color: Color(0xFF6B907F),
                 );
               },
             )
           : const Icon(
               Icons.fitness_center,
               size: 23,
-              color: Color(0xFF65766C),
+              color: Color(0xFF6B907F),
             ),
     );
   }
@@ -1256,7 +1268,7 @@ class _InstructionRow extends StatelessWidget {
               style: const TextStyle(
                 fontSize: 11,
                 fontWeight: FontWeight.bold,
-                color: Color(0xFF385D4B),
+                color: Color(0xFF1F2933),
               ),
             ),
           ),
@@ -1412,14 +1424,14 @@ class _SectionState extends State<_Section> {
               color: const Color(0xFFE8F0E5),
               borderRadius: BorderRadius.circular(12),
             ),
-            child: Icon(widget.icon, color: const Color(0xFF385D4B), size: 22),
+            child: Icon(widget.icon, color: const Color(0xFF2F5C48), size: 22),
           ),
           title: Text(
             widget.title,
             style: const TextStyle(
               fontSize: 17,
               fontWeight: FontWeight.bold,
-              color: Color(0xFF234536),
+              color: Color(0xFF1F2933),
             ),
           ),
           trailing: AnimatedRotation(
@@ -1427,7 +1439,7 @@ class _SectionState extends State<_Section> {
             duration: const Duration(milliseconds: 200),
             child: const Icon(
               Icons.keyboard_arrow_down_rounded,
-              color: Color(0xFF385D4B),
+              color: Color(0xFF2F5C48),
               size: 28,
             ),
           ),

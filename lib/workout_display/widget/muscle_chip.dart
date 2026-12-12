@@ -10,9 +10,9 @@ class MuscleChip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
       decoration: BoxDecoration(
-        color: const Color.fromARGB(255, 1, 255, 158).withOpacity(.10),
+        color: const Color(0xFF47B986).withOpacity(.10),
         borderRadius: BorderRadius.circular(30),
-        border: Border.all(color: Colors.blue.withOpacity(.25)),
+        border: Border.all(color: Colors.green.withOpacity(.25)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -20,7 +20,7 @@ class MuscleChip extends StatelessWidget {
           const Icon(
             Icons.accessibility_new,
             size: 18,
-            color: Color.fromARGB(255, 1, 255, 158),
+            color: Color(0xFF47B986),
           ),
 
           const SizedBox(width: 8),
@@ -30,7 +30,7 @@ class MuscleChip extends StatelessWidget {
               muscle,
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(
-                color: Color.fromARGB(255, 1, 255, 158),
+                color: Color(0xFF6B7280),
                 fontWeight: FontWeight.w600,
               ),
             ),

@@ -1,3 +1,4 @@
+import '../../theme/app_background.dart';
 import 'package:fitnova/models/onboarding_data.dart';
 import 'package:fitnova/planner_screens/diet/lifestyle.dart';
 import 'package:flutter/material.dart';
@@ -30,7 +31,7 @@ class _DietPreferenceState extends State<DietPreference> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return AppBackground.diet(child: Scaffold(
       appBar: AppBar(
         title: const Text('Information Details'),
         centerTitle: true,
@@ -118,7 +119,7 @@ class _DietPreferenceState extends State<DietPreference> {
 
                                 border: Border.all(
                                   color: isSelected
-                                      ? const Color(0xFF245B47)
+                                      ? const Color(0xFF235844)
                                       : Colors.grey.shade300,
                                   width: 1.5,
                                 ),
@@ -148,7 +149,7 @@ class _DietPreferenceState extends State<DietPreference> {
                                     Icon(
                                       Icons.check_circle,
                                       size: sw * 0.045,
-                                      color: const Color(0xFF245B47),
+                                      color: const Color(0xFF235844),
                                     ),
                                 ],
                               ),
@@ -233,7 +234,7 @@ class _DietPreferenceState extends State<DietPreference> {
 
                         child: ElevatedButton(
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF245B47),
+                            backgroundColor: const Color(0xFF235844),
 
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(sw * 0.03),
@@ -285,6 +286,6 @@ class _DietPreferenceState extends State<DietPreference> {
           },
         ),
       ),
-    );
+    ));
   }
 }

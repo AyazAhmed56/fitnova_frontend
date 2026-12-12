@@ -1,3 +1,4 @@
+import 'theme/app_background.dart';
 import 'package:fitnova/homescreen.dart';
 import 'package:fitnova/mainscreen.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -15,9 +16,9 @@ class AuthGate extends StatelessWidget {
 
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
-          return const Scaffold(
+          return const AppBackground.main(child: Scaffold(
             body: Center(child: CircularProgressIndicator()),
-          );
+          ));
         }
 
         final currentUser = Supabase.instance.client.auth.currentUser;

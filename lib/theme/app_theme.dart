@@ -1,23 +1,24 @@
 import 'package:flutter/material.dart';
 
-/// Colours taken from the login and signup screens.
+/// Forest green and amber, taken from the design used across the app.
 class AppColors {
   AppColors._();
 
-  static const forest = Color(0xFF245B47);
-  static const forestDark = Color(0xFF174634);
-  static const sage = Color(0xFFE8F0E5);
-  static const surface = Color(0xFFF7F9F5);
-  static const ink = Color(0xFF234536);
-  static const muted = Color(0xFF65766C);
-  static const fieldFill = Color(0xFFFAFCF9);
-  static const border = Color(0xFFE3EAE2);
+  static const primary = Color(0xFF235844);
+  static const accent = Color(0xFFEBC579);
+  static const primaryDark = Color(0xFF14342A);
+  static const tint = Color(0xFFE8F0E5);
+  static const surface = Color(0xFFF8F9F5);
+  static const ink = Color(0xFF1F2933);
+  static const muted = Color(0xFF6B7280);
+  static const fieldFill = Color(0xFFFBFCF9);
+  static const border = Color(0xFFE2E9E0);
 }
 
 /// Defaults for every widget that does not set its own style.
 ThemeData buildAppTheme() {
-  final scheme = ColorScheme.fromSeed(seedColor: AppColors.forest).copyWith(
-    primary: AppColors.forest,
+  final scheme = ColorScheme.fromSeed(seedColor: AppColors.primary).copyWith(
+    primary: AppColors.primary,
     onPrimary: Colors.white,
     surface: Colors.white,
     onSurface: AppColors.ink,
@@ -36,11 +37,11 @@ ThemeData buildAppTheme() {
 
   return ThemeData(
     colorScheme: scheme,
-    primaryColor: AppColors.forest,
+    primaryColor: AppColors.primary,
     scaffoldBackgroundColor: AppColors.surface,
     appBarTheme: const AppBarTheme(
-      backgroundColor: AppColors.sage,
-      foregroundColor: AppColors.forest,
+      backgroundColor: AppColors.tint,
+      foregroundColor: AppColors.ink,
       elevation: 0,
       scrolledUnderElevation: 0,
     ),
@@ -50,13 +51,13 @@ ThemeData buildAppTheme() {
       contentPadding: const EdgeInsets.symmetric(horizontal: 19, vertical: 15),
       border: field(AppColors.border),
       enabledBorder: field(AppColors.border),
-      focusedBorder: field(AppColors.forest, 1.4),
+      focusedBorder: field(AppColors.primary, 1.4),
       errorBorder: field(Colors.redAccent),
       focusedErrorBorder: field(Colors.redAccent, 1.2),
     ),
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
-        backgroundColor: AppColors.forest,
+        backgroundColor: AppColors.primary,
         foregroundColor: Colors.white,
         elevation: 0,
         shape: buttonShape,
@@ -66,7 +67,7 @@ ThemeData buildAppTheme() {
       style: FilledButton.styleFrom(shape: buttonShape),
     ),
     floatingActionButtonTheme: const FloatingActionButtonThemeData(
-      backgroundColor: AppColors.forest,
+      backgroundColor: AppColors.primary,
       foregroundColor: Colors.white,
     ),
     bottomSheetTheme: const BottomSheetThemeData(

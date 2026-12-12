@@ -1,3 +1,4 @@
+import '../theme/app_background.dart';
 import 'package:fitnova/planner_screens/goal.dart';
 import 'package:flutter/material.dart';
 import '../models/onboarding_data.dart';
@@ -62,7 +63,7 @@ class _InfoscreenState extends State<Infoscreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return AppBackground.main(child: Scaffold(
       appBar: AppBar(
         title: const Text('Information Details'),
         centerTitle: true,
@@ -468,7 +469,7 @@ class _InfoscreenState extends State<Infoscreen> {
 
                         child: ElevatedButton(
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF245B47),
+                            backgroundColor: const Color(0xFF235844),
 
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(sw * 0.03),
@@ -515,6 +516,6 @@ class _InfoscreenState extends State<Infoscreen> {
           },
         ),
       ),
-    );
+    ));
   }
 }

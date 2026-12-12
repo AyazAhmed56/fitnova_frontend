@@ -1,10 +1,18 @@
+import '../../theme/app_background.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
+import '../../planner_screens/workout_plan_setup.dart';
+import '../../theme/app_theme.dart';
+import '../../widgets/app_nav_bar.dart';
+import '../../widgets/design.dart';
 import '../models/workout_day_model.dart';
 import '../models/workout_plan_model.dart';
 import '../services/workout_repository.dart';
+import 'exercise_tutorial.dart';
 import 'workout_day_details.dart';
 
+/// The plan repeats weekly, so dates come from the current week and month.
 class WeeklyWorkoutPlan extends StatefulWidget {
   const WeeklyWorkoutPlan({super.key});
 
@@ -13,392 +21,286 @@ class WeeklyWorkoutPlan extends StatefulWidget {
 }
 
 class _WeeklyWorkoutPlanState extends State<WeeklyWorkoutPlan> {
-  final WorkoutRepository _repository = WorkoutRepository.instance;
+  final _repository = WorkoutRepository.instance;
 
-  late Future<WorkoutPlanModel?> _planFuture;
+  late Future<WorkoutPlanModel?> _plan = _repository.getWorkoutPlan();
+  bool _month = false;
+  DateTime _selected = DateUtils.dateOnly(DateTime.now());
 
-  @override
-  void initState() {
-    super.initState();
+  WorkoutDayModel? _dayFor(WorkoutPlanModel plan, DateTime date) =>
+      plan.days[DateFormat('EEEE', 'en_US').format(date)];
 
-    _planFuture = _repository.getWorkoutPlan();
-  }
+  static bool _isRest(WorkoutDayModel day) =>
+      day.restDay || day.workout.isEmpty;
 
-  Future<void> _refresh() async {
-    setState(() {
-      _planFuture = _repository.getWorkoutPlan();
-    });
+  void _open(WorkoutDayModel day) => Navigator.push(
+    context,
+    MaterialPageRoute(builder: (_) => WorkoutDayDetails(workoutDay: day)),
+  );
 
-    await _planFuture;
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: const Color(0xFFF7F9F5),
-
-      appBar: AppBar(
-        title: const Text(
-          'Weekly Workout Plan',
-          style: TextStyle(fontWeight: FontWeight.bold),
-        ),
-        centerTitle: true,
-        backgroundColor: Colors.white,
-        elevation: 0,
-      ),
-
-      body: RefreshIndicator(
-        onRefresh: _refresh,
-
-        child: FutureBuilder<WorkoutPlanModel?>(
-          future: _planFuture,
-
-          builder: (context, snapshot) {
-            if (snapshot.connectionState == ConnectionState.waiting) {
-              return const Center(child: CircularProgressIndicator());
-            }
-
-            if (snapshot.hasError) {
-              return _ErrorView(
-                message: snapshot.error.toString(),
-                onRetry: _refresh,
-              );
-            }
-
-            final plan = snapshot.data;
-
-            if (plan == null || plan.days.isEmpty) {
-              return const Center(
-                child: Text(
-                  'No workout plan found.',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
-                ),
-              );
-            }
-
-            final days = _orderedDays(plan);
-
-            final totalExercises = days.fold<int>(
-              0,
-              (total, day) => total + day.workout.length,
-            );
-
-            final workoutDays = days
-                .where((day) => !day.restDay && day.workout.isNotEmpty)
-                .length;
-
-            return ListView(
-              physics: const AlwaysScrollableScrollPhysics(),
-              padding: const EdgeInsets.all(16),
-              children: [
-                _SummaryCard(
-                  plan: plan,
-                  workoutDays: workoutDays,
-                  totalExercises: totalExercises,
-                ),
-
-                const SizedBox(height: 20),
-
-                const Text(
-                  '7-Day Schedule',
-                  style: TextStyle(fontSize: 21, fontWeight: FontWeight.bold),
-                ),
-
-                const SizedBox(height: 12),
-
-                ...days.map(
-                  (day) => _DayCard(
-                    day: day,
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => WorkoutDayDetails(workoutDay: day),
-                        ),
-                      );
-                    },
-                  ),
-                ),
-              ],
-            );
-          },
-        ),
-      ),
+  Future<void> _editPreferences() async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const WorkoutPlanSetup()),
     );
+    if (mounted) {
+      setState(() {
+        _plan = _repository.getWorkoutPlan();
+      });
+    }
   }
-
-  List<WorkoutDayModel> _orderedDays(WorkoutPlanModel plan) {
-    const order = [
-      'Monday',
-      'Tuesday',
-      'Wednesday',
-      'Thursday',
-      'Friday',
-      'Saturday',
-      'Sunday',
-    ];
-
-    return order
-        .where(plan.days.containsKey)
-        .map((day) => plan.days[day]!)
-        .toList();
-  }
-}
-
-// ============================================================
-// SUMMARY
-// ============================================================
-
-class _SummaryCard extends StatelessWidget {
-  final WorkoutPlanModel plan;
-  final int workoutDays;
-  final int totalExercises;
-
-  const _SummaryCard({
-    required this.plan,
-    required this.workoutDays,
-    required this.totalExercises,
-  });
 
   @override
   Widget build(BuildContext context) {
-    final summary = plan.weeklySummary;
+    return WorkoutBackground(child: Scaffold(
+      appBar: const TopBar('Your personalized plan'),
+      bottomNavigationBar: const AppNavBar(),
+      body: FutureBuilder<WorkoutPlanModel?>(
+        future: _plan,
+        builder: (context, snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return const Center(child: CircularProgressIndicator());
+          }
 
-    final goal = summary['goal']?.toString() ?? '';
+          final plan = snapshot.data;
+          final ready = plan != null && plan.days.isNotEmpty;
+          final sessions = ready
+              ? plan.days.values.where((d) => !_isRest(d)).length
+              : 0;
 
-    final level = summary['fitnessLevel']?.toString() ?? '';
-
-    return Container(
-      padding: const EdgeInsets.all(20),
-
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(24),
-
-        gradient: const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [Color(0xFF245B47), Color(0xFF789486)],
-        ),
-      ),
-
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-
-        children: [
-          const Text(
-            'Your Weekly Program',
-            style: TextStyle(
-              color: Colors.white,
-              fontSize: 23,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-
-          if (goal.isNotEmpty) ...[
-            const SizedBox(height: 8),
-
-            Text(
-              goal,
-              style: const TextStyle(color: Colors.white70, fontSize: 15),
-            ),
-          ],
-
-          if (level.isNotEmpty) ...[
-            const SizedBox(height: 4),
-
-            Text(level, style: const TextStyle(color: Colors.white70)),
-          ],
-
-          const SizedBox(height: 20),
-
-          Row(
+          return ListView(
+            padding: const EdgeInsets.fromLTRB(18, 8, 18, 24),
             children: [
-              Expanded(
-                child: _Stat(
-                  label: 'Workout Days',
-                  value: workoutDays.toString(),
-                ),
+              Text(
+                _month ? 'Your month in motion.' : 'Stronger, your way.',
+                style: headingStyle.copyWith(fontSize: 23),
               ),
-
-              Expanded(
-                child: _Stat(
-                  label: 'Exercises',
-                  value: totalExercises.toString(),
-                ),
+              Text(
+                ready
+                    ? '$sessions workouts per week'
+                    : snapshot.hasError
+                    ? 'Your plan could not be loaded.'
+                    : 'You have no workout plan yet.',
+                style: mutedStyle,
               ),
-
-              Expanded(
-                child: _Stat(label: 'Days', value: plan.totalDays.toString()),
+              const SizedBox(height: 14),
+              if (ready) ...[
+                ChoiceGrid(
+                  options: const ['Week', 'Month'],
+                  selected: {_month ? 'Month' : 'Week'},
+                  onTap: (v) => setState(() => _month = v == 'Month'),
+                ),
+                const SizedBox(height: 14),
+                ...(_month ? _monthView(plan) : _weekView(plan)),
+                const SizedBox(height: 14),
+              ],
+              OutlinedButton(
+                onPressed: _editPreferences,
+                child: Text(
+                  ready ? 'Edit workout preferences' : 'Create my workout plan',
+                ),
               ),
             ],
-          ),
-        ],
+          );
+        },
       ),
-    );
+    ));
   }
-}
 
-class _Stat extends StatelessWidget {
-  final String label;
-  final String value;
+  List<Widget> _weekView(WorkoutPlanModel plan) {
+    final today = DateUtils.dateOnly(DateTime.now());
+    final dates = [
+      for (var i = 0; i < 7; i++)
+        DateTime(today.year, today.month, today.day - today.weekday + 1 + i),
+    ];
 
-  const _Stat({required this.label, required this.value});
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Text(
-          value,
-          style: const TextStyle(
-            color: Colors.white,
-            fontSize: 24,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-        const SizedBox(height: 4),
-        Text(
-          label,
-          textAlign: TextAlign.center,
-          style: const TextStyle(color: Colors.white70, fontSize: 12),
-        ),
-      ],
-    );
-  }
-}
-
-// ============================================================
-// DAY CARD
-// ============================================================
-
-class _DayCard extends StatelessWidget {
-  final WorkoutDayModel day;
-  final VoidCallback onTap;
-
-  const _DayCard({required this.day, required this.onTap});
-
-  @override
-  Widget build(BuildContext context) {
-    final isRest = day.restDay || day.workout.isEmpty;
-
-    return Card(
-      margin: const EdgeInsets.only(bottom: 12),
-
-      elevation: 1,
-
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-
-      child: InkWell(
-        borderRadius: BorderRadius.circular(18),
-        onTap: onTap,
-
-        child: Padding(
-          padding: const EdgeInsets.all(17),
-
-          child: Row(
-            children: [
-              Container(
-                width: 52,
-                height: 52,
-
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(16),
-                  color: isRest
-                      ? const Color(0xFFE3EAE2)
-                      : const Color(0xFFC9D8CC),
-                ),
-
-                child: Icon(
-                  isRest ? Icons.self_improvement : Icons.fitness_center,
-                  color: const Color(0xFF385D4B),
-                ),
-              ),
-
-              const SizedBox(width: 14),
-
-              Expanded(
+    return [
+      Text(
+        '${DateFormat('d MMM').format(dates.first)} – '
+        '${DateFormat('d MMM yyyy').format(dates.last)}',
+        style: headingStyle.copyWith(fontSize: 15),
+      ),
+      const SizedBox(height: 10),
+      for (final date in dates)
+        if (_dayFor(plan, date) case final day?)
+          Card(
+            elevation: 0,
+            margin: const EdgeInsets.only(bottom: 8),
+            color: date == today
+                ? AppColors.tint
+                : _isRest(day)
+                ? const Color(0xFFFBF0DC)
+                : Colors.white,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+              side: const BorderSide(color: AppColors.border),
+            ),
+            child: InkWell(
+              borderRadius: BorderRadius.circular(12),
+              onTap: () => _open(day),
+              child: Padding(
+                padding: const EdgeInsets.all(14),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
-
                   children: [
                     Text(
-                      day.dayName,
-                      style: const TextStyle(
-                        fontSize: 17,
-                        fontWeight: FontWeight.bold,
-                      ),
+                      DateFormat('EEE d').format(date).toUpperCase(),
+                      style: mutedStyle.copyWith(fontSize: 10),
                     ),
-
-                    const SizedBox(height: 4),
-
                     Text(
-                      isRest
-                          ? day.activity.isEmpty
-                                ? 'Rest Day'
-                                : day.activity
-                          : day.focus.isEmpty
-                          ? 'Workout'
-                          : day.focus,
-
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-
-                      style: const TextStyle(color: Colors.black54),
+                      _isRest(day) ? 'Rest & recharge' : day.focus,
+                      style: headingStyle.copyWith(fontSize: 15),
                     ),
-
-                    if (!isRest && day.estimatedDuration.isNotEmpty) ...[
-                      const SizedBox(height: 5),
-
-                      Text(
-                        '${day.workout.length} exercises • ${day.estimatedDuration}',
-                        style: const TextStyle(
-                          fontSize: 12,
-                          color: Colors.black45,
-                        ),
+                    Text(
+                      _isRest(day)
+                          ? (day.activity.isEmpty
+                                ? 'No scheduled workout. Take it easy.'
+                                : day.activity)
+                          : '${day.estimatedDuration}  ·  '
+                                '${day.workout.map((e) => e.exerciseName).take(3).join(', ')}',
+                      style: mutedStyle,
+                    ),
+                    if (date == today && !_isRest(day)) ...[
+                      const SizedBox(height: 10),
+                      PrimaryButton(
+                        'View exercises',
+                        onPressed: () => _open(day),
                       ),
                     ],
                   ],
                 ),
               ),
-
-              const Icon(Icons.chevron_right),
-            ],
+            ),
           ),
+    ];
+  }
+
+  List<Widget> _monthView(WorkoutPlanModel plan) {
+    final year = _selected.year;
+    final month = _selected.month;
+    final blanks = DateTime(year, month).weekday - 1;
+    final count = DateUtils.getDaysInMonth(year, month);
+    final day = _dayFor(plan, _selected);
+
+    return [
+      Container(
+        padding: const EdgeInsets.all(10),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(14),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              DateFormat('MMMM yyyy').format(_selected),
+              style: headingStyle.copyWith(fontSize: 15),
+            ),
+            const SizedBox(height: 8),
+            GridView.count(
+              padding: EdgeInsets.zero,
+              crossAxisCount: 7,
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              children: [
+                for (final name in ['M', 'T', 'W', 'T', 'F', 'S', 'S'])
+                  Center(child: Text(name, style: mutedStyle)),
+                for (var i = 0; i < blanks; i++) const SizedBox(),
+                for (var n = 1; n <= count; n++)
+                  _dateCell(plan, DateTime(year, month, n)),
+              ],
+            ),
+            const Row(
+              children: [
+                Icon(Icons.circle, size: 7, color: AppColors.primary),
+                Text('  Workout     ', style: mutedStyle),
+                Icon(Icons.circle, size: 7, color: Color(0xFFEBC579)),
+                Text('  Recovery / rest', style: mutedStyle),
+              ],
+            ),
+          ],
         ),
       ),
-    );
+      const SizedBox(height: 14),
+      Text(
+        DateFormat('EEEE, d MMMM').format(_selected),
+        style: headingStyle.copyWith(fontSize: 16),
+      ),
+      if (day != null) ...[
+        Text(_isRest(day) ? 'Rest day' : day.focus, style: mutedStyle),
+        for (final exercise in day.workout)
+          Container(
+            margin: const EdgeInsets.only(top: 6),
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Row(
+              children: [
+                Expanded(child: Text(exercise.exerciseName)),
+                Text(
+                  '${exercise.sets} sets × '
+                  '${exercise.reps.isNotEmpty ? exercise.reps : exercise.duration}',
+                  style: mutedStyle,
+                ),
+              ],
+            ),
+          ),
+        const SizedBox(height: 14),
+        if (day.workout.isNotEmpty) ...[
+          PrimaryButton(
+            'View ${day.workout.first.exerciseName} tutorial',
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) =>
+                    ExerciseTutorialScreen(exercise: day.workout.first),
+              ),
+            ),
+          ),
+          const SizedBox(height: 8),
+        ],
+        OutlinedButton(
+          onPressed: () => _open(day),
+          child: const Text('View day details'),
+        ),
+      ],
+    ];
   }
-}
 
-// ============================================================
-// ERROR
-// ============================================================
+  Widget _dateCell(WorkoutPlanModel plan, DateTime date) {
+    final day = _dayFor(plan, date);
+    final selected = date == _selected;
 
-class _ErrorView extends StatelessWidget {
-  final String message;
-  final VoidCallback onRetry;
-
-  const _ErrorView({required this.message, required this.onRetry});
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-
+    return InkWell(
+      onTap: () => setState(() => _selected = date),
+      child: Container(
+        margin: const EdgeInsets.all(3),
+        decoration: BoxDecoration(
+          color: selected ? AppColors.primary : null,
+          borderRadius: BorderRadius.circular(8),
+        ),
         child: Column(
-          mainAxisSize: MainAxisSize.min,
-
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Icon(Icons.error_outline, size: 50),
-
-            const SizedBox(height: 12),
-
-            Text(message, textAlign: TextAlign.center),
-
-            const SizedBox(height: 16),
-
-            ElevatedButton(onPressed: onRetry, child: const Text('Retry')),
+            Text(
+              '${date.day}',
+              style: TextStyle(
+                fontSize: 12,
+                color: selected ? Colors.white : AppColors.ink,
+              ),
+            ),
+            if (day != null)
+              Icon(
+                Icons.circle,
+                size: 5,
+                color: _isRest(day)
+                    ? const Color(0xFFEBC579)
+                    : selected
+                    ? Colors.white
+                    : AppColors.primary,
+              ),
           ],
         ),
       ),

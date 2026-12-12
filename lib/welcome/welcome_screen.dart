@@ -1,3 +1,4 @@
+import '../theme/app_background.dart';
 import 'package:flutter/material.dart';
 import 'package:fitnova/signin.dart';
 
@@ -43,8 +44,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
+    return AppBackground.main(child: Scaffold(
       body: PageView(
         controller: _pageController,
         onPageChanged: (index) {
@@ -58,6 +58,6 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
           WelcomeScreen3(onNext: _nextPage, onSkip: _goToLogin),
         ],
       ),
-    );
+    ));
   }
 }

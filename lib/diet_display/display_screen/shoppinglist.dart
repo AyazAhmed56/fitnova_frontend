@@ -1,7 +1,9 @@
+import '../../utils/pdf_report.dart';
+import '../../theme/app_background.dart';
+import '../../theme/app_theme.dart';
 import 'dart:ui';
 import 'package:fitnova/services/supabase_service.dart';
 import 'package:flutter/material.dart';
-import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -22,47 +24,8 @@ class _ShoppingListState extends State<ShoppingList> {
   }
 
   Future<void> generatePdf(Map<String, dynamic> shoppingMap) async {
-    final pdf = pw.Document();
-
-    final widgets = <pw.Widget>[];
-
-    widgets.add(
-      pw.Text(
-        "Shopping List",
-        style: pw.TextStyle(fontSize: 24, fontWeight: pw.FontWeight.bold),
-      ),
-    );
-
-    widgets.add(pw.SizedBox(height: 20));
-
-    for (final category in shoppingMap.entries) {
-      widgets.add(
-        pw.Text(
-          category.key.toUpperCase(),
-          style: pw.TextStyle(fontSize: 18, fontWeight: pw.FontWeight.bold),
-        ),
-      );
-
-      widgets.add(pw.SizedBox(height: 8));
-
-      final items = List<String>.from(category.value);
-
-      for (final item in items) {
-        widgets.add(
-          pw.Padding(
-            padding: const pw.EdgeInsets.only(bottom: 5),
-            child: pw.Text(item),
-          ),
-        );
-      }
-
-      widgets.add(pw.SizedBox(height: 15));
-    }
-
-    pdf.addPage(pw.MultiPage(build: (context) => widgets));
-
     await Printing.sharePdf(
-      bytes: await pdf.save(),
+      bytes: await buildShoppingListPdf(shoppingMap),
       filename: "shopping_list.pdf",
     );
   }
@@ -73,17 +36,9 @@ class _ShoppingListState extends State<ShoppingList> {
       width: double.infinity,
       height: double.infinity,
       decoration: BoxDecoration(
-        image: DecorationImage(
-          image: AssetImage('assets/diet_background.png'),
-          fit: BoxFit.cover,
-          colorFilter: ColorFilter.mode(
-            Colors.white.withOpacity(0.9),
-            BlendMode.modulate,
-          ),
-        ),
+        color: const Color(0xFFF8F9F5),
       ),
-      child: Scaffold(
-        backgroundColor: Colors.transparent,
+      child: AppBackground.diet(child: Scaffold(
 
         appBar: AppBar(centerTitle: true, title: const Text("Shopping List")),
 
@@ -125,7 +80,7 @@ class _ShoppingListState extends State<ShoppingList> {
                             Icon(
                               Icons.shopping_cart_checkout,
                               size: sw * .22,
-                              color: Colors.orange,
+                              color: AppColors.primary,
                             ),
 
                             SizedBox(height: sh * .03),
@@ -159,12 +114,7 @@ class _ShoppingListState extends State<ShoppingList> {
                                 icon: const Icon(Icons.refresh),
                                 label: const Text("Generate New Plan"),
                                 style: ElevatedButton.styleFrom(
-                                  backgroundColor: const Color.fromARGB(
-                                    255,
-                                    123,
-                                    250,
-                                    4,
-                                  ),
+                                  backgroundColor: const Color(0xFF46B885),
                                   foregroundColor: Colors.white,
                                 ),
                                 onPressed: () async {
@@ -243,7 +193,7 @@ class _ShoppingListState extends State<ShoppingList> {
                         padding: EdgeInsets.all(sw * 0.05),
 
                         decoration: BoxDecoration(
-                          color: const Color.fromARGB(255, 1, 53, 17),
+                          color: const Color(0xFF0F271C),
 
                           borderRadius: BorderRadius.circular(sw * 0.04),
                         ),
@@ -316,12 +266,7 @@ class _ShoppingListState extends State<ShoppingList> {
                             label: const Text("Download PDF"),
 
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color.fromARGB(
-                                255,
-                                1,
-                                53,
-                                17,
-                              ),
+                              backgroundColor: const Color(0xFF0F271C),
                               foregroundColor: Colors.white,
                               padding: EdgeInsets.symmetric(
                                 vertical: sh * 0.018,
@@ -393,8 +338,8 @@ class _ShoppingListState extends State<ShoppingList> {
                                             shape: BoxShape.circle,
                                             gradient: LinearGradient(
                                               colors: [
-                                                Color(0xFF245B47),
-                                                Color(0xFF174634),
+                                                Color(0xFF235844),
+                                                Color(0xFF14342A),
                                               ],
                                             ),
                                           ),
@@ -409,7 +354,7 @@ class _ShoppingListState extends State<ShoppingList> {
                                           style: TextStyle(
                                             fontSize: sw * .04,
                                             fontWeight: FontWeight.bold,
-                                            color: const Color(0xFF174634),
+                                            color: const Color(0xFF1F2933),
                                           ),
                                         ),
 
@@ -420,7 +365,7 @@ class _ShoppingListState extends State<ShoppingList> {
                                           ),
                                           decoration: BoxDecoration(
                                             color: const Color(
-                                              0xFF245B47,
+                                              0xFF235844,
                                             ).withOpacity(.12),
                                             borderRadius: BorderRadius.circular(
                                               20,
@@ -429,7 +374,7 @@ class _ShoppingListState extends State<ShoppingList> {
                                           child: Text(
                                             "${items.length}",
                                             style: const TextStyle(
-                                              color: Color(0xFF245B47),
+                                              color: Color(0xFF6B7280),
                                               fontWeight: FontWeight.bold,
                                             ),
                                           ),
@@ -445,7 +390,7 @@ class _ShoppingListState extends State<ShoppingList> {
                                                 const Icon(
                                                   Icons.check_circle,
                                                   size: 18,
-                                                  color: Color(0xFF245B47),
+                                                  color: Color(0xFF235844),
                                                 ),
                                                 const SizedBox(width: 12),
                                                 Expanded(
@@ -478,7 +423,7 @@ class _ShoppingListState extends State<ShoppingList> {
                           padding: EdgeInsets.all(sw * 0.04),
 
                           decoration: BoxDecoration(
-                            color: Colors.amber.shade100,
+                            color: AppColors.tint,
 
                             borderRadius: BorderRadius.circular(sw * 0.04),
                           ),
@@ -533,7 +478,7 @@ class _ShoppingListState extends State<ShoppingList> {
             },
           ),
         ),
-      ),
+      )),
     );
   }
 }

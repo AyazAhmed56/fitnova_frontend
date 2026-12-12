@@ -6,25 +6,18 @@
 
 //   @override
 //   Widget build(BuildContext context) {
-//     const Color primaryGreen = Color(0xFF245B47);
-//     const Color secondaryGreen = Color(0xFF4F7A57);
-//     const Color darkGreen = Color(0xFF174634);
+//     const Color primaryGreen = Color(0xFF235844);
+//     const Color secondaryGreen = Color(0xFF4F7A67);
+//     const Color darkGreen = Color(0xFF14342A);
 
-//     const Color headingColor = Color(0xFF1E2B22);
-//     const Color subtitleColor = Color(0xFF5F6C63);
-//     const Color accentText = Color(0xFF4F7A57);
+//     const Color headingColor = Color(0xFF1E2B25);
+//     const Color subtitleColor = Color(0xFF5F666C);
+//     const Color accentText = Color(0xFF4F7A67);
 //     return Container(
 //       width: double.infinity,
 //       height: double.infinity,
 //       decoration: BoxDecoration(
-//         image: DecorationImage(
-//           image: AssetImage('assets/main_background.png'),
-//           fit: BoxFit.cover,
-//           colorFilter: ColorFilter.mode(
-//             Colors.white.withOpacity(0.9),
-//             BlendMode.modulate,
-//           ),
-//         ),
+//         color: const Color(0xFFF8F9F5),
 //       ),
 //       child: Scaffold(
 //         backgroundColor: Colors.transparent,
@@ -50,7 +43,7 @@
 //                           style: TextStyle(
 //                             fontSize: sw * .085,
 //                             fontWeight: FontWeight.bold,
-//                             color: headingColor,
+//                             color: Color(0xFF1F2933),
 //                             letterSpacing: .3,
 //                           ),
 //                         ),
@@ -90,7 +83,7 @@
 //                           textAlign: TextAlign.center,
 //                           style: TextStyle(
 //                             fontSize: sw * .043,
-//                             color: accentText,
+//                             color: Color(0xFF1F2933),
 //                             fontWeight: FontWeight.w600,
 //                           ),
 //                         ),
@@ -164,6 +157,7 @@
 //   }
 // }
 
+import 'theme/app_background.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:fitnova/welcome/welcome_screen.dart';
@@ -172,13 +166,12 @@ class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
   static const Color sage = Color(0xFFE8F0E5);
-  static const Color forest = Color(0xFF245B47);
+  static const Color forest = Color(0xFF235844);
   static const Color gold = Color(0xFFEBC579);
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: sage,
+    return AppBackground.main(child: Scaffold(
       body: SafeArea(
         child: LayoutBuilder(
           builder: (context, constraints) {
@@ -194,7 +187,7 @@ class HomeScreen extends StatelessWidget {
               clipBehavior: Clip.hardEdge,
               children: [
                 // Background
-                const Positioned.fill(child: ColoredBox(color: sage)),
+                
 
                 // Top-left forest circle
                 Positioned(
@@ -241,7 +234,7 @@ class HomeScreen extends StatelessWidget {
                               style: GoogleFonts.coiny(
                                 fontSize: logoSize,
                                 fontWeight: FontWeight.w400,
-                                color: forest,
+                                color: Color(0xFF1F2933),
                                 height: 1,
                               ),
                             ),
@@ -258,7 +251,7 @@ class HomeScreen extends StatelessWidget {
                               style: GoogleFonts.inter(
                                 fontSize: taglineSize,
                                 fontWeight: FontWeight.w700,
-                                color: forest,
+                                color: Color(0xFF1F2933),
                                 letterSpacing: 1.5,
                               ),
                             ),
@@ -306,6 +299,6 @@ class HomeScreen extends StatelessWidget {
           },
         ),
       ),
-    );
+    ));
   }
 }

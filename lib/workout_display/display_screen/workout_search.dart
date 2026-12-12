@@ -1,3 +1,4 @@
+import '../../theme/app_background.dart';
 import 'package:fitnova/workout_display/display_screen/exercise_details.dart';
 import 'package:flutter/material.dart';
 
@@ -82,14 +83,11 @@ class _WorkoutSearchScreenState extends State<WorkoutSearchScreen> {
     final sw = MediaQuery.of(context).size.width;
     final sh = MediaQuery.of(context).size.height;
 
-    return Scaffold(
-      backgroundColor: Colors.grey.shade50,
+    return WorkoutBackground(child: Scaffold(
 
       appBar: AppBar(
         centerTitle: true,
         elevation: 0,
-        backgroundColor: Colors.white,
-        surfaceTintColor: Colors.white,
         title: const Text(
           "Workout Search",
           style: TextStyle(fontWeight: FontWeight.bold),
@@ -253,12 +251,12 @@ class _WorkoutSearchScreenState extends State<WorkoutSearchScreen> {
                   margin: const EdgeInsets.fromLTRB(16, 0, 16, 16),
                   padding: const EdgeInsets.all(18),
                   decoration: BoxDecoration(
-                    color: Colors.blue.shade50,
+                    color: Colors.green.shade50,
                     borderRadius: BorderRadius.circular(18),
                   ),
                   child: Row(
                     children: [
-                      const Icon(Icons.info_outline, color: Colors.blue),
+                      const Icon(Icons.info_outline, color: Colors.green),
 
                       const SizedBox(width: 12),
 
@@ -318,7 +316,7 @@ class _WorkoutSearchScreenState extends State<WorkoutSearchScreen> {
           );
         },
       ),
-    );
+    ));
   }
 }
 

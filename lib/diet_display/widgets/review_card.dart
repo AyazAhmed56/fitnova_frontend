@@ -28,7 +28,7 @@ class ReviewCard extends StatelessWidget {
           children: [
             Row(
               children: [
-                Icon(icon, color: const Color(0xFF245B47)),
+                Icon(icon, color: const Color(0xFF235844)),
 
                 const SizedBox(width: 10),
 

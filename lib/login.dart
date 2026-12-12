@@ -1,3 +1,4 @@
+import 'theme/app_background.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -25,12 +26,12 @@ class _LoginScreenState extends State<LoginScreen> {
   bool _googleAuthInProgress = false;
   late final StreamSubscription<AuthState> _authSubscription;
 
-  static const Color forest = Color(0xFF245B47);
-  static const Color forestDark = Color(0xFF174634);
+  static const Color forest = Color(0xFF235844);
+  static const Color forestDark = Color(0xFF14342A);
   static const Color sage = Color(0xFFE8F0E5);
-  static const Color ink = Color(0xFF234536);
-  static const Color muted = Color(0xFF65766C);
-  static const Color fieldBorder = Color(0xFFE3EAE2);
+  static const Color ink = Color(0xFF1F4F39);
+  static const Color muted = Color(0xFF6B907F);
+  static const Color fieldBorder = Color(0xFFE2E9E0);
 
   @override
   void initState() {
@@ -129,13 +130,13 @@ class _LoginScreenState extends State<LoginScreen> {
     return InputDecoration(
       hintText: hint,
       hintStyle: const TextStyle(
-        color: Color(0xFF7C8981),
+        color: Color(0xFF7C8389),
         fontSize: 13,
         letterSpacing: 1.1,
         fontWeight: FontWeight.w500,
       ),
       filled: true,
-      fillColor: const Color(0xFFFAFCF9),
+      fillColor: const Color(0xFFFBFCF9),
       contentPadding: const EdgeInsets.symmetric(
         horizontal: 19,
         vertical: 15,
@@ -174,8 +175,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: sage,
+    return AppBackground.main(child: Scaffold(
       resizeToAvoidBottomInset: true,
       body: SafeArea(
         child: LayoutBuilder(
@@ -237,7 +237,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               autofillHints: const [AutofillHints.email],
                               textInputAction: TextInputAction.next,
                               style: const TextStyle(
-                                color: ink,
+                                color: Color(0xFF1F2933),
                                 fontSize: 14,
                                 letterSpacing: .5,
                               ),
@@ -263,7 +263,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               autofillHints: const [AutofillHints.password],
                               textInputAction: TextInputAction.done,
                               style: const TextStyle(
-                                color: ink,
+                                color: Color(0xFF1F2933),
                                 fontSize: 14,
                                 letterSpacing: .5,
                               ),
@@ -296,7 +296,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               child: Text(
                                 'Forgot Password?',
                                 style: TextStyle(
-                                  color: ink,
+                                  color: Color(0xFF1F2933),
                                   fontSize: 10,
                                   fontWeight: FontWeight.w700,
                                   letterSpacing: .7,
@@ -332,7 +332,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                   const Text(
                                     "Don't have an account? ",
                                     style: TextStyle(
-                                      color: ink,
+                                      color: Color(0xFF1F2933),
                                       fontSize: 12,
                                       fontWeight: FontWeight.w500,
                                     ),
@@ -350,7 +350,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                     child: const Text(
                                       'Sign Up',
                                       style: TextStyle(
-                                        color: forest,
+                                        color: Color(0xFF1F2933),
                                         fontSize: 12,
                                         fontWeight: FontWeight.w800,
                                       ),
@@ -370,7 +370,7 @@ class _LoginScreenState extends State<LoginScreen> {
           },
         ),
       ),
-    );
+    ));
   }
 }
 
@@ -410,7 +410,7 @@ class _AuthHeader extends StatelessWidget {
                 ),
                 icon: const Icon(
                   Icons.arrow_back_rounded,
-                  color: Color(0xFF245B47),
+                  color: Color(0xFF235844),
                   size: 22,
                 ),
               ),
@@ -425,7 +425,7 @@ class _AuthHeader extends StatelessWidget {
                   child: Text(
                     rightLabel,
                     style: const TextStyle(
-                      color: Color(0xFF245B47),
+                      color: Color(0xFF6B7280),
                       fontSize: 10,
                       fontWeight: FontWeight.w800,
                       letterSpacing: 1,
@@ -440,7 +440,7 @@ class _AuthHeader extends StatelessWidget {
           Text(
             title,
             style: const TextStyle(
-              color: Color(0xFF245B47),
+              color: Color(0xFF6B7280),
               fontSize: 25,
               fontWeight: FontWeight.w800,
               height: 1.05,
@@ -450,7 +450,7 @@ class _AuthHeader extends StatelessWidget {
           Text(
             subtitle,
             style: const TextStyle(
-              color: Color(0xFF385D4B),
+              color: Color(0xFF1F2933),
               fontSize: 11,
               height: 1.35,
               letterSpacing: .7,
@@ -481,9 +481,9 @@ class _PrimaryAuthButton extends StatelessWidget {
       child: ElevatedButton(
         onPressed: onPressed,
         style: ElevatedButton.styleFrom(
-          backgroundColor: const Color(0xFF245B47),
+          backgroundColor: const Color(0xFF235844),
           foregroundColor: Colors.white,
-          disabledBackgroundColor: const Color(0xFF789486),
+          disabledBackgroundColor: const Color(0xFF8AB8A3),
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(18),
@@ -522,7 +522,7 @@ class _SocialAuthButton extends StatelessWidget {
     required this.label,
     this.asset,
     this.icon,
-    this.iconColor = const Color(0xFF245B47),
+    this.iconColor = const Color(0xFF235844),
     required this.onPressed,
   });
 
@@ -560,7 +560,7 @@ class _SocialAuthButton extends StatelessWidget {
                     child: Text(
                       label,
                       style: const TextStyle(
-                        color: Color(0xFF263D32),
+                        color: Color(0xFF1F2933),
                         fontSize: 11,
                         fontWeight: FontWeight.w700,
                         letterSpacing: .5,
@@ -570,7 +570,7 @@ class _SocialAuthButton extends StatelessWidget {
                 ),
                 const Icon(
                   Icons.arrow_forward_rounded,
-                  color: Color(0xFF263D32),
+                  color: Color(0xFF1F4F39),
                   size: 17,
                 ),
               ],

@@ -46,6 +46,8 @@ dependencies:
   flutter_dotenv: ^6.0.1
   google_fonts: ^8.2.1
   flutter_svg: ^2.3.4
+  url_launcher: ^6.3.3
+  shared_preferences: ^2.5.6
 
 dev_dependencies:
   flutter_test:
@@ -72,9 +74,9 @@ flutter:
     - assets/homepage.png
     - assets/genplan.png
     - assets/google.png
-    - assets/diet_background.png
-    - assets/workout_background.png
-    - assets/main_background.png
+    - assets/diet_background.jpg
+    - assets/workout_background.jpg
+    - assets/main_background.jpg
     - assets/logo.png
     - assets/ws1.png
     - assets/ws2.png

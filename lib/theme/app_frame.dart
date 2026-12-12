@@ -27,11 +27,11 @@ class AppFrame extends StatelessWidget {
     if (media.size.width <= math.max(width, maxWidth)) return child;
 
     return ColoredBox(
-      color: AppColors.sage,
+      color: AppColors.tint,
       child: Center(
         child: DecoratedBox(
           decoration: const BoxDecoration(
-            boxShadow: [BoxShadow(color: Color(0x22174634), blurRadius: 32)],
+            boxShadow: [BoxShadow(color: Color(0x2214342A), blurRadius: 32)],
           ),
           child: SizedBox(
             width: width,

@@ -1,5 +1,5 @@
+import 'theme/app_background.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import 'login.dart';
@@ -8,13 +8,12 @@ import 'signup.dart';
 class SignInScreen extends StatelessWidget {
   const SignInScreen({super.key});
 
-  static const Color forest = Color(0xFF245B47);
+  static const Color forest = Color(0xFF235844);
   static const Color white = Color(0xFFFFFFFF);
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: white,
+    return AppBackground.main(child: Scaffold(
       body: LayoutBuilder(
         builder: (context, constraints) {
           final sw = constraints.maxWidth;
@@ -25,7 +24,7 @@ class SignInScreen extends StatelessWidget {
           return Stack(
             children: [
               // White background
-              const Positioned.fill(child: ColoredBox(color: white)),
+              
 
               // Logo and branding section
               Positioned(
@@ -38,10 +37,16 @@ class SignInScreen extends StatelessWidget {
                   children: [
                     // Fitness illustration logo
                     Flexible(
-                      child: SvgPicture.asset(
-                        'assets/logo.svg',
-                        width: sw * 0.84,
-                        fit: BoxFit.contain,
+                      child: Container(
+                        padding: const EdgeInsets.all(8),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(28),
+                        ),
+                        child: Image.asset(
+                          'assets/logo.png',
+                          fit: BoxFit.contain,
+                        ),
                       ),
                     ),
 
@@ -53,7 +58,7 @@ class SignInScreen extends StatelessWidget {
                       style: GoogleFonts.coiny(
                         fontSize: (sw * 0.145).clamp(36.0, 64.0),
                         fontWeight: FontWeight.w400,
-                        color: forest,
+                        color: Color(0xFF1F2933),
                         height: 1,
                       ),
                     ),
@@ -151,7 +156,7 @@ class SignInScreen extends StatelessWidget {
           );
         },
       ),
-    );
+    ));
   }
 
   Widget _buildButton({

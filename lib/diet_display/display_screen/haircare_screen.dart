@@ -1,3 +1,6 @@
+import '../../widgets/home_back_button.dart';
+import '../../theme/app_background.dart';
+import '../../theme/app_theme.dart';
 import 'dart:ui';
 
 import 'package:fitnova/services/supabase_service.dart';
@@ -37,8 +40,8 @@ class _HairCareScreenState extends State<HairCareScreen> {
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
               colors: [
-                const Color.fromARGB(255, 1, 54, 9).withOpacity(.30),
-                const Color.fromARGB(255, 3, 153, 43).withOpacity(.18),
+                const Color(0xFF0F281D).withOpacity(.30),
+                const Color(0xFF2B7152).withOpacity(.18),
               ],
             ),
             border: Border.all(color: Colors.white.withOpacity(.20)),
@@ -66,7 +69,7 @@ class _HairCareScreenState extends State<HairCareScreen> {
                 decoration: const BoxDecoration(
                   shape: BoxShape.circle,
                   gradient: LinearGradient(
-                    colors: [Color(0xFF245B47), Color(0xFF174634)],
+                    colors: [Color(0xFF235844), Color(0xFF14342A)],
                   ),
                 ),
                 child: Icon(icon, color: Colors.white),
@@ -164,19 +167,11 @@ class _HairCareScreenState extends State<HairCareScreen> {
       width: double.infinity,
       height: double.infinity,
       decoration: BoxDecoration(
-        image: DecorationImage(
-          image: AssetImage('assets/diet_background.png'),
-          fit: BoxFit.cover,
-          colorFilter: ColorFilter.mode(
-            Colors.white.withOpacity(0.9),
-            BlendMode.modulate,
-          ),
-        ),
+        color: const Color(0xFFF8F9F5),
       ),
-      child: Scaffold(
-        backgroundColor: Colors.transparent,
+      child: AppBackground.diet(child: Scaffold(
 
-        appBar: AppBar(centerTitle: true, title: const Text("Hair Care")),
+        appBar: AppBar(leading: const HomeBackButton(), centerTitle: true, title: const Text("Hair Care")),
 
         body: SafeArea(
           child: LayoutBuilder(
@@ -213,7 +208,7 @@ class _HairCareScreenState extends State<HairCareScreen> {
                           children: [
                             Icon(
                               Icons.spa_outlined,
-                              color: Colors.orange,
+                              color: AppColors.primary,
                               size: sw * .22,
                             ),
 
@@ -278,7 +273,7 @@ class _HairCareScreenState extends State<HairCareScreen> {
                           width: double.infinity,
                           padding: EdgeInsets.all(sw * .06),
                           decoration: BoxDecoration(
-                            color: Color.fromARGB(255, 1, 53, 17),
+                            color: Color(0xFF0F271C),
                             borderRadius: BorderRadius.circular(22),
                           ),
                           child: Column(
@@ -424,7 +419,7 @@ class _HairCareScreenState extends State<HairCareScreen> {
                                         child: Text(
                                           "${entry.key + 1}",
                                           style: const TextStyle(
-                                            color: Color(0xFF245B47),
+                                            color: Color(0xFF6B7280),
                                             fontWeight: FontWeight.bold,
                                             fontSize: 12,
                                           ),
@@ -456,7 +451,7 @@ class _HairCareScreenState extends State<HairCareScreen> {
                             icon: const Icon(Icons.picture_as_pdf),
                             label: const Text("Download PDF"),
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: Color.fromARGB(255, 1, 53, 17),
+                              backgroundColor: Color(0xFF0F271C),
                               foregroundColor: Colors.white,
                               padding: EdgeInsets.symmetric(
                                 vertical: sh * .018,
@@ -483,7 +478,7 @@ class _HairCareScreenState extends State<HairCareScreen> {
             },
           ),
         ),
-      ),
+      )),
     );
   }
 }

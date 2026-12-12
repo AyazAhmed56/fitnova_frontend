@@ -1,3 +1,4 @@
+import '../../theme/app_background.dart';
 import 'package:flutter/material.dart';
 import 'package:fitnova/models/onboarding_data.dart';
 import 'package:fitnova/planner_screens/diet/activity.dart';
@@ -114,7 +115,7 @@ class _StrengthPowerDetailsState extends State<StrengthPowerDetails> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return AppBackground.main(child: Scaffold(
       appBar: AppBar(title: const Text("Strength & Power"), centerTitle: true),
 
       body: SafeArea(
@@ -133,7 +134,7 @@ class _StrengthPowerDetailsState extends State<StrengthPowerDetails> {
                     Center(
                       child: Icon(
                         Icons.fitness_center,
-                        color: const Color(0xFF245B47),
+                        color: const Color(0xFF235844),
                         size: sw * .16,
                       ),
                     ),
@@ -335,7 +336,7 @@ class _StrengthPowerDetailsState extends State<StrengthPowerDetails> {
                       height: sh * .065,
                       child: ElevatedButton(
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF245B47),
+                          backgroundColor: const Color(0xFF235844),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(sw * .03),
                           ),
@@ -425,6 +426,6 @@ class _StrengthPowerDetailsState extends State<StrengthPowerDetails> {
           },
         ),
       ),
-    );
+    ));
   }
 }

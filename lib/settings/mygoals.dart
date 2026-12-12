@@ -1,3 +1,4 @@
+import '../theme/app_background.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -488,7 +489,7 @@ class _MyGoalsScreenState extends State<MyGoalsScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Goals updated successfully.'),
-          backgroundColor: Color(0xFF245B47),
+          backgroundColor: Color(0xFF235844),
         ),
       );
 
@@ -719,7 +720,7 @@ class _MyGoalsScreenState extends State<MyGoalsScreen> {
           style: const TextStyle(
             fontSize: 17,
             fontWeight: FontWeight.bold,
-            color: Color(0xFF245B47),
+            color: Color(0xFF6B7280),
           ),
         ),
       ),
@@ -798,8 +799,8 @@ class _MyGoalsScreenState extends State<MyGoalsScreen> {
             return FilterChip(
               label: Text(item),
               selected: isSelected,
-              selectedColor: const Color(0xFFCFE8D7),
-              checkmarkColor: const Color(0xFF245B47),
+              selectedColor: const Color(0xFFCFE8DD),
+              checkmarkColor: const Color(0xFF235844),
               onSelected: (value) {
                 setState(() {
                   if (value) {
@@ -963,13 +964,11 @@ class _MyGoalsScreenState extends State<MyGoalsScreen> {
   @override
   Widget build(BuildContext context) {
     if (isLoading) {
-      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+      return const AppBackground.main(child: Scaffold(body: Center(child: CircularProgressIndicator())));
     }
 
-    return Scaffold(
+    return AppBackground.main(child: Scaffold(
       appBar: AppBar(title: const Text("My Goals"), centerTitle: true),
-
-      backgroundColor: const Color(0xFFF5F8F5),
 
       body: SafeArea(
         child: SingleChildScrollView(
@@ -1044,7 +1043,7 @@ class _MyGoalsScreenState extends State<MyGoalsScreen> {
                 child: ElevatedButton(
                   onPressed: isSaving ? null : updateGoal,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF245B47),
+                    backgroundColor: const Color(0xFF235844),
                     foregroundColor: Colors.white,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16),
@@ -1067,7 +1066,7 @@ class _MyGoalsScreenState extends State<MyGoalsScreen> {
           ),
         ),
       ),
-    );
+    ));
   }
 
   @override

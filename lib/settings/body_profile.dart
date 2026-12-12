@@ -1,3 +1,4 @@
+import '../theme/app_background.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -23,8 +24,8 @@ class _BodyProfileScreenState extends State<BodyProfileScreen> {
   String bodyGoal = "";
   String fitnessLevel = "";
 
-  final Color primary = const Color(0xFF245B47);
-  final Color lightGreen = const Color(0xFFEAF4ED);
+  final Color primary = const Color(0xFF235844);
+  final Color lightGreen = const Color(0xFFEAF4F0);
 
   final List<String> bodyTypes = [
     "Ectomorph",
@@ -151,17 +152,16 @@ class _BodyProfileScreenState extends State<BodyProfileScreen> {
   @override
   Widget build(BuildContext context) {
     if (isLoading) {
-      return Scaffold(
+      return AppBackground.main(child: Scaffold(
         body: Center(child: CircularProgressIndicator(color: primary)),
-      );
+      ));
     }
 
     if (profile == null) {
-      return const Scaffold(body: Center(child: Text("Profile not found")));
+      return const AppBackground.main(child: Scaffold(body: Center(child: Text("Profile not found"))));
     }
 
-    return Scaffold(
-      backgroundColor: const Color(0xFFF5F8F5),
+    return AppBackground.main(child: Scaffold(
 
       appBar: AppBar(
         title: const Text(
@@ -169,7 +169,6 @@ class _BodyProfileScreenState extends State<BodyProfileScreen> {
           style: TextStyle(fontWeight: FontWeight.w600),
         ),
         centerTitle: true,
-        backgroundColor: const Color(0xFFF5F8F5),
         elevation: 0,
       ),
 
@@ -212,7 +211,7 @@ class _BodyProfileScreenState extends State<BodyProfileScreen> {
                             style: TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.bold,
-                              color: primary,
+                              color: Color(0xFF1F2933),
                             ),
                           ),
                           const SizedBox(height: 4),
@@ -339,6 +338,6 @@ class _BodyProfileScreenState extends State<BodyProfileScreen> {
           ),
         ),
       ),
-    );
+    ));
   }
 }

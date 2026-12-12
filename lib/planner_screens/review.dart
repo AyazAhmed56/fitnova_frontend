@@ -1,3 +1,4 @@
+import '../theme/app_background.dart';
 import 'package:fitnova/models/onboarding_data.dart';
 import 'package:fitnova/planner_screens/plangenerator.dart';
 import 'package:fitnova/diet_display/widgets/review_card.dart';
@@ -51,7 +52,7 @@ class _ReviewInfoState extends State<ReviewInfo> {
   Widget build(BuildContext context) {
     final data = OnboardingData.instance;
 
-    return Scaffold(
+    return AppBackground.main(child: Scaffold(
       appBar: AppBar(
         title: const Text("Review Information"),
         centerTitle: true,
@@ -319,7 +320,7 @@ class _ReviewInfoState extends State<ReviewInfo> {
 
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF245B47),
+                        backgroundColor: const Color(0xFF235844),
 
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(18),
@@ -374,6 +375,6 @@ class _ReviewInfoState extends State<ReviewInfo> {
           },
         ),
       ),
-    );
+    ));
   }
 }

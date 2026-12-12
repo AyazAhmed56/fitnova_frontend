@@ -1,508 +1,223 @@
-import 'dart:ui';
-
+import '../../theme/app_background.dart';
 import 'package:flutter/material.dart';
 
-class MealRecipeScreen extends StatefulWidget {
+import '../../theme/app_theme.dart';
+import '../../widgets/app_nav_bar.dart';
+import '../../widgets/design.dart';
+
+class MealRecipeScreen extends StatelessWidget {
   final Map<String, dynamic> meal;
 
   const MealRecipeScreen({super.key, required this.meal});
 
-  @override
-  State<MealRecipeScreen> createState() => _MealRecipeScreenState();
-}
+  String _text(String key) => (meal[key] ?? '').toString().trim();
 
-class _MealRecipeScreenState extends State<MealRecipeScreen> {
-  IconData getIcon(String type) {
-    switch (type) {
-      case "Wake Up":
-        return Icons.wb_sunny;
-
-      case "Hydration":
-        return Icons.water_drop;
-
-      case "Pre Workout":
-        return Icons.fitness_center;
-
-      case "Workout":
-        return Icons.sports_gymnastics;
-
-      case "Post Workout":
-        return Icons.local_drink;
-
-      case "Breakfast":
-      case "Lunch":
-      case "Snack":
-      case "Dinner":
-        return Icons.restaurant;
-
-      case "Sleep":
-        return Icons.bed;
-
-      default:
-        return Icons.schedule;
-    }
+  List<dynamic> _list(String key) {
+    final value = meal[key];
+    if (value is List) return value;
+    return value == null || value.toString().isEmpty ? [] : [value];
   }
 
-  Widget buildGlassDropdown({
-    required String title,
-    required IconData icon,
-    required Widget child,
-  }) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(22),
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
-        child: Container(
-          margin: const EdgeInsets.only(bottom: 18),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(22),
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [
-                const Color.fromARGB(255, 1, 54, 9).withOpacity(.30),
-                const Color.fromARGB(255, 3, 153, 43).withOpacity(.18),
-              ],
-            ),
-            border: Border.all(color: Colors.white.withOpacity(.20)),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withOpacity(.10),
-                blurRadius: 20,
-                offset: const Offset(0, 10),
-              ),
-            ],
-          ),
-          child: Theme(
-            data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
-            child: ExpansionTile(
-              tilePadding: const EdgeInsets.symmetric(
-                horizontal: 18,
-                vertical: 4,
-              ),
-              childrenPadding: const EdgeInsets.fromLTRB(18, 0, 18, 18),
-              iconColor: Colors.white,
-              collapsedIconColor: Colors.white,
-              leading: Container(
-                height: 44,
-                width: 44,
-                decoration: const BoxDecoration(
-                  shape: BoxShape.circle,
-                  gradient: LinearGradient(
-                    colors: [Color(0xFF245B47), Color(0xFF174634)],
-                  ),
-                ),
-                child: Icon(icon, color: Colors.white),
-              ),
-              title: Text(
-                title,
-                style: const TextStyle(
-                  color: Colors.black,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 16,
-                ),
-              ),
-              children: [child],
-            ),
-          ),
-        ),
-      ),
-    );
+  /// Splits "100 g moong dal" or "Moong dal - 100 g" into name and quantity.
+  static (String, String) _ingredient(dynamic item) {
+    if (item is Map) {
+      return (
+        (item['name'] ?? item['item'] ?? '').toString(),
+        (item['quantity'] ?? item['amount'] ?? '').toString(),
+      );
+    }
+    final text = item.toString().trim();
+    const amount =
+        r'(\d[\d./ -]*\s*(?:(?:g|kg|ml|l|tsp|tbsp|cups?|katori|pieces?|pcs|'
+        r'medium|small|large|slices?|glass)\b)?)';
+
+    final leading = RegExp(
+      '^$amount\\s+(.+)\$',
+      caseSensitive: false,
+    ).firstMatch(text);
+    if (leading != null) return (leading[2]!, leading[1]!.trim());
+
+    final trailing = RegExp(
+      '^(.+?)\\s*[-:(]\\s*$amount\\)?\$',
+      caseSensitive: false,
+    ).firstMatch(text);
+    if (trailing != null) return (trailing[1]!, trailing[2]!.trim());
+
+    return (text, '');
   }
 
   @override
   Widget build(BuildContext context) {
-    final type = widget.meal["type"] ?? "";
-    final title = widget.meal["title"] ?? "";
-    final time = widget.meal["time"] ?? "";
-    final quantity = widget.meal["quantity"] ?? "";
-    final calories = widget.meal["calories"]?.toString() ?? "";
-    final protein = widget.meal["protein"]?.toString() ?? "";
-    final carbs = widget.meal["carbs"]?.toString() ?? "";
-    final fat = widget.meal["fat"]?.toString() ?? "";
-    final drink = widget.meal["drink"]?.toString() ?? "";
-    final coachTip =
-        widget.meal["coachTip"]?.toString() ??
-        "Follow the meal timing consistently.";
-    final ingredientsRaw = widget.meal["ingredients"];
-    final instructionsRaw = widget.meal["instructions"];
+    final image = _text('imageUrl');
+    final ingredients = _list('ingredients').map(_ingredient).toList();
+    final steps = _list('instructions').map((e) => e.toString()).toList();
+    final section = headingStyle.copyWith(fontSize: 17);
+    final facts = [
+      (Icons.schedule, _text('prepTime'), 'prep'),
+      (Icons.group, _text('servings'), 'serve'),
+      (Icons.local_fire_department_outlined, _text('calories'), 'calories'),
+      (Icons.layers, _text('difficulty'), 'level'),
+      (Icons.fitness_center, _text('protein'), 'protein'),
+      (Icons.grain, _text('carbs'), 'carbs'),
+      (Icons.water_drop_outlined, _text('fat'), 'fat'),
+    ].where((f) => f.$2.isNotEmpty).toList();
 
-    final List<dynamic> ingredients = ingredientsRaw is List
-        ? ingredientsRaw
-        : ingredientsRaw != null
-        ? [ingredientsRaw]
-        : [];
-
-    final List<dynamic> instructions = instructionsRaw is List
-        ? instructionsRaw
-        : instructionsRaw != null
-        ? [instructionsRaw]
-        : [];
-
-    return Container(
-      width: double.infinity,
-      height: double.infinity,
-      decoration: BoxDecoration(
-        image: DecorationImage(
-          image: AssetImage('assets/diet_background.png'),
-          fit: BoxFit.cover,
-          colorFilter: ColorFilter.mode(
-            Colors.white.withOpacity(0.9),
-            BlendMode.modulate,
-          ),
-        ),
-      ),
-      child: Scaffold(
-        backgroundColor: Colors.transparent,
-        extendBodyBehindAppBar: false,
-
-        appBar: AppBar(centerTitle: true, title: Text(type)),
-
-        body: SafeArea(
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              final sw = constraints.maxWidth;
-              final sh = constraints.maxHeight;
-
-              return SingleChildScrollView(
-                child: Column(
-                  children: [
-                    Container(
-                      width: double.infinity,
-
-                      padding: EdgeInsets.all(sw * 0.07),
-
-                      decoration: const BoxDecoration(
-                        color: Color.fromARGB(255, 1, 53, 17),
-                      ),
-
-                      child: Column(
-                        children: [
-                          CircleAvatar(
-                            radius: sw * 0.09,
-                            backgroundColor: Colors.white,
-
-                            child: Icon(
-                              getIcon(type),
-                              size: sw * 0.09,
-                              color: const Color(0xFF245B47),
-                            ),
-                          ),
-
-                          SizedBox(height: sh * 0.02),
-
-                          Text(
-                            title,
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: sw * 0.06,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-
-                          SizedBox(height: sh * 0.01),
-
-                          Text(
-                            time,
-                            style: TextStyle(
-                              color: Colors.white70,
-                              fontSize: sw * 0.04,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-
-                    Padding(
-                      padding: EdgeInsets.all(sw * 0.05),
-
-                      child: Column(
-                        children: [
-                          GridView.count(
-                            shrinkWrap: true,
-                            physics: const NeverScrollableScrollPhysics(),
-                            crossAxisCount: 2,
-                            mainAxisSpacing: sw * .03,
-                            crossAxisSpacing: sw * .03,
-                            childAspectRatio: 1.4,
-                            children: [
-                              _nutritionCard(
-                                Icons.local_fire_department,
-                                "Calories",
-                                calories,
-                                Colors.orange,
-                                sw,
-                              ),
-
-                              _nutritionCard(
-                                Icons.fitness_center,
-                                "Protein",
-                                protein,
-                                Colors.blue,
-                                sw,
-                              ),
-
-                              _nutritionCard(
-                                Icons.rice_bowl,
-                                "Carbs",
-                                carbs,
-                                Colors.green,
-                                sw,
-                              ),
-
-                              _nutritionCard(
-                                Icons.water_drop,
-                                "Fat",
-                                fat,
-                                Colors.teal,
-                                sw,
-                              ),
-                            ],
-                          ),
-
-                          SizedBox(height: sh * 0.025),
-
-                          buildGlassDropdown(
-                            title: "Meal Details",
-                            icon: Icons.restaurant,
-                            child: Column(
-                              children: [
-                                ListTile(
-                                  leading: const Icon(
-                                    Icons.access_time,
-                                    color: Colors.white,
-                                  ),
-                                  title: Text(
-                                    time,
-                                    style: const TextStyle(color: Colors.white),
-                                  ),
-                                ),
-
-                                ListTile(
-                                  leading: const Icon(
-                                    Icons.restaurant,
-                                    color: Colors.white,
-                                  ),
-                                  title: Text(
-                                    title,
-                                    style: const TextStyle(color: Colors.white),
-                                  ),
-                                ),
-
-                                if (quantity.isNotEmpty)
-                                  ListTile(
-                                    leading: const Icon(
-                                      Icons.scale,
-                                      color: Colors.white,
-                                    ),
-                                    title: Text(
-                                      quantity,
-                                      style: const TextStyle(
-                                        color: Colors.white,
-                                      ),
-                                    ),
-                                  ),
-                              ],
-                            ),
-                          ),
-
-                          if (ingredients.isNotEmpty) ...[
-                            SizedBox(height: sh * 0.025),
-
-                            buildGlassDropdown(
-                              title: "Ingredients",
-                              icon: Icons.inventory_2,
-                              child: Column(
-                                children: ingredients.map((item) {
-                                  return ListTile(
-                                    leading: const Icon(
-                                      Icons.check_circle,
-                                      color: Colors.white,
-                                    ),
-                                    title: Text(
-                                      item.toString(),
-                                      style: const TextStyle(
-                                        color: Colors.white,
-                                      ),
-                                    ),
-                                  );
-                                }).toList(),
-                              ),
-                            ),
-                          ],
-
-                          if (instructions.isNotEmpty) ...[
-                            SizedBox(height: sh * 0.025),
-
-                            buildGlassDropdown(
-                              title: "Instructions",
-                              icon: Icons.menu_book,
-                              child: Column(
-                                children: List.generate(
-                                  instructions.length,
-                                  (index) => ListTile(
-                                    leading: CircleAvatar(
-                                      radius: 14,
-                                      backgroundColor: Colors.white,
-                                      child: Text(
-                                        "${index + 1}",
-                                        style: const TextStyle(
-                                          color: Color(0xFF245B47),
-                                        ),
-                                      ),
-                                    ),
-                                    title: Text(
-                                      instructions[index],
-                                      style: const TextStyle(
-                                        color: Colors.white,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
-
-                            if (drink.isNotEmpty) ...[
-                              SizedBox(height: sh * .025),
-
-                              buildGlassDropdown(
-                                title: "Recommended Drink",
-                                icon: Icons.local_drink,
-                                child: ListTile(
-                                  leading: const Icon(
-                                    Icons.local_drink,
-                                    color: Colors.white,
-                                  ),
-                                  title: Text(
-                                    drink,
-                                    style: const TextStyle(color: Colors.white),
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ],
-
-                          SizedBox(height: sh * 0.025),
-
-                          buildGlassDropdown(
-                            title: "Coach Tip",
-                            icon: Icons.lightbulb,
-                            child: Padding(
-                              padding: const EdgeInsets.all(12),
-                              child: Text(
-                                coachTip,
-                                style: const TextStyle(color: Colors.white),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              );
-            },
-          ),
-        ),
-      ),
+    final placeholder = Container(
+      color: AppColors.tint,
+      child: const Icon(Icons.restaurant, size: 64, color: AppColors.primary),
     );
-  }
 
-  Widget _nutritionCard(
-    IconData icon,
-    String title,
-    String value,
-    Color color,
-    double sw,
-  ) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(22),
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
-        child: Container(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(22),
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [
-                const Color(0xFF245B47).withOpacity(.22),
-                const Color(0xFF174634).withOpacity(.10),
-              ],
-            ),
-            border: Border.all(
-              color: Colors.white.withOpacity(.22),
-              width: 1.2,
-            ),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withOpacity(.08),
-                blurRadius: 18,
-                offset: const Offset(0, 8),
+    return AppBackground.diet(child: Scaffold(
+      bottomNavigationBar: const AppNavBar(),
+      body: ListView(
+        padding: EdgeInsets.zero,
+        children: [
+          Stack(
+            children: [
+              SizedBox(
+                height: 250,
+                width: double.infinity,
+                child: image.isEmpty
+                    ? placeholder
+                    : Image.network(
+                        image,
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, _, _) => placeholder,
+                      ),
+              ),
+              const Positioned(
+                top: 8,
+                left: 8,
+                child: SafeArea(
+                  child: CircleAvatar(
+                    backgroundColor: Colors.white,
+                    child: BackButton(color: AppColors.primaryDark),
+                  ),
+                ),
               ),
             ],
           ),
-          child: Padding(
-            padding: EdgeInsets.symmetric(
-              vertical: sw * .04,
-              horizontal: sw * .02,
-            ),
+          Padding(
+            padding: const EdgeInsets.all(18),
             child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Container(
-                  height: sw * .085,
-                  width: sw * .085,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    gradient: const LinearGradient(
-                      colors: [Color(0xFF245B47), Color(0xFF174634)],
-                    ),
-                    boxShadow: [
-                      BoxShadow(
-                        color: const Color(0xFF245B47).withOpacity(.35),
-                        blurRadius: 12,
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: Text(
+                        _text('title'),
+                        style: headingStyle.copyWith(fontSize: 21),
                       ),
+                    ),
+                    if (_text('type').isNotEmpty)
+                      Chip(
+                        label: Text(_text('type')),
+                        backgroundColor: AppColors.tint,
+                        side: BorderSide.none,
+                      ),
+                  ],
+                ),
+                Text(
+                  [
+                    _text('time'),
+                    _text('quantity'),
+                  ].where((e) => e.isNotEmpty).join('  •  '),
+                  style: mutedStyle,
+                ),
+                const SizedBox(height: 16),
+                Wrap(
+                  alignment: WrapAlignment.center,
+                  spacing: 10,
+                  runSpacing: 10,
+                  children: [for (final f in facts) _Fact(f.$1, f.$2, f.$3)],
+                ),
+                if (ingredients.isNotEmpty) ...[
+                  const SizedBox(height: 22),
+                  Row(
+                    children: [
+                      Text('Ingredients', style: section),
+                      const Spacer(),
+                      Text('${ingredients.length} items', style: mutedStyle),
                     ],
                   ),
-                  child: Icon(icon, color: Colors.white, size: sw * .045),
-                ),
-
-                SizedBox(height: sw * .025),
-
-                FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(
-                    value,
-                    textAlign: TextAlign.center,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: sw * .035,
-                      color: const Color(0xFF174634),
+                  const SizedBox(height: 10),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 14),
+                    decoration: BoxDecoration(
+                      color: AppColors.tint,
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    child: Column(
+                      children: [
+                        for (var i = 0; i < ingredients.length; i++) ...[
+                          if (i > 0)
+                            const Divider(height: 1, color: Colors.white),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 11),
+                            child: Row(
+                              children: [
+                                Expanded(child: Text(ingredients[i].$1)),
+                                const SizedBox(width: 10),
+                                Text(
+                                  ingredients[i].$2,
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ],
                     ),
                   ),
-                ),
-
-                SizedBox(height: sw * .01),
-
-                Text(
-                  title,
-                  textAlign: TextAlign.center,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    color: Colors.black,
-                    fontSize: sw * .035,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
+                ],
+                if (steps.isNotEmpty) ...[
+                  const SizedBox(height: 22),
+                  Text('Directions', style: section),
+                  const SizedBox(height: 12),
+                  NumberedSteps(steps),
+                ],
               ],
             ),
           ),
-        ),
+        ],
+      ),
+    ));
+  }
+}
+
+class _Fact extends StatelessWidget {
+  final IconData icon;
+  final String value;
+  final String label;
+
+  const _Fact(this.icon, this.value, this.label);
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 76,
+      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 4),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(38),
+        boxShadow: const [BoxShadow(color: Color(0x2614342A), blurRadius: 10)],
+      ),
+      child: Column(
+        children: [
+          Icon(icon, size: 20, color: AppColors.primaryDark),
+          const SizedBox(height: 4),
+          Text(
+            value,
+            textAlign: TextAlign.center,
+            maxLines: 2,
+            style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w800),
+          ),
+          Text(label, style: const TextStyle(fontSize: 9)),
+        ],
       ),
     );
   }

@@ -1,3 +1,4 @@
+import '../theme/app_background.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -82,8 +83,8 @@ class _WorkoutPreferencesScreenState extends State<WorkoutPreferencesScreen> {
 
   final Map<String, TextEditingController> customSplitControllers = {};
 
-  final Color primary = const Color(0xFF245B47);
-  final Color lightGreen = const Color(0xFFEAF4ED);
+  final Color primary = const Color(0xFF235844);
+  final Color lightGreen = const Color(0xFFEAF4F0);
 
   @override
   void initState() {
@@ -323,7 +324,7 @@ class _WorkoutPreferencesScreenState extends State<WorkoutPreferencesScreen> {
       padding: const EdgeInsets.all(16),
 
       decoration: BoxDecoration(
-        color: const Color(0xFFF7FBF8),
+        color: const Color(0xFFF7FBF9),
         borderRadius: BorderRadius.circular(18),
         border: Border.all(color: primary.withOpacity(0.12)),
       ),
@@ -344,7 +345,7 @@ class _WorkoutPreferencesScreenState extends State<WorkoutPreferencesScreen> {
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.bold,
-                    color: primary,
+                    color: Color(0xFF1F2933),
                   ),
                 ),
               ),
@@ -369,17 +370,16 @@ class _WorkoutPreferencesScreenState extends State<WorkoutPreferencesScreen> {
   @override
   Widget build(BuildContext context) {
     if (isLoading) {
-      return Scaffold(
+      return WorkoutBackground(child: Scaffold(
         body: Center(child: CircularProgressIndicator(color: primary)),
-      );
+      ));
     }
 
     if (profile == null) {
-      return const Scaffold(body: Center(child: Text("Profile not found")));
+      return const WorkoutBackground(child: Scaffold(body: Center(child: Text("Profile not found"))));
     }
 
-    return Scaffold(
-      backgroundColor: const Color(0xFFF5F8F5),
+    return WorkoutBackground(child: Scaffold(
 
       appBar: AppBar(
         title: const Text(
@@ -387,7 +387,6 @@ class _WorkoutPreferencesScreenState extends State<WorkoutPreferencesScreen> {
           style: TextStyle(fontWeight: FontWeight.w600),
         ),
         centerTitle: true,
-        backgroundColor: const Color(0xFFF5F8F5),
         elevation: 0,
       ),
 
@@ -432,7 +431,7 @@ class _WorkoutPreferencesScreenState extends State<WorkoutPreferencesScreen> {
                             style: TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.bold,
-                              color: primary,
+                              color: Color(0xFF1F2933),
                             ),
                           ),
 
@@ -566,7 +565,7 @@ class _WorkoutPreferencesScreenState extends State<WorkoutPreferencesScreen> {
                         Text(
                           "$workoutDays days",
                           style: TextStyle(
-                            color: primary,
+                            color: Color(0xFF1F2933),
                             fontWeight: FontWeight.bold,
                           ),
                         ),
@@ -635,6 +634,6 @@ class _WorkoutPreferencesScreenState extends State<WorkoutPreferencesScreen> {
           ),
         ),
       ),
-    );
+    ));
   }
 }

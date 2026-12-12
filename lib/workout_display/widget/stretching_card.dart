@@ -56,10 +56,10 @@ class StretchingCard extends StatelessWidget {
                   children: [
                     CircleAvatar(
                       radius: 22,
-                      backgroundColor: Colors.teal.withOpacity(.15),
+                      backgroundColor: Colors.green.withOpacity(.15),
                       child: const Icon(
                         Icons.self_improvement,
-                        color: Colors.tealAccent,
+                        color: Colors.lightGreenAccent,
                       ),
                     ),
 
@@ -99,13 +99,13 @@ class StretchingCard extends StatelessWidget {
                     vertical: 8,
                   ),
                   decoration: BoxDecoration(
-                    color: Colors.blue.withOpacity(.12),
+                    color: Colors.green.withOpacity(.12),
                     borderRadius: BorderRadius.circular(30),
                   ),
                   child: Text(
                     stretching.bodyPart,
                     style: const TextStyle(
-                      color: Colors.blue,
+                      color: Color(0xFF1F2933),
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -119,7 +119,7 @@ class StretchingCard extends StatelessWidget {
                     const Icon(
                       Icons.timer_outlined,
                       size: 20,
-                      color: Colors.greenAccent,
+                      color: Colors.lightGreenAccent,
                     ),
 
                     const SizedBox(width: 5),
@@ -166,7 +166,7 @@ class StretchingCard extends StatelessWidget {
                       children: [
                         CircleAvatar(
                           radius: 11,
-                          backgroundColor: Colors.tealAccent,
+                          backgroundColor: Colors.lightGreenAccent,
                           child: Text(
                             "${index + 1}",
                             style: const TextStyle(

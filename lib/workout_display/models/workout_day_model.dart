@@ -62,15 +62,13 @@ class WorkoutDayModel {
 
       precautions: _stringList(map['precautions']),
 
-      warmUp: _mapList(map['warmUp']).map(WarmupModel.fromMap).toList(),
+      warmUp: _prepList(map['warmUp']).map(WarmupModel.fromMap).toList(),
 
       workout: _mapList(map['workout']).map(ExerciseModel.fromMap).toList(),
 
-      stretching: _mapList(
-        map['stretching'],
-      ).map(StretchingModel.fromMap).toList(),
+      stretching: _prepList(map['stretching']).map(StretchingModel.fromMap).toList(),
 
-      coolDown: _mapList(map['coolDown']).map(CooldownModel.fromMap).toList(),
+      coolDown: _prepList(map['coolDown']).map(CooldownModel.fromMap).toList(),
     );
   }
 
@@ -151,6 +149,21 @@ class WorkoutDayModel {
     }
 
     return value.map((e) => e.toString()).toList();
+  }
+
+  // Warm-up, stretching and cool-down entries may be saved as plain text.
+  static List<Map<String, dynamic>> _prepList(dynamic value) {
+    if (value is! List) {
+      return [];
+    }
+
+    return value
+        .map(
+          (e) => e is Map
+              ? Map<String, dynamic>.from(e)
+              : <String, dynamic>{'exerciseName': e.toString()},
+        )
+        .toList();
   }
 
   static List<Map<String, dynamic>> _mapList(dynamic value) {
