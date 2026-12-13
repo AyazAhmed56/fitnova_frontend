@@ -1,11 +1,11 @@
 {
-    "name": "fitnova",
-    "short_name": "fitnova",
+    "name": "FitNova",
+    "short_name": "FitNova",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#0E0E11",
+    "theme_color": "#235844",
+    "description": "FitNova: your personal fitness, diet and health coach.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

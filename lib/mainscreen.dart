@@ -2,6 +2,7 @@ import 'package:fitnova/ai_coach/ai_coach_screen.dart';
 import 'package:fitnova/dashboard.dart';
 import 'package:fitnova/diet_display/display_screen/diet_home.dart';
 import 'package:fitnova/navigation/main_tab.dart';
+import 'package:fitnova/progress/progress_screen.dart';
 import 'package:fitnova/settings/settings.dart';
 import 'package:fitnova/widgets/app_nav_bar.dart';
 import 'package:fitnova/workout_display/display_screen/workout_home.dart';
@@ -20,6 +21,7 @@ class _MainScreenState extends State<MainScreen> {
     DietHome(),
     AiCoachScreen(),
     WorkoutHome(),
+    ProgressScreen(),
     Settings(),
   ];
 

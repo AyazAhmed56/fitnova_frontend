@@ -17,9 +17,11 @@ class DailyLog {
     done.value = (prefs.getStringList(_key) ?? []).toSet();
   }
 
-  static Future<void> toggle(String id) async {
+  static Future<void> toggle(String id) => set(id, !done.value.contains(id));
+
+  static Future<void> set(String id, bool ticked) async {
     final next = {...done.value};
-    if (!next.remove(id)) next.add(id);
+    ticked ? next.add(id) : next.remove(id);
     done.value = next;
     final prefs = await SharedPreferences.getInstance();
     await prefs.setStringList(_key, next.toList());

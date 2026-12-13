@@ -157,6 +157,8 @@
 //   }
 // }
 
+import 'dart:math' as math;
+
 import 'theme/app_background.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -179,7 +181,7 @@ class HomeScreen extends StatelessWidget {
             final sh = constraints.maxHeight;
 
             final circleSize = sw * 1.07;
-            final logoSize = (sw * 0.145).clamp(38.0, 64.0);
+            final logoSize = math.min(sw * 0.62, sh * 0.36).clamp(150.0, 300.0);
             final taglineSize = (sw * 0.032).clamp(9.0, 14.0);
             final buttonHeight = (sh * 0.065).clamp(46.0, 58.0);
 
@@ -226,17 +228,14 @@ class HomeScreen extends StatelessWidget {
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          // FitNova logo
-                          FittedBox(
-                            fit: BoxFit.scaleDown,
-                            child: Text(
-                              'FitNova',
-                              style: GoogleFonts.coiny(
-                                fontSize: logoSize,
-                                fontWeight: FontWeight.w400,
-                                color: Color(0xFF1F2933),
-                                height: 1,
-                              ),
+                          // Logo, which carries the app name.
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(32),
+                            child: Image.asset(
+                              'assets/logo.png',
+                              width: logoSize,
+                              height: logoSize,
+                              semanticLabel: 'FitNova',
                             ),
                           ),
 

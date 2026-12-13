@@ -11,6 +11,7 @@ class AppNavBar extends StatelessWidget {
     (Icons.restaurant_menu_outlined, Icons.restaurant_menu, 'Diet'),
     (Icons.smart_toy_outlined, Icons.smart_toy, 'AI Coach'),
     (Icons.fitness_center_outlined, Icons.fitness_center, 'Workout'),
+    (Icons.insights_outlined, Icons.insights, 'Progress'),
     (Icons.person_outline, Icons.person, 'Profile'),
   ];
 
@@ -51,7 +52,7 @@ class AppNavBar extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 3),
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
               decoration: BoxDecoration(
                 color: selected ? AppColors.tint : Colors.transparent,
                 borderRadius: BorderRadius.circular(16),

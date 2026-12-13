@@ -35,31 +35,15 @@ class SignInScreen extends StatelessWidget {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    // Fitness illustration logo
+                    // The logo already carries the name.
                     Flexible(
-                      child: Container(
-                        padding: const EdgeInsets.all(8),
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(28),
-                        ),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(28),
                         child: Image.asset(
                           'assets/logo.png',
                           fit: BoxFit.contain,
+                          semanticLabel: 'FitNova, AI fitness and nutrition',
                         ),
-                      ),
-                    ),
-
-                    SizedBox(height: sh * 0.002),
-
-                    // FitNova wordmark
-                    Text(
-                      'FitNova',
-                      style: GoogleFonts.coiny(
-                        fontSize: (sw * 0.145).clamp(36.0, 64.0),
-                        fontWeight: FontWeight.w400,
-                        color: Color(0xFF1F2933),
-                        height: 1,
                       ),
                     ),
                   ],

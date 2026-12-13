@@ -5,7 +5,9 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'diet_display/display_screen/mealreceipe.dart';
 import 'home_view.dart';
+import 'models/user_profile_model.dart';
 import 'navigation/main_tab.dart';
+import 'progress/repository.dart';
 import 'services/daily_log.dart';
 import 'services/supabase_service.dart';
 import 'utils/plan_data.dart';
@@ -26,6 +28,22 @@ class _DashboardState extends State<Dashboard> {
   Map<String, dynamic>? _workoutPlan;
   bool _loading = true;
   bool _failed = false;
+
+  Future<void> _recordSchedule(
+    Map<String, dynamic>? meal,
+    Map<String, dynamic>? workout,
+    UserProfileModel? profile,
+  ) async {
+    try {
+      await ProgressRepository.instance.recordSchedule(
+        meal != null && !_service.isPlanExpired(meal) ? meal : null,
+        workout != null && !_service.isPlanExpired(workout) ? workout : null,
+        profile,
+      );
+    } catch (e) {
+      debugPrint('Schedule not recorded: $e');
+    }
+  }
 
   @override
   void initState() {
@@ -52,6 +70,7 @@ class _DashboardState extends State<Dashboard> {
       final profile = await _service.getUserProfile(uid);
       final meal = await _service.getMealPlan(uid);
       final workout = await _service.getWorkoutPlan(uid);
+      _recordSchedule(meal, workout, profile);
       if (!mounted) return;
 
       final first = profile?.fullName.trim().split(RegExp(r'\s+')).first;
@@ -72,6 +91,27 @@ class _DashboardState extends State<Dashboard> {
           _failed = true;
         });
       }
+    }
+  }
+
+  /// A ticked meal is also saved to the progress history. Exercise ticks stay
+  /// on this device: a workout counts only when it is logged.
+  Future<void> _toggle(String id, List<Map<String, dynamic>> meals) async {
+    final done = !DailyLog.done.value.contains(id);
+    await DailyLog.toggle(id);
+    for (final meal in meals) {
+      if (mealId(meal) != id) continue;
+      try {
+        await ProgressRepository.instance.mealTicked(meal, done);
+      } catch (e) {
+        debugPrint('Meal not saved to progress: $e');
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Ticked, but not saved to progress.')),
+          );
+        }
+      }
+      return;
     }
   }
 
@@ -109,7 +149,7 @@ class _DashboardState extends State<Dashboard> {
               calorieTarget: '${target['calories'] ?? ''}',
               exercises: workout is List ? workout.map(asMap).toList() : [],
               done: done,
-              onToggle: DailyLog.toggle,
+              onToggle: (id) => _toggle(id, mealsOf(day)),
               onMeal: (meal) => Navigator.push(
                 context,
                 MaterialPageRoute(
