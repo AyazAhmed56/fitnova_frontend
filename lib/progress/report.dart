@@ -114,10 +114,11 @@ class WeeklyReportCard extends StatefulWidget {
   State<WeeklyReportCard> createState() => _WeeklyReportCardState();
 }
 
-class _WeeklyReportCardState extends State<WeeklyReportCard>
-    with AutomaticKeepAliveClientMixin {
-  @override
-  bool get wantKeepAlive => true;
+class _WeeklyReportCardState extends State<WeeklyReportCard> {
+  /// Keeps a report on screen while the user looks at other views.
+  static final _cache = <String, Map<String, dynamic>>{};
+
+  String get _cacheKey => '${_data?.profile?.uid}:${dayKey(_monday)}';
 
   Map<String, dynamic>? _report;
   String? _message;
@@ -144,13 +145,14 @@ class _WeeklyReportCardState extends State<WeeklyReportCard>
       // Enough history for last week and the week before it.
       final data = await repo.load(Period.last(21, today));
       final lastMonday = addDays(thisMonday, -7);
-      _monday =
-          hasActivity(data, Period(lastMonday, addDays(lastMonday, 6)))
+      _monday = hasActivity(data, Period(lastMonday, addDays(lastMonday, 6)))
           ? lastMonday
           : thisMonday;
       _data = data;
       // A finished week is written once and then reused.
-      _report = _monday == thisMonday ? null : await repo.savedReport(_monday);
+      _report =
+          _cache[_cacheKey] ??
+          (_monday == thisMonday ? null : await repo.savedReport(_monday));
       if (!hasActivity(data, Period(_monday, addDays(_monday, 6)))) {
         _message = 'Log some meals or a workout, then come back for a report.';
         _data = null;
@@ -171,6 +173,7 @@ class _WeeklyReportCardState extends State<WeeklyReportCard>
         _monday,
         reportSummary(_data!, _monday),
       );
+      _cache[_cacheKey] = _report!;
     } catch (e) {
       _message = '$e'.startsWith('TimeoutException')
           ? 'The report took too long. Please try again.'
@@ -181,7 +184,6 @@ class _WeeklyReportCardState extends State<WeeklyReportCard>
 
   @override
   Widget build(BuildContext context) {
-    super.build(context);
     final report = _report;
     final date = DateFormat('d MMM');
 

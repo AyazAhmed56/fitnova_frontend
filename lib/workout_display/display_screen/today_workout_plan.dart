@@ -1,6 +1,7 @@
 import '../../theme/app_background.dart';
 import 'package:flutter/material.dart';
 
+import '../../progress/today_workout_log.dart';
 import '../models/workout_day_model.dart';
 import '../models/workout_plan_model.dart';
 import '../services/workout_repository.dart';
@@ -238,66 +239,20 @@ class _TodayWorkoutPlanState extends State<TodayWorkoutPlan> {
                 // ==============================================================
                 if (!todayWorkout.restDay &&
                     todayWorkout.workout.isNotEmpty) ...[
-                  const Text(
-                    "Today's Exercises",
-                    style: TextStyle(fontSize: 21, fontWeight: FontWeight.bold),
-                  ),
-
-                  const SizedBox(height: 12),
-
-                  // ============================================================
-                  // EXERCISE PREVIEW
-                  // ============================================================
-                  ...List.generate(todayWorkout.workout.length, (index) {
-                    final exercise = todayWorkout.workout[index];
-
-                    return _ExercisePreviewCard(
-                      exercise: exercise,
-                      index: index,
-                    );
-                  }),
+                  TodayWorkoutLog(day: todayWorkout),
 
                   const SizedBox(height: 8),
 
-                  // ============================================================
-                  // OPEN FULL WORKOUT
-                  // ============================================================
-                  SizedBox(
-                    width: double.infinity,
-                    height: 54,
-
-                    child: ElevatedButton.icon(
-                      onPressed: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (_) =>
-                                WorkoutDayDetails(workoutDay: todayWorkout),
-                          ),
-                        );
-                      },
-
-                      icon: const Icon(Icons.play_arrow_rounded),
-
-                      label: const Text(
-                        "Start Today's Workout",
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF235844),
-                        foregroundColor: Colors.white,
-
-                        elevation: 0,
-
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(18),
-                        ),
+                  OutlinedButton.icon(
+                    onPressed: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) =>
+                            WorkoutDayDetails(workoutDay: todayWorkout),
                       ),
                     ),
+                    icon: const Icon(Icons.play_circle_outline),
+                    label: const Text('Exercise guides, warm-up and stretching'),
                   ),
                 ]
                 // ==============================================================
@@ -508,137 +463,6 @@ class _HeaderStat extends StatelessWidget {
           style: const TextStyle(color: Colors.white70, fontSize: 11),
         ),
       ],
-    );
-  }
-}
-
-// =============================================================================
-// EXERCISE PREVIEW CARD
-// =============================================================================
-
-class _ExercisePreviewCard extends StatelessWidget {
-  final dynamic exercise;
-  final int index;
-
-  const _ExercisePreviewCard({required this.exercise, required this.index});
-
-  @override
-  Widget build(BuildContext context) {
-    final String name =
-        exercise.exerciseName?.toString() ??
-        exercise.name?.toString() ??
-        'Exercise ${index + 1}';
-
-    final String sets = exercise.sets?.toString() ?? '';
-
-    final String reps = exercise.reps?.toString() ?? '';
-
-    final String duration = exercise.duration?.toString() ?? '';
-
-    String prescription = '';
-
-    if (sets.isNotEmpty && reps.isNotEmpty) {
-      prescription = '$sets sets • $reps reps';
-    } else if (sets.isNotEmpty) {
-      prescription = '$sets sets';
-    } else if (reps.isNotEmpty) {
-      prescription = '$reps reps';
-    } else if (duration.isNotEmpty) {
-      prescription = duration;
-    }
-
-    return Container(
-      margin: const EdgeInsets.only(bottom: 10),
-
-      decoration: BoxDecoration(
-        color: Colors.white,
-
-        borderRadius: BorderRadius.circular(18),
-
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(.05),
-            blurRadius: 8,
-            offset: const Offset(0, 3),
-          ),
-        ],
-      ),
-
-      child: Padding(
-        padding: const EdgeInsets.all(15),
-
-        child: Row(
-          children: [
-            // =================================================================
-            // NUMBER
-            // =================================================================
-            Container(
-              width: 40,
-              height: 40,
-
-              alignment: Alignment.center,
-
-              decoration: BoxDecoration(
-                color: const Color(0xFFE2E9E0),
-                borderRadius: BorderRadius.circular(12),
-              ),
-
-              child: Text(
-                '${index + 1}',
-
-                style: const TextStyle(
-                  fontWeight: FontWeight.bold,
-                  color: Color(0xFF1F2933),
-                ),
-              ),
-            ),
-
-            const SizedBox(width: 12),
-
-            // =================================================================
-            // EXERCISE NAME
-            // =================================================================
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-
-                children: [
-                  Text(
-                    name,
-
-                    maxLines: 2,
-
-                    overflow: TextOverflow.ellipsis,
-
-                    style: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-
-                  if (prescription.isNotEmpty) ...[
-                    const SizedBox(height: 4),
-
-                    Text(
-                      prescription,
-
-                      style: const TextStyle(
-                        color: Colors.black54,
-                        fontSize: 12,
-                      ),
-                    ),
-                  ],
-                ],
-              ),
-            ),
-
-            // =================================================================
-            // ARROW
-            // =================================================================
-            const Icon(Icons.chevron_right, color: Colors.black45),
-          ],
-        ),
-      ),
     );
   }
 }

@@ -15,6 +15,15 @@ class AppColors {
   static const border = Color(0xFFE2E9E0);
 }
 
+/// Deep green behind the gold logo.
+const brandBackdrop = BoxDecoration(
+  gradient: RadialGradient(
+    center: Alignment(0, -0.35),
+    radius: 1.1,
+    colors: [Color(0xFF1F4F3D), Color(0xFF0B1C15)],
+  ),
+);
+
 /// Defaults for every widget that does not set its own style.
 ThemeData buildAppTheme() {
   final scheme = ColorScheme.fromSeed(seedColor: AppColors.primary).copyWith(
@@ -36,6 +45,13 @@ ThemeData buildAppTheme() {
   );
 
   return ThemeData(
+    pageTransitionsTheme: const PageTransitionsTheme(
+      builders: {
+        TargetPlatform.android: FadeForwardsPageTransitionsBuilder(),
+        TargetPlatform.windows: FadeForwardsPageTransitionsBuilder(),
+        TargetPlatform.linux: FadeForwardsPageTransitionsBuilder(),
+      },
+    ),
     colorScheme: scheme,
     primaryColor: AppColors.primary,
     scaffoldBackgroundColor: AppColors.surface,

@@ -7,7 +7,9 @@ import '../widgets/design.dart';
 import '../widgets/tracker.dart';
 import 'analytics.dart';
 import 'diet_tab.dart' show WeightSection;
+import 'charts.dart';
 import 'repository.dart';
+import 'sub_views.dart';
 import 'report.dart';
 import 'widgets.dart';
 
@@ -23,22 +25,18 @@ const _measures = {
 
 class OverallTab extends StatelessWidget {
   final ProgressData data;
-  const OverallTab(this.data, {super.key});
+  final Future<void> Function()? onRefresh;
+  const OverallTab(this.data, {super.key, this.onRefresh});
 
   @override
   Widget build(BuildContext context) {
-    return ListView(
-      padding: const EdgeInsets.all(16),
-      children: [
-        _score(),
-        _summary(),
-        WeightSection(data),
-        _Body(data),
-        _habits(context),
-        _achievements(),
-        const WeeklyReportCard(),
-      ],
-    );
+    return SubViews({
+      'Score': () => [_score()],
+      'Summary': () => [_summary()],
+      'Body': () => [_Body(data), WeightSection(data)],
+      'Habits': () => [_habits(context), _achievements()],
+      'AI report': () => [const WeeklyReportCard()],
+    }, onRefresh: onRefresh);
   }
 
   Widget _score() {
@@ -67,9 +65,15 @@ class OverallTab extends StatelessWidget {
             ),
           ],
         ),
+        Radar({
+          'Diet': (score.parts['Diet consistency'] ?? 0) / 100,
+          'Workout': (score.parts['Workout consistency'] ?? 0) / 100,
+          'Nutrition': (score.parts['Nutrition achievement'] ?? 0) / 100,
+          'Habits': (score.parts['Healthy habits'] ?? 0) / 100,
+        }),
         for (final part in score.parts.entries)
           Padding(
-            padding: const EdgeInsets.only(top: 8),
+            padding: const EdgeInsets.only(top: 6),
             child: Row(
               children: [
                 Expanded(
@@ -88,15 +92,21 @@ class OverallTab extends StatelessWidget {
               ],
             ),
           ),
-        const SizedBox(height: 8),
-        const Text(
-          'How it works: each part is scored 0–100 from what you logged and '
-          'weighted as shown. A part with no data is left out instead of '
-          'counting as zero. Diet consistency is planned meals eaten; workout '
-          'consistency is scheduled sessions done; nutrition is how close '
-          'calories and protein were to target; habits are water, sleep and '
-          'steps. Body weight does not affect the score.',
-          style: mutedStyle,
+        const ExpansionTile(
+          tilePadding: EdgeInsets.zero,
+          shape: Border(),
+          title: Text('How is this worked out?', style: mutedStyle),
+          children: [
+            Text(
+              'Each part is scored 0–100 from what you logged and weighted as '
+              'shown. A part with no data is left out instead of counting as '
+              'zero. Diet consistency is planned meals eaten; workout '
+              'consistency is scheduled sessions done; nutrition is how close '
+              'calories and protein were to target; habits are water, sleep '
+              'and steps. Body weight does not affect the score.',
+              style: mutedStyle,
+            ),
+          ],
         ),
       ],
     );
@@ -130,7 +140,9 @@ class OverallTab extends StatelessWidget {
           'Workouts: ${change(workout.adherence, oldWorkout.adherence, 'points')}',
           style: mutedStyle,
         ),
-        const SizedBox(height: 6),
+        const SizedBox(height: 10),
+        Heatmap(data.current),
+        const SizedBox(height: 10),
         Chart(
           'Daily score',
           chartPoints(
@@ -188,8 +200,7 @@ class OverallTab extends StatelessWidget {
           'Avg sleep h (manual)': fmt(sleep),
           'Avg steps (manual)': fmt(steps),
           'Avg water ml (water log)': fmt(water),
-          'Workout days (auto)':
-              '${count((d) => d.workout != null)}',
+          'Workout days (auto)': '${count((d) => d.workout != null)}',
           'Meal days (auto)': '${count((d) => d.meals.isNotEmpty)}',
         }),
         const SizedBox(height: 8),
@@ -294,10 +305,7 @@ class _BodyState extends State<_Body> {
         ),
     });
     if (values == null || values.isEmpty || !mounted) return;
-    await attempt(
-      context,
-      () => ProgressRepository.instance.addBody(values),
-    );
+    await attempt(context, () => ProgressRepository.instance.addBody(values));
   }
 
   double? _latest(String key) {
@@ -314,8 +322,10 @@ class _BodyState extends State<_Body> {
     final now = bmi(data.currentWeight, height);
     final start = bmi(data.startWeight, height);
 
-    List<Point> series(double? Function(Map<String, dynamic>) value,
-        List<Map<String, dynamic>> rows) {
+    List<Point> series(
+      double? Function(Map<String, dynamic>) value,
+      List<Map<String, dynamic>> rows,
+    ) {
       // The last entry of each day.
       final byDay = <String, double>{
         for (final row in rows)
@@ -349,8 +359,7 @@ class _BodyState extends State<_Body> {
           'BMI at start': fmt(start),
           for (final m in _measures.entries) m.value.$1: fmt(_latest(m.key)),
         }),
-        if (bmiPoints.length > 1)
-          Chart('BMI trend', bmiPoints, line: true),
+        if (bmiPoints.length > 1) Chart('BMI trend', bmiPoints, line: true),
         const SizedBox(height: 6),
         DropdownButton<String>(
           value: _measure,

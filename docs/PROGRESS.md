@@ -1,7 +1,14 @@
 # Progress tracking and analytics
 
-The **Progress** tab has three views, OVERALL, DIET and WORKOUT, with filters
-for 7 days, 30 days, 3 months, 6 months, 1 year and a custom range.
+The **Progress** tab has three views, OVERALL, DIET and WORKOUT, each split into
+short pages. The calendar button picks 7 days, 30 days, 3 months, 6 months,
+1 year or a custom range. The download button saves a PDF report with charts for
+that range.
+
+Logging happens where the plans are:
+
+- **Diet** tab: tick meals, skip or edit them, add extra food and water.
+- **Today's workout**: tick exercises, adjust reps and weight, then save.
 
 ## Setup
 
@@ -42,7 +49,7 @@ table and the photo folder to its owner.
   as zero.
 - A meal counts as eaten only after an explicit tick or button. Opening a recipe
   does nothing.
-- A workout counts only after "Finish workout" is confirmed. It is *partial*
+- A workout counts only after it is saved and the duration confirmed. It is *partial*
   when any exercise was skipped or left empty. There is one session per day.
 - *Missed* means a workout was scheduled on a past day and none was logged.
 - Streaks continue over scheduled rest days.
@@ -67,7 +74,8 @@ goals are constants at the top of `analytics.dart`.
   long absence, the days in between have no schedule.
 - Sleep and steps are manual. There is no phone health integration.
 - Meals, water, weight and workouts are logged for today only.
-- Exercise ticks on the Home screen are a checklist and do not log a workout.
+- Exercise ticks on Home and Today's Workout are the same list. They join the
+  history only when the workout is saved.
 
 ## Testing
 
@@ -76,9 +84,9 @@ goals are constants at the top of `analytics.dart`.
 Manual check after the migration:
 
 1. New account: every view shows empty states, no invented numbers.
-2. Tick a meal on Home, open Progress > DIET: it shows as eaten.
+2. Tick a meal on the Diet tab, open Progress > DIET: it shows as eaten.
 3. Skip a meal, add extra food, add water and undo it.
 4. Log two weights: both stay in the history.
-5. Log a workout with one exercise skipped: it saves as partial.
+5. Save a workout with one exercise unticked: it saves as partial.
 6. Regenerate a plan: earlier history is still there.
 7. Sign in as a second user: nothing from the first account is visible.

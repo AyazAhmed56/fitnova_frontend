@@ -75,8 +75,7 @@ class Period {
   int get length => daysBetween(start, end) + 1;
 
   /// The period of the same length that ends the day before this one.
-  Period get previous =>
-      Period(addDays(start, -length), addDays(start, -1));
+  Period get previous => Period(addDays(start, -length), addDays(start, -1));
 
   List<DateTime> get days => [
     for (var i = 0; i < length; i++) addDays(start, i),
@@ -480,8 +479,7 @@ Map<String, dynamic> exerciseRecord({
       .where(
         (r) =>
             r['skipped'] != true &&
-            ((r['set_count'] as int) > 0 ||
-                (r['duration_seconds'] as int) > 0),
+            ((r['set_count'] as int) > 0 || (r['duration_seconds'] as int) > 0),
       )
       .length;
   return (status: done == records.length ? 'completed' : 'partial', done: done);

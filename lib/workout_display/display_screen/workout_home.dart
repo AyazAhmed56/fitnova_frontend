@@ -18,7 +18,6 @@ import 'exercise_details.dart';
 import 'exercise_library.dart';
 import 'today_workout_plan.dart';
 import 'weekly_workout_plan.dart';
-import 'workout_progress.dart';
 import 'workout_search.dart';
 
 class WorkoutHome extends StatefulWidget {
@@ -183,7 +182,7 @@ class _WorkoutHomeState extends State<WorkoutHome> {
                 _link(
                   Icons.show_chart,
                   'Progress',
-                  () => _push(const WorkoutProgressScreen()),
+                  () => openTab(context, 4),
                 ),
               ],
             );

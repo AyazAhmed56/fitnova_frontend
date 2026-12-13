@@ -74,9 +74,8 @@ class ProgressData {
     return value > 0 ? value : null;
   }
 
-  double? get startWeight => weights.isEmpty
-      ? null
-      : numberOf(weights.first['weight_kg']);
+  double? get startWeight =>
+      weights.isEmpty ? null : numberOf(weights.first['weight_kg']);
 
   double? get currentWeight => weights.isEmpty
       ? ((profile?.weight ?? 0) > 0 ? profile!.weight : null)
@@ -224,7 +223,9 @@ class ProgressRepository {
             ignoreDuplicates: true,
           );
     }
-    await _db.from('daily_plans').upsert(todayRow, onConflict: 'user_id,log_date');
+    await _db
+        .from('daily_plans')
+        .upsert(todayRow, onConflict: 'user_id,log_date');
   }
 
   /// Which plan today's record belongs to.
@@ -359,6 +360,32 @@ class ProgressRepository {
       dailyTarget: data.dailyTarget,
       workoutPlan: data.workoutPlan,
     );
+  });
+
+  /// Today's meal and water entries and the water goal, for the Diet screen.
+  Future<({Rows meals, Rows water, double? waterTarget})> todayDiet() =>
+      _guard(() async {
+        final day = Period(DateTime.now(), DateTime.now());
+        final results = await Future.wait([
+          _range('meal_logs', day),
+          _range('water_logs', day),
+          _range('daily_plans', day),
+        ]);
+        return (
+          meals: results[0],
+          water: results[1],
+          waterTarget: numberOf(results[2].firstOrNull?['water_ml']),
+        );
+      });
+
+  /// The session already saved today, with its exercises.
+  Future<(Map<String, dynamic>?, Rows)> todayWorkout() => _guard(() async {
+    final day = Period(DateTime.now(), DateTime.now());
+    final results = await Future.wait([
+      _range('workout_logs', day),
+      _range('exercise_logs', day),
+    ]);
+    return (results[0].firstOrNull, results[1]);
   });
 
   Future<void> _write(Future<dynamic> Function() action) => _guard(() async {
@@ -505,24 +532,22 @@ class ProgressRepository {
         .from('exercise_bests')
         .select()
         .inFilter('exercise_key', keys);
-    return (
-      previous,
-      {for (final row in bests) '${row['exercise_key']}': row},
-    );
+    return (previous, {for (final row in bests) '${row['exercise_key']}': row});
   });
 
   // ------------------------------------------------------------ AI report
 
   /// The saved report of the week starting [monday].
-  Future<Map<String, dynamic>?> savedReport(DateTime monday) => _guard(() async {
-    final row = await _db
-        .from('weekly_reports')
-        .select('report')
-        .eq('user_id', _uid)
-        .eq('week_start', dayKey(monday))
-        .maybeSingle();
-    return row == null ? null : asMap(row['report']);
-  });
+  Future<Map<String, dynamic>?> savedReport(DateTime monday) =>
+      _guard(() async {
+        final row = await _db
+            .from('weekly_reports')
+            .select('report')
+            .eq('user_id', _uid)
+            .eq('week_start', dayKey(monday))
+            .maybeSingle();
+        return row == null ? null : asMap(row['report']);
+      });
 
   /// Sends only totals to our backend, which asks Gemini for the report.
   Future<Map<String, dynamic>> createReport(

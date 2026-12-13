@@ -1,4 +1,4 @@
-import 'theme/app_background.dart';
+import 'theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -13,13 +13,15 @@ class SignInScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AppBackground.main(child: Scaffold(
-      body: LayoutBuilder(
+    return Scaffold(
+      body: DecoratedBox(
+        decoration: brandBackdrop,
+        child: LayoutBuilder(
         builder: (context, constraints) {
           final sw = constraints.maxWidth;
           final sh = constraints.maxHeight;
 
-          final panelHeight = sh * 0.35;
+          final panelHeight = (sh * 0.35).clamp(290.0, double.infinity);
 
           return Stack(
             children: [
@@ -37,13 +39,10 @@ class SignInScreen extends StatelessWidget {
                   children: [
                     // The logo already carries the name.
                     Flexible(
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(28),
-                        child: Image.asset(
-                          'assets/logo.png',
-                          fit: BoxFit.contain,
-                          semanticLabel: 'FitNova, AI fitness and nutrition',
-                        ),
+                      child: Image.asset(
+                        'assets/logo.png',
+                        fit: BoxFit.contain,
+                        semanticLabel: 'FitNova, AI fitness and nutrition',
                       ),
                     ),
                   ],
@@ -59,7 +58,7 @@ class SignInScreen extends StatelessWidget {
                 child: Container(
                   padding: EdgeInsets.symmetric(horizontal: sw * 0.055),
                   decoration: const BoxDecoration(
-                    color: forest,
+                    color: white,
                     borderRadius: BorderRadius.only(
                       topLeft: Radius.circular(40),
                       topRight: Radius.circular(40),
@@ -78,7 +77,7 @@ class SignInScreen extends StatelessWidget {
                           style: GoogleFonts.inter(
                             fontSize: (sw * 0.073).clamp(23.0, 32.0),
                             fontWeight: FontWeight.w700,
-                            color: white,
+                            color: forest,
                           ),
                         ),
 
@@ -91,7 +90,7 @@ class SignInScreen extends StatelessWidget {
                           style: GoogleFonts.inter(
                             fontSize: (sw * 0.038).clamp(13.0, 17.0),
                             fontWeight: FontWeight.w500,
-                            color: white,
+                            color: const Color(0xFF6B7280),
                             height: 1.45,
                           ),
                         ),
@@ -140,7 +139,8 @@ class SignInScreen extends StatelessWidget {
           );
         },
       ),
-    ));
+      ),
+    );
   }
 
   Widget _buildButton({
@@ -155,8 +155,8 @@ class SignInScreen extends StatelessWidget {
       child: ElevatedButton(
         onPressed: onPressed,
         style: ElevatedButton.styleFrom(
-          backgroundColor: white,
-          foregroundColor: forest,
+          backgroundColor: forest,
+          foregroundColor: white,
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(10),

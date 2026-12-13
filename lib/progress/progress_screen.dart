@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:printing/printing.dart';
+
+import '../utils/pdf_report.dart';
 
 import '../navigation/main_tab.dart';
 import '../theme/app_background.dart';
 import '../theme/app_theme.dart';
-import '../widgets/app_nav_bar.dart';
 import '../widgets/design.dart';
 import '../widgets/tracker.dart';
 import 'analytics.dart';
@@ -38,6 +40,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
   Object? _error;
   bool _loading = false;
   int _request = 0;
+  bool _exporting = false;
 
   @override
   void initState() {
@@ -107,14 +110,76 @@ class _ProgressScreenState extends State<ProgressScreen> {
     _load();
   }
 
+  Future<void> _download() async {
+    final data = _data;
+    if (data == null || _exporting) return;
+    setState(() => _exporting = true);
+    try {
+      final name = 'FitNova-progress-${dayKey(data.period.end)}.pdf';
+      await Printing.sharePdf(
+        bytes: await buildProgressPdf(data),
+        filename: name,
+      );
+    } catch (e) {
+      debugPrint('Report export failed: $e');
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Could not create the PDF report.')),
+        );
+      }
+    }
+    if (mounted) setState(() => _exporting = false);
+  }
+
   @override
   Widget build(BuildContext context) {
+    final format = DateFormat('d MMM');
     return AppBackground.main(
       child: DefaultTabController(
         length: 3,
+        // The bottom navigation belongs to the main screen around this one.
         child: Scaffold(
           appBar: AppBar(
-            title: const Text('Progress'),
+            automaticallyImplyLeading: false,
+            titleSpacing: 16,
+            title: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text('Progress'),
+                Text(
+                  '${format.format(_period.start)} – ${format.format(_period.end)}',
+                  style: mutedStyle,
+                ),
+              ],
+            ),
+            actions: [
+              PopupMenuButton<String>(
+                tooltip: 'Choose period',
+                onSelected: _pick,
+                itemBuilder: (_) => [
+                  for (final range in [..._ranges.keys, 'Custom'])
+                    CheckedPopupMenuItem(
+                      value: range,
+                      checked: range == _range,
+                      child: Text(range),
+                    ),
+                ],
+                child: Chip(
+                  avatar: const Icon(Icons.calendar_month, size: 16),
+                  label: Text(_range, style: const TextStyle(fontSize: 12)),
+                ),
+              ),
+              IconButton(
+                tooltip: 'Download PDF report',
+                onPressed: _data == null || _exporting ? null : _download,
+                icon: _exporting
+                    ? const SizedBox.square(
+                        dimension: 20,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Icon(Icons.download_rounded),
+              ),
+            ],
             bottom: const TabBar(
               labelColor: AppColors.primary,
               unselectedLabelColor: AppColors.muted,
@@ -126,10 +191,8 @@ class _ProgressScreenState extends State<ProgressScreen> {
               ],
             ),
           ),
-          bottomNavigationBar: const AppNavBar(),
           body: Column(
             children: [
-              _filters(),
               if (_loading && _data != null)
                 const LinearProgressIndicator(minHeight: 2),
               Expanded(child: _body()),
@@ -137,37 +200,6 @@ class _ProgressScreenState extends State<ProgressScreen> {
           ),
         ),
       ),
-    );
-  }
-
-  Widget _filters() {
-    final format = DateFormat('d MMM yyyy');
-    return Column(
-      children: [
-        SizedBox(
-          height: 46,
-          child: ListView(
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            children: [
-              for (final range in [..._ranges.keys, 'Custom'])
-                Padding(
-                  padding: const EdgeInsets.only(right: 6, top: 6),
-                  child: ChoiceChip(
-                    label: Text(range, style: const TextStyle(fontSize: 12)),
-                    selected: range == _range,
-                    onSelected: (_) => _pick(range),
-                  ),
-                ),
-            ],
-          ),
-        ),
-        Text(
-          '${format.format(_period.start)} – ${format.format(_period.end)}',
-          style: mutedStyle,
-        ),
-        const SizedBox(height: 4),
-      ],
     );
   }
 
@@ -193,12 +225,9 @@ class _ProgressScreenState extends State<ProgressScreen> {
 
     return TabBarView(
       children: [
-        for (final tab in [
-          OverallTab(data),
-          DietTab(data),
-          WorkoutTab(data),
-        ])
-          RefreshIndicator(onRefresh: _load, child: tab),
+        OverallTab(data, onRefresh: _load),
+        DietTab(data, onRefresh: _load),
+        WorkoutTab(data, onRefresh: _load),
       ],
     );
   }

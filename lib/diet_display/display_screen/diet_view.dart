@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../theme/app_theme.dart';
 import '../../utils/plan_data.dart';
 import '../../widgets/design.dart';
 import '../../widgets/tracker.dart';
@@ -10,25 +9,47 @@ class DietView extends StatelessWidget {
   final List<Map<String, dynamic>> meals;
   final Map<String, dynamic> dailyTarget;
   final Set<String> done;
-  final ValueChanged<Map<String, dynamic>> onMeal;
   final VoidCallback onGenerate;
   final VoidCallback onAllMeals;
   final List<Widget> more;
+
+  /// Today's saved meal entries, including edits and extra food. Null when
+  /// they could not be loaded; the ticks on this device are used then.
+  final List<Map<String, dynamic>>? logged;
+
+  /// Where meals are ticked off and water is added.
+  final List<Widget> log;
 
   const DietView({
     super.key,
     required this.meals,
     required this.dailyTarget,
     required this.done,
-    required this.onMeal,
-    required this.onGenerate,
+        required this.onGenerate,
     required this.onAllMeals,
     this.more = const [],
+    this.logged,
+    this.log = const [],
   });
 
-  double _eaten(String key) => meals
-      .where((m) => done.contains(mealId(m)))
-      .fold(0, (sum, m) => sum + amount(m[key]));
+  static const _columns = {
+    'calories': 'calories',
+    'protein': 'protein_g',
+    'carbs': 'carbs_g',
+    'fat': 'fat_g',
+  };
+
+  double _eaten(String key) {
+    final rows = logged;
+    if (rows != null) {
+      return rows
+          .where((r) => r['status'] == 'completed')
+          .fold(0, (sum, r) => sum + amount(r[_columns[key]]));
+    }
+    return meals
+        .where((m) => done.contains(mealId(m)))
+        .fold(0, (sum, m) => sum + amount(m[key]));
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -73,59 +94,28 @@ class DietView extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 14),
-        PrimaryButton('Generate my meals', onPressed: onGenerate),
-        if (meals.isNotEmpty) ...[
-          const SizedBox(height: 14),
-          Row(
-            children: [
-              Text("Today's Recipes", style: headingStyle.copyWith(fontSize: 17)),
-              const Spacer(),
-              IconButton(
+        ...log,
+        Row(
+          children: [
+            Expanded(
+              child: PrimaryButton('Generate my meals', onPressed: onGenerate),
+            ),
+            if (meals.isNotEmpty) ...[
+              const SizedBox(width: 10),
+              IconButton.outlined(
                 tooltip: 'Full meal plan',
-                icon: const Icon(Icons.arrow_forward),
+                icon: const Icon(Icons.calendar_view_day_outlined),
                 onPressed: onAllMeals,
               ),
             ],
-          ),
-          GridView.count(
-            padding: EdgeInsets.zero,
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            crossAxisCount: 2,
-            mainAxisSpacing: 12,
-            crossAxisSpacing: 12,
-            childAspectRatio: 0.88,
-            children: [for (final meal in meals) _tile(meal)],
-          ),
-        ],
+          ],
+        ),
         if (more.isNotEmpty) ...[
           const SizedBox(height: 20),
           Text('More', style: headingStyle.copyWith(fontSize: 17)),
           const SizedBox(height: 10),
           ...more,
         ],
-      ],
-    );
-  }
-
-  Widget _tile(Map<String, dynamic> meal) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Expanded(
-          child: SoftCard(
-            padding: EdgeInsets.zero,
-            onTap: () => onMeal(meal),
-            child: SizedBox.expand(child: Photo(meal['imageUrl']?.toString())),
-          ),
-        ),
-        const SizedBox(height: 6),
-        Text(
-          '${meal['title'] ?? meal['type'] ?? ''}',
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: const TextStyle(fontSize: 12, color: AppColors.ink),
-        ),
       ],
     );
   }

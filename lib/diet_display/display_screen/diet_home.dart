@@ -6,6 +6,9 @@ import '../../navigation/main_tab.dart';
 import '../../planner_screens/diet/hair.dart';
 import '../../planner_screens/diet/skin.dart';
 import '../../planner_screens/meal_plan_setup.dart';
+import '../../progress/analytics.dart' show waterMl;
+import '../../progress/repository.dart';
+import '../../progress/today_log.dart';
 import '../../services/daily_log.dart';
 import '../../services/supabase_service.dart';
 import '../../utils/plan_data.dart';
@@ -31,17 +34,20 @@ class _DietHomeState extends State<DietHome> {
   Map<String, dynamic>? _plan;
   bool _loading = true;
   bool _failed = false;
+  ({Rows meals, Rows water, double? waterTarget})? _today;
 
   @override
   void initState() {
     super.initState();
     mainTab.addListener(_onTab);
+    ProgressRepository.revision.addListener(_loadToday);
     _load();
   }
 
   @override
   void dispose() {
     mainTab.removeListener(_onTab);
+    ProgressRepository.revision.removeListener(_loadToday);
     super.dispose();
   }
 
@@ -49,10 +55,20 @@ class _DietHomeState extends State<DietHome> {
     if (mainTab.value == 1) _load();
   }
 
+  Future<void> _loadToday() async {
+    try {
+      final today = await ProgressRepository.instance.todayDiet();
+      if (mounted) setState(() => _today = today);
+    } catch (e) {
+      debugPrint('Meal log unavailable: $e');
+    }
+  }
+
   Future<void> _load() async {
     try {
       final uid = Supabase.instance.client.auth.currentUser!.id;
       await DailyLog.load();
+      await _loadToday();
       final plan = await _service.getMealPlan(uid);
       if (!mounted) return;
       setState(() {
@@ -107,7 +123,20 @@ class _DietHomeState extends State<DietHome> {
               meals: mealsOf(day),
               dailyTarget: asMap(day['dailyTarget']),
               done: done,
-              onMeal: (meal) => _push(MealRecipeScreen(meal: meal)),
+              logged: _today?.meals,
+              log: [
+                TodayMeals(
+                  meals: mealsOf(day),
+                  logged: _today?.meals ?? const [],
+                  onOpen: (meal) => _push(MealRecipeScreen(meal: meal)),
+                ),
+                TodayWater(
+                  entries: _today?.water ?? const [],
+                  target:
+                      _today?.waterTarget ??
+                      waterMl(asMap(day['dailyTarget'])['water'])?.toDouble(),
+                ),
+              ],
               onGenerate: () => _push(const MealPlanSetup()),
               onAllMeals: () => _push(const DailyMeal()),
               more: [
