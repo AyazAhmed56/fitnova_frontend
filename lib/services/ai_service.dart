@@ -1,13 +1,11 @@
 import 'dart:convert';
 
-import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:fitnova/services/gemini_client.dart';
 import 'package:fitnova/diet_display/services/meal_image_service.dart';
 import 'package:fitnova/models/user_profile_model.dart';
 import 'package:http/http.dart' as http;
 
 class AIService {
-  String get dietApiKey => dotenv.get('GEMINI_API_KEY_DIET');
-
   static const String _model = 'gemini-2.5-flash';
 
   Future<Map<String, dynamic>> generateMealPlan(
@@ -15,31 +13,25 @@ class AIService {
   ) async {
     final dietPrompt = _buildDietPrompt(profile);
 
-    final url = Uri.parse(
-      'https://generativelanguage.googleapis.com/v1beta/models/'
-      '$_model:generateContent?key=$dietApiKey',
-    );
-
-    final response = await http
-        .post(
-          url,
-          headers: const {'Content-Type': 'application/json'},
-          body: jsonEncode({
-            'contents': [
-              {
-                'parts': [
-                  {'text': dietPrompt},
-                ],
-              },
+    final response = await postGemini(
+      purpose: 'diet',
+      keyName: 'GEMINI_API_KEY_DIET',
+      model: _model,
+      body: jsonEncode({
+        'contents': [
+          {
+            'parts': [
+              {'text': dietPrompt},
             ],
-            'generationConfig': {
-              'temperature': 0.3,
-              'responseMimeType': 'application/json',
-              'maxOutputTokens': 100000,
-            },
-          }),
-        )
-        .timeout(const Duration(minutes: 2));
+          },
+        ],
+        'generationConfig': {
+          'temperature': 0.3,
+          'responseMimeType': 'application/json',
+          'maxOutputTokens': 100000,
+        },
+      }),
+    ).timeout(const Duration(minutes: 2));
 
     if (response.statusCode == 503) {
       throw Exception(

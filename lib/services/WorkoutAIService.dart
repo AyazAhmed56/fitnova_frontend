@@ -2,14 +2,12 @@ import 'workout_fill.dart';
 import 'dart:convert';
 
 import 'package:fitnova/models/user_profile_model.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:fitnova/services/gemini_client.dart';
 import 'package:http/http.dart' as http;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class WorkoutAIService {
   WorkoutAIService();
-
-  String get workoutApiKey => dotenv.get('GEMINI_API_KEY_WORKOUT');
 
   static const String _model = 'gemini-2.5-flash';
 
@@ -217,37 +215,31 @@ class WorkoutAIService {
 
   // GEMINI REQUEST
   Future<http.Response> _callGemini(String prompt) async {
-    final url = Uri.parse(
-      'https://generativelanguage.googleapis.com/v1beta/models/'
-      '$_model:generateContent?key=$workoutApiKey',
-    );
-
     http.Response? lastResponse;
 
     for (int attempt = 1; attempt <= 2; attempt++) {
       try {
         final stopwatch = Stopwatch()..start();
 
-        final response = await http
-            .post(
-              url,
-              headers: const {'Content-Type': 'application/json'},
-              body: jsonEncode({
-                'contents': [
-                  {
-                    'parts': [
-                      {'text': prompt},
-                    ],
-                  },
+        final response = await postGemini(
+          purpose: 'workout',
+          keyName: 'GEMINI_API_KEY_WORKOUT',
+          model: _model,
+          body: jsonEncode({
+            'contents': [
+              {
+                'parts': [
+                  {'text': prompt},
                 ],
-                'generationConfig': {
-                  'temperature': 0.2,
-                  'responseMimeType': 'application/json',
-                  'maxOutputTokens': _maxOutputTokens,
-                },
-              }),
-            )
-            .timeout(_requestTimeout);
+              },
+            ],
+            'generationConfig': {
+              'temperature': 0.2,
+              'responseMimeType': 'application/json',
+              'maxOutputTokens': _maxOutputTokens,
+            },
+          }),
+        ).timeout(_requestTimeout);
 
         stopwatch.stop();
 
