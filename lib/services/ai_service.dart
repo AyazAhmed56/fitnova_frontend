@@ -113,7 +113,6 @@ Age: ${profile.age}; gender: ${profile.gender}
 Height: ${profile.height} cm; weight: ${profile.weight} kg
 Goal: ${profile.goal}; target weight: ${profile.targetWeight}; duration: ${profile.durationMonths} months
 Medical records/restrictions: ${profile.medical}
-Current state: ${profile.state}; native/birth state: ${profile.nativeState}
 Muscle gain target: ${profile.muscleGainTarget}
 Strength goal: ${profile.strengthGoal}; primary lift: ${profile.primaryLift}; rep range: ${profile.repRange}
 Endurance goal: ${profile.enduranceGoal}; cardio preference: ${profile.cardioPreference}
@@ -152,7 +151,6 @@ CORE PERSONALIZATION
 9. Prefer affordable, widely available Indian ingredients: dal, chana, rajma, eggs, milk/curd, seasonal vegetables and fruit, rice, roti, poha, upma, peanuts, and locally common grains.
 10. Avoid premium imported foods and supplements such as whey protein, avocado, kiwi, dragon fruit, and specialty products unless the user's budget clearly allows them and preferences support them. Never use implausible quantities such as kilograms of paneer per day.
 11. Fit the plan comfortably within the user's daily/monthly budget. Reuse ingredients across both days to reduce cost and waste. Do not claim exact local prices.
-12. Use current and native state to select familiar regional dishes where possible without stereotyping.
 13. Age can guide food style but does not determine taste. Healthier homemade versions of familiar foods (such as wraps, burgers, pizza, chilli paneer, soya/chicken dishes, fries, or momos) may be used for teens/young adults only when appropriate, affordable, and compatible. Familiar dal, sabzi, roti, rice, khichdi, curd, and softer foods may suit some older adults.
 14. Use body goal and experience cautiously; do not base calories or macros on body-type labels alone.
 15. Use goal-specific fields only when relevant:

@@ -22,48 +22,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   final phoneController = TextEditingController();
   final medicalController = TextEditingController();
 
-  static const List<String> indianStatesAndUTs = [
-    'Andhra Pradesh',
-    'Arunachal Pradesh',
-    'Assam',
-    'Bihar',
-    'Chhattisgarh',
-    'Goa',
-    'Gujarat',
-    'Haryana',
-    'Himachal Pradesh',
-    'Jharkhand',
-    'Karnataka',
-    'Kerala',
-    'Madhya Pradesh',
-    'Maharashtra',
-    'Manipur',
-    'Meghalaya',
-    'Mizoram',
-    'Nagaland',
-    'Odisha',
-    'Punjab',
-    'Rajasthan',
-    'Sikkim',
-    'Tamil Nadu',
-    'Telangana',
-    'Tripura',
-    'Uttar Pradesh',
-    'Uttarakhand',
-    'West Bengal',
-    'Andaman and Nicobar Islands',
-    'Chandigarh',
-    'Dadra and Nagar Haveli and Daman and Diu',
-    'Delhi (National Capital Territory)',
-    'Jammu and Kashmir',
-    'Ladakh',
-    'Lakshadweep',
-    'Puducherry',
-  ];
-
   String? gender;
-  String? currentState;
-  String? nativeState;
 
   bool isLoading = true;
   bool isSaving = false;
@@ -98,12 +57,6 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
         phoneController.text = data.phone == 0 ? '' : data.phone.toString();
         medicalController.text = data.medical;
         gender = data.gender.isNotEmpty ? data.gender : null;
-        currentState = indianStatesAndUTs.contains(data.state)
-            ? data.state
-            : null;
-        nativeState = indianStatesAndUTs.contains(data.nativeState)
-            ? data.nativeState
-            : null;
       }
     } catch (e) {
       if (mounted) {
@@ -137,8 +90,6 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
         'height': double.parse(heightController.text.trim()),
         'weight': double.parse(weightController.text.trim()),
         'phone': int.parse(phoneController.text.trim()),
-        'state': currentState,
-        'native_state': nativeState,
         'medical': medicalController.text.trim(),
       });
 
@@ -471,49 +422,6 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                             }
                             return null;
                           },
-                        ),
-
-                        _sectionTitle('LOCATION INFORMATION'),
-                        _dropdown<String>(
-                          label: 'Current State / UT',
-                          icon: Icons.location_on_outlined,
-                          value: currentState,
-                          items: indianStatesAndUTs
-                              .map(
-                                (state) => DropdownMenuItem(
-                                  value: state,
-                                  child: Text(
-                                    state,
-                                    overflow: TextOverflow.ellipsis,
-                                  ),
-                                ),
-                              )
-                              .toList(),
-                          onChanged: (value) =>
-                              setState(() => currentState = value),
-                          validator: (value) => value == null
-                              ? 'Select your current state'
-                              : null,
-                        ),
-                        _dropdown<String>(
-                          label: 'Native State / UT',
-                          icon: Icons.home_outlined,
-                          value: nativeState,
-                          items: indianStatesAndUTs
-                              .map(
-                                (state) => DropdownMenuItem(
-                                  value: state,
-                                  child: Text(
-                                    state,
-                                    overflow: TextOverflow.ellipsis,
-                                  ),
-                                ),
-                              )
-                              .toList(),
-                          onChanged: (value) =>
-                              setState(() => nativeState = value),
-                          validator: (value) =>
-                              value == null ? 'Select your native state' : null,
                         ),
 
                         _sectionTitle('MEDICAL INFORMATION'),

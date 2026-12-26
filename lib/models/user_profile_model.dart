@@ -8,8 +8,6 @@ class UserProfileModel {
   final double weight;
   final String medical;
   final int phone;
-  final String state;
-  final String nativeState;
 
   final String goal;
   final double targetWeight;
@@ -93,8 +91,6 @@ class UserProfileModel {
     required this.weight,
     required this.medical,
     required this.phone,
-    required this.state,
-    required this.nativeState,
 
     required this.goal,
     required this.targetWeight,
@@ -167,8 +163,6 @@ class UserProfileModel {
       'gender': gender,
       'height': height,
       'weight': weight,
-      'current_state': state,
-      'native_state': nativeState,
       'medical': medical,
       'goal': goal,
       'target_weight': targetWeight,
@@ -269,9 +263,7 @@ class UserProfileModel {
 
       weight: _toDouble(json['weight']),
 
-      state: json['current_state']?.toString() ?? '',
 
-      nativeState: json['native_state']?.toString() ?? '',
 
       medical: json['medical']?.toString() ?? '',
 
