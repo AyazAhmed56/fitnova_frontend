@@ -1,11 +1,11 @@
-import '../../theme/app_background.dart';
-import 'package:fitnova/models/onboarding_data.dart';
-import 'package:fitnova/models/selection_item.dart';
-import 'package:fitnova/diet_display/widgets/selection_card.dart';
-import 'package:fitnova/diet_display/widgets/selection_chip.dart';
-import 'package:fitnova/planner_screens/plangenerator.dart';
 import 'package:flutter/material.dart';
-import '../../widgets/home_back_button.dart';
+
+import '../../diet_display/widgets/selection_chip.dart';
+import '../../models/onboarding_data.dart';
+import '../../models/selection_item.dart';
+import '../../widgets/image_choice.dart';
+import '../../widgets/question_flow.dart';
+import '../plangenerator.dart';
 
 class HairScreen extends StatefulWidget {
   const HairScreen({super.key});
@@ -16,337 +16,110 @@ class HairScreen extends StatefulWidget {
 
 class _HairScreenState extends State<HairScreen> {
   final data = OnboardingData.instance;
+  String _hair = '';
+  String _scalp = '';
+  final Set<String> _concerns = {};
+  late final String _folder;
 
-  String selectedHairType = "";
-
-  String selectedScalpType = "";
-
-  Set<String> selectedConcerns = {};
-
-  late final String genderFolder;
+  static const _options = [
+    'Hair Fall',
+    'Dandruff',
+    'Dry Hair',
+    'Oily Hair',
+    'Frizzy Hair',
+    'Split Ends',
+    'Thin Hair',
+    'Slow Growth',
+    'Damaged Hair',
+  ];
 
   @override
   void initState() {
     super.initState();
-
-    selectedHairType = data.hairType;
-
-    selectedScalpType = data.scalpType;
-
-    selectedConcerns = data.hairConcerns.toSet();
-
-    genderFolder = data.gender.toLowerCase() == "female" ? "female" : "male";
+    _hair = data.hairType;
+    _scalp = data.scalpType;
+    _concerns.addAll(data.hairConcerns);
+    _folder = data.gender.toLowerCase() == 'female' ? 'female' : 'male';
   }
 
-  List<SelectionItem> get hairTypes => [
-    SelectionItem(
-      title: "Straight",
-      image: "assets/hair/$genderFolder/straight.png",
-    ),
-    SelectionItem(title: "Wavy", image: "assets/hair/$genderFolder/wavy.png"),
-    SelectionItem(title: "Curly", image: "assets/hair/$genderFolder/curly.png"),
-    SelectionItem(title: "Coily", image: "assets/hair/$genderFolder/coily.png"),
+  List<SelectionItem> get _hairTypes => [
+    for (final t in ['Straight', 'Wavy', 'Curly', 'Coily'])
+      SelectionItem(
+        title: t,
+        image: 'assets/hair/$_folder/${t.toLowerCase()}.png',
+      ),
   ];
 
-  final List<SelectionItem> scalpTypes = [
-    SelectionItem(title: "Normal", image: "assets/hair/scalp/normal.png"),
-    SelectionItem(title: "Dry", image: "assets/hair/scalp/dry.png"),
-    SelectionItem(title: "Oily", image: "assets/hair/scalp/oily.png"),
-    SelectionItem(title: "Sensitive", image: "assets/hair/scalp/sensitive.png"),
+  List<SelectionItem> get _scalpTypes => [
+    for (final t in ['Normal', 'Dry', 'Oily', 'Sensitive'])
+      SelectionItem(
+        title: t,
+        image: 'assets/hair/scalp/${t.toLowerCase()}.png',
+      ),
   ];
 
-  final List<String> concerns = [
-    "Hair Fall",
-    "Dandruff",
-    "Dry Hair",
-    "Oily Hair",
-    "Frizzy Hair",
-    "Split Ends",
-    "Thin Hair",
-    "Slow Growth",
-    "Damaged Hair",
-  ];
+  void _go() {
+    data.hairType = _hair;
+    data.scalpType = _scalp;
+    data.hairConcerns = _concerns.toList();
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => const PlanGenerator(mode: PlanGenerationMode.hair),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
-    return AppBackground.diet(child: Scaffold(
-      appBar: AppBar(
-        leading: const HomeBackButton(),
-        title: const Text("Information Details"),
-        centerTitle: true,
-      ),
-
-      body: SafeArea(
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            final screenW = constraints.maxWidth;
-            final sh = constraints.maxHeight;
-            // Cap content width on tablet/web so it doesn't stretch full width,
-            // and use that capped width as the basis for proportional sizing.
-            final sw = screenW > 600 ? 600.0 : screenW;
-
-            return Center(
-              child: ConstrainedBox(
-                constraints: BoxConstraints(maxWidth: sw),
-                child: SingleChildScrollView(
-                  padding: EdgeInsets.all(sw * .05),
-
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            "Hair & Scalp Profile",
-                            style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                              fontSize: sw * .065,
-                            ),
-                          ),
-                          GestureDetector(
-                            onTap: () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (_) => const PlanGenerator(
-                                    mode: PlanGenerationMode.hair,
-                                  ),
-                                ),
-                              );
-                            },
-                            child: Text(
-                              'Skip',
-                              style: TextStyle(
-                                fontSize: sw * 0.055,
-                                fontWeight: FontWeight.w300,
-                                color: Colors.grey.shade700,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-
-                      SizedBox(height: sh * .01),
-
-                      Center(
-                        child: Text(
-                          "Tell us about your hair",
-                          style: TextStyle(
-                            color: Colors.grey.shade600,
-                            fontSize: sw * .04,
-                          ),
-                        ),
-                      ),
-
-                      SizedBox(height: sh * .035),
-
-                      Text(
-                        "Hair Type",
-                        style: TextStyle(
-                          fontSize: sw * .05,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-
-                      SizedBox(height: sh * .02),
-
-                      GridView.builder(
-                        shrinkWrap: true,
-
-                        physics: const NeverScrollableScrollPhysics(),
-
-                        itemCount: hairTypes.length,
-
-                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 2,
-                          crossAxisSpacing: sw * .04,
-                          mainAxisSpacing: sw * .04,
-                          childAspectRatio: .82,
-                        ),
-
-                        itemBuilder: (context, index) {
-                          final hair = hairTypes[index];
-
-                          return SelectionCard(
-                            title: hair.title,
-                            image: hair.image,
-
-                            selected: selectedHairType == hair.title,
-
-                            onTap: () {
-                              setState(() {
-                                selectedHairType = hair.title;
-                              });
-                            },
-                          );
-                        },
-                      ),
-
-                      SizedBox(height: sh * .04),
-
-                      Text(
-                        "Scalp Type",
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: sw * .05,
-                        ),
-                      ),
-
-                      SizedBox(height: sh * .02),
-
-                      GridView.builder(
-                        shrinkWrap: true,
-
-                        physics: const NeverScrollableScrollPhysics(),
-
-                        itemCount: scalpTypes.length,
-
-                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 2,
-                          crossAxisSpacing: sw * .04,
-                          mainAxisSpacing: sw * .04,
-                          childAspectRatio: .82,
-                        ),
-
-                        itemBuilder: (context, index) {
-                          final scalp = scalpTypes[index];
-
-                          return SelectionCard(
-                            title: scalp.title,
-
-                            image: scalp.image,
-
-                            selected: selectedScalpType == scalp.title,
-
-                            onTap: () {
-                              setState(() {
-                                selectedScalpType = scalp.title;
-                              });
-                            },
-                          );
-                        },
-                      ),
-
-                      SizedBox(height: sh * .04),
-
-                      Text(
-                        "Hair Concerns",
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: sw * .05,
-                        ),
-                      ),
-
-                      SizedBox(height: sh * .015),
-
-                      Wrap(
-                        spacing: sw * .025,
-                        runSpacing: sh * .015,
-
-                        children: concerns.map((concern) {
-                          final bool selected = selectedConcerns.contains(
-                            concern,
-                          );
-
-                          return SelectionChip(
-                            title: concern,
-                            selected: selected,
-
-                            onTap: () {
-                              setState(() {
-                                if (selected) {
-                                  selectedConcerns.remove(concern);
-                                } else {
-                                  selectedConcerns.add(concern);
-                                }
-                              });
-                            },
-                          );
-                        }).toList(),
-                      ),
-
-                      SizedBox(height: sh * .05),
-
-                      SizedBox(
-                        width: double.infinity,
-                        height: sh * .065,
-
-                        child: ElevatedButton(
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF235844),
-
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(16),
-                            ),
-                          ),
-
-                          onPressed: () {
-                            if (selectedHairType.isEmpty) {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                  content: Text(
-                                    "Please select your hair type.",
-                                  ),
-                                ),
-                              );
-
-                              return;
-                            }
-
-                            if (selectedScalpType.isEmpty) {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                  content: Text(
-                                    "Please select your scalp type.",
-                                  ),
-                                ),
-                              );
-
-                              return;
-                            }
-
-                            data.hairType = selectedHairType;
-
-                            data.scalpType = selectedScalpType;
-
-                            data.hairConcerns = selectedConcerns.toList();
-
-                            Navigator.push(
-                              context,
-
-                              MaterialPageRoute(
-                                builder: (_) => const PlanGenerator(
-                                  mode: PlanGenerationMode.hair,
-                                ),
-                              ),
-                            );
-                          },
-
-                          child: Text(
-                            "Next",
-
-                            style: TextStyle(
-                              color: Colors.white,
-
-                              fontWeight: FontWeight.w600,
-
-                              fontSize: sw * .043,
-                            ),
-                          ),
-                        ),
-                      ),
-
-                      SizedBox(height: sh * .03),
-                    ],
-                  ),
-                ),
-              ),
-            );
-          },
+    return QuestionFlow(
+      label: 'Hair profile',
+      finishLabel: 'Next',
+      onFinish: _go,
+      steps: [
+        QStep(
+          title: "What's your hair type?",
+          auto: true,
+          builder: (context, next) => ImageChoice(
+            items: _hairTypes,
+            value: _hair,
+            onPick: (v) {
+              setState(() => _hair = v);
+              next();
+            },
+          ),
         ),
-      ),
-    ));
+        QStep(
+          title: "What's your scalp type?",
+          auto: true,
+          builder: (context, next) => ImageChoice(
+            items: _scalpTypes,
+            value: _scalp,
+            onPick: (v) {
+              setState(() => _scalp = v);
+              next();
+            },
+          ),
+        ),
+        QStep(
+          title: 'Any hair concerns?',
+          hint: 'Optional. Select all that apply.',
+          builder: (context, next) => Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final c in _options)
+                SelectionChip(
+                  title: c,
+                  selected: _concerns.contains(c),
+                  onTap: () => setState(() {
+                    if (!_concerns.remove(c)) _concerns.add(c);
+                  }),
+                ),
+            ],
+          ),
+        ),
+      ],
+    );
   }
 }

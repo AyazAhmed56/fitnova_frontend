@@ -17,13 +17,22 @@ class AppNavBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: Colors.white,
-      elevation: 12,
-      shadowColor: const Color(0x3314342A),
-      borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-      child: SafeArea(
-        top: false,
+    return SafeArea(
+      top: false,
+      child: Container(
+        margin: const EdgeInsets.fromLTRB(12, 0, 12, 10),
+        decoration: BoxDecoration(
+          color: AppColors.card,
+          borderRadius: BorderRadius.circular(26),
+          border: Border.all(color: AppColors.border),
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.glow,
+              blurRadius: 24,
+              offset: const Offset(0, 8),
+            ),
+          ],
+        ),
         child: ValueListenableBuilder<int>(
           valueListenable: mainTab,
           builder: (context, current, _) => SizedBox(
@@ -41,39 +50,65 @@ class AppNavBar extends StatelessWidget {
   }
 
   Widget _item(BuildContext context, int i, bool selected) {
-    final color = selected ? AppColors.primary : AppColors.muted;
+    final color = selected ? AppColors.onPrimary : AppColors.muted;
 
     return Semantics(
       selected: selected,
       button: true,
+      label: _items[i].$3,
       child: InkWell(
+        borderRadius: BorderRadius.circular(22),
         onTap: () => openTab(context, i),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-              decoration: BoxDecoration(
-                color: selected ? AppColors.tint : Colors.transparent,
-                borderRadius: BorderRadius.circular(16),
-              ),
-              child: Icon(
-                selected ? _items[i].$2 : _items[i].$1,
-                size: 23,
-                color: color,
-              ),
+        child: Center(
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 260),
+            curve: Curves.easeOutCubic,
+            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
+            decoration: BoxDecoration(
+              gradient: selected
+                  ? LinearGradient(
+                      colors: [
+                        AppColors.primary,
+                        Color.lerp(AppColors.primary, AppColors.accent, 0.45)!,
+                      ],
+                    )
+                  : null,
+              borderRadius: BorderRadius.circular(20),
+              boxShadow: selected
+                  ? [
+                      BoxShadow(
+                        color: AppColors.primary.withValues(alpha: 0.4),
+                        blurRadius: 12,
+                        offset: const Offset(0, 4),
+                      ),
+                    ]
+                  : null,
             ),
-            const SizedBox(height: 3),
-            Text(
-              _items[i].$3,
-              maxLines: 1,
-              style: TextStyle(
-                fontSize: 11,
-                fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-                color: color,
-              ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                AnimatedScale(
+                  scale: selected ? 1.12 : 1,
+                  duration: const Duration(milliseconds: 260),
+                  child: Icon(
+                    selected ? _items[i].$2 : _items[i].$1,
+                    size: 22,
+                    color: color,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  _items[i].$3,
+                  maxLines: 1,
+                  style: TextStyle(
+                    fontSize: 10,
+                    fontWeight: selected ? FontWeight.w800 : FontWeight.w500,
+                    color: color,
+                  ),
+                ),
+              ],
             ),
-          ],
+          ),
         ),
       ),
     );

@@ -39,7 +39,7 @@ class SkinCareCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              const Icon(Icons.auto_awesome, color: AppColors.primary),
+              Icon(Icons.auto_awesome, color: AppColors.primary),
 
               SizedBox(width: sw * .02),
 

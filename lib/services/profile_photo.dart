@@ -1,0 +1,172 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+import '../theme/app_theme.dart';
+
+/// Profile photo kept in the private `profile-photos` storage bucket at
+/// `<user id>/avatar.jpg` (see supabase/migrations/002_profile_photos.sql).
+/// No profile column is needed, so a missing migration cannot break profiles.
+class ProfilePhoto {
+  static const bucket = 'profile-photos';
+  static final ValueNotifier<int> version = ValueNotifier(0);
+
+  static SupabaseClient get _db => Supabase.instance.client;
+
+  static String? get _path {
+    final uid = _db.auth.currentUser?.id;
+    return uid == null ? null : '$uid/avatar.jpg';
+  }
+
+  /// Short-lived link to the current photo, or null when there is none.
+  static Future<String?> url() async {
+    final path = _path;
+    if (path == null) return null;
+    try {
+      return await _db.storage.from(bucket).createSignedUrl(path, 3600);
+    } catch (e) {
+      debugPrint('Profile photo url: $e');
+      return null;
+    }
+  }
+
+  /// Lets the user pick a photo and uploads it. Returns true when saved.
+  static Future<bool> pickAndUpload(
+    BuildContext context, {
+    ImageSource source = ImageSource.gallery,
+  }) async {
+    final path = _path;
+    if (path == null) return false;
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      final file = await ImagePicker().pickImage(
+        source: source,
+        maxWidth: 720,
+        maxHeight: 720,
+        imageQuality: 82,
+      );
+      if (file == null) return false;
+      final bytes = await file.readAsBytes();
+      await _db.storage
+          .from(bucket)
+          .uploadBinary(
+            path,
+            bytes,
+            fileOptions: const FileOptions(
+              upsert: true,
+              contentType: 'image/jpeg',
+            ),
+          );
+      version.value++;
+      return true;
+    } catch (e) {
+      debugPrint('Profile photo upload: $e');
+      messenger.showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Could not save the photo. Run the profile photo SQL in Supabase '
+            'first (002_profile_photos.sql).',
+          ),
+        ),
+      );
+      return false;
+    }
+  }
+
+  static Future<void> remove() async {
+    final path = _path;
+    if (path == null) return;
+    try {
+      await _db.storage.from(bucket).remove([path]);
+      version.value++;
+    } catch (e) {
+      debugPrint('Profile photo remove: $e');
+    }
+  }
+}
+
+/// Round avatar showing the saved photo, or an icon when there is none.
+class ProfileAvatar extends StatefulWidget {
+  final double radius;
+  final VoidCallback? onTap;
+  final bool editBadge;
+
+  const ProfileAvatar({
+    super.key,
+    this.radius = 40,
+    this.onTap,
+    this.editBadge = false,
+  });
+
+  @override
+  State<ProfileAvatar> createState() => _ProfileAvatarState();
+}
+
+class _ProfileAvatarState extends State<ProfileAvatar> {
+  String? _url;
+
+  @override
+  void initState() {
+    super.initState();
+    ProfilePhoto.version.addListener(_load);
+    _load();
+  }
+
+  @override
+  void dispose() {
+    ProfilePhoto.version.removeListener(_load);
+    super.dispose();
+  }
+
+  Future<void> _load() async {
+    final url = await ProfilePhoto.url();
+    if (mounted) setState(() => _url = url);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final r = widget.radius;
+    return GestureDetector(
+      onTap: widget.onTap,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          Container(
+            padding: const EdgeInsets.all(3),
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              gradient: LinearGradient(
+                colors: [AppColors.primary, AppColors.accent],
+              ),
+            ),
+            child: CircleAvatar(
+              radius: r,
+              backgroundColor: AppColors.tint,
+              backgroundImage: _url == null
+                  ? null
+                  : NetworkImage('$_url&v=${ProfilePhoto.version.value}'),
+              child: _url == null
+                  ? Icon(Icons.person_rounded, size: r, color: AppColors.muted)
+                  : null,
+            ),
+          ),
+          if (widget.editBadge)
+            Positioned(
+              right: 0,
+              bottom: 0,
+              child: CircleAvatar(
+                radius: r * 0.3,
+                backgroundColor: AppColors.primary,
+                child: Icon(
+                  Icons.camera_alt_rounded,
+                  size: r * 0.32,
+                  color: AppColors.onPrimary,
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}

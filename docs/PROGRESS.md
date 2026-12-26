@@ -90,3 +90,7 @@ Manual check after the migration:
 5. Save a workout with one exercise unticked: it saves as partial.
 6. Regenerate a plan: earlier history is still there.
 7. Sign in as a second user: nothing from the first account is visible.
+
+## Profile photos
+
+Run `supabase/migrations/002_profile_photos.sql` once in the Supabase SQL Editor. It creates the private `profile-photos` bucket with per-user policies.

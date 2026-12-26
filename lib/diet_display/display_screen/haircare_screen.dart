@@ -66,10 +66,10 @@ class _HairCareScreenState extends State<HairCareScreen> {
               leading: Container(
                 height: 44,
                 width: 44,
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   gradient: LinearGradient(
-                    colors: [Color(0xFF235844), Color(0xFF14342A)],
+                    colors: [AppColors.primary, Color(0xFF14342A)],
                   ),
                 ),
                 child: Icon(icon, color: Colors.white),
@@ -229,7 +229,7 @@ class _HairCareScreenState extends State<HairCareScreen> {
                               textAlign: TextAlign.center,
                               style: TextStyle(
                                 fontSize: sw * .04,
-                                color: Colors.grey.shade700,
+                                color: AppColors.muted,
                               ),
                             ),
                           ],

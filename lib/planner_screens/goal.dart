@@ -1,3 +1,4 @@
+import '../theme/app_theme.dart';
 import '../theme/app_background.dart';
 import 'package:fitnova/models/onboarding_data.dart';
 import 'package:fitnova/planner_screens/goaldetail.dart';
@@ -85,7 +86,7 @@ class _GoalscreenState extends State<Goalscreen> {
                     'Select your primary goal',
                     style: TextStyle(
                       fontSize: sw * 0.04,
-                      color: Colors.grey.shade600,
+                      color: AppColors.muted,
                     ),
                   ),
 
@@ -111,12 +112,12 @@ class _GoalscreenState extends State<Goalscreen> {
                               vertical: sh * 0.018,
                             ),
                             decoration: BoxDecoration(
-                              color: Colors.white,
+                              color: AppColors.card,
                               borderRadius: BorderRadius.circular(sw * 0.035),
                               border: Border.all(
                                 color: selectedGoal == goal['title']
-                                    ? const Color(0xFF235844)
-                                    : Colors.grey.shade300,
+                                    ? AppColors.primary
+                                    : AppColors.border,
                                 width: 1.4,
                               ),
                             ),
@@ -156,7 +157,7 @@ class _GoalscreenState extends State<Goalscreen> {
                                 Radio<String>(
                                   value: goal['title'],
                                   groupValue: selectedGoal,
-                                  activeColor: const Color(0xFF235844),
+                                  activeColor: AppColors.primary,
                                   onChanged: (value) {
                                     setState(() {
                                       selectedGoal = value!;
@@ -179,7 +180,7 @@ class _GoalscreenState extends State<Goalscreen> {
 
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF235844),
+                        backgroundColor: AppColors.primary,
 
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(sw * 0.03),

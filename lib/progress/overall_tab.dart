@@ -92,7 +92,7 @@ class OverallTab extends StatelessWidget {
               ],
             ),
           ),
-        const ExpansionTile(
+        ExpansionTile(
           tilePadding: EdgeInsets.zero,
           shape: Border(),
           title: Text('How is this worked out?', style: mutedStyle),
@@ -371,7 +371,7 @@ class _BodyState extends State<_Body> {
           onChanged: (v) => setState(() => _measure = v!),
         ),
         if (measured.isEmpty)
-          const Text('No measurements logged yet.', style: mutedStyle)
+          Text('No measurements logged yet.', style: mutedStyle)
         else
           Chart(_measures[_measure]!.$1, measured, line: true),
         const SizedBox(height: 8),
@@ -383,7 +383,7 @@ class _BodyState extends State<_Body> {
               Expanded(
                 child: photos.length > 1
                     ? _Photo('Latest', photos.last)
-                    : const Text(
+                    : Text(
                         'Add another photo later to compare.',
                         style: mutedStyle,
                       ),
@@ -396,7 +396,7 @@ class _BodyState extends State<_Body> {
           icon: const Icon(Icons.add_a_photo_outlined, size: 18),
           label: Text(_uploading ? 'Uploading…' : 'Add progress photo'),
         ),
-        const Text(
+        Text(
           'Photos are optional and stored privately. Only you can open them.',
           style: mutedStyle,
         ),

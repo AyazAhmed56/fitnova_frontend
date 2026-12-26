@@ -1,4 +1,5 @@
 import '../theme/app_background.dart';
+import '../theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -29,8 +30,8 @@ class _DailyRoutineScreenState extends State<DailyRoutineScreen> {
   late TextEditingController sleepController;
   late TextEditingController waterController;
 
-  final Color primary = const Color(0xFF235844);
-  final Color lightGreen = const Color(0xFFEAF4F0);
+  final Color primary = AppColors.primary;
+  final Color lightGreen = AppColors.tint;
 
   @override
   void initState() {
@@ -141,7 +142,7 @@ class _DailyRoutineScreenState extends State<DailyRoutineScreen> {
         prefixIcon: Icon(icon, color: primary),
         suffixIcon: const Icon(Icons.access_time),
         filled: true,
-        fillColor: Colors.white,
+        fillColor: AppColors.card,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
           borderSide: BorderSide.none,
@@ -205,7 +206,7 @@ class _DailyRoutineScreenState extends State<DailyRoutineScreen> {
           prefixIcon: Icon(icon, color: primary),
           suffixIcon: const Icon(Icons.access_time),
           filled: true,
-          fillColor: Colors.white,
+          fillColor: AppColors.card,
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(16),
             borderSide: BorderSide.none,
@@ -228,7 +229,7 @@ class _DailyRoutineScreenState extends State<DailyRoutineScreen> {
           labelText: label,
           prefixIcon: Icon(icon, color: primary),
           filled: true,
-          fillColor: Colors.white,
+          fillColor: AppColors.card,
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(16),
             borderSide: BorderSide.none,
@@ -297,7 +298,7 @@ class _DailyRoutineScreenState extends State<DailyRoutineScreen> {
                             style: TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.bold,
-                              color: Color(0xFF1F2933),
+                              color: AppColors.ink,
                             ),
                           ),
 
@@ -307,7 +308,7 @@ class _DailyRoutineScreenState extends State<DailyRoutineScreen> {
                             "Set your daily schedule for better planning.",
                             style: TextStyle(
                               fontSize: 13,
-                              color: Colors.grey.shade700,
+                              color: AppColors.muted,
                             ),
                           ),
                         ],

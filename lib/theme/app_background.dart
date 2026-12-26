@@ -1,42 +1,48 @@
+import '../theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'app_theme.dart';
 
-/// A photo behind a whole screen, washed with white so text stays readable.
+/// Soft colour gradient with glowing shapes behind a screen. It follows the
+/// chosen look (light, dark or neon).
 ///
 /// Wrap a Scaffold in it and leave the Scaffold and AppBar colors unset.
 class AppBackground extends StatelessWidget {
-  final String asset;
-
-  /// How much of the photo shows through, from 0 to 1.
-  final double opacity;
   final Widget child;
 
-  /// Food flat lay, already light, so more of it can show.
-  const AppBackground.diet({super.key, required this.child})
-    : asset = 'assets/diet_background.jpg',
-      opacity = 0.45;
-
-  const AppBackground.main({super.key, required this.child})
-    : asset = 'assets/main_background.jpg',
-      opacity = 0.18;
+  const AppBackground.diet({super.key, required this.child});
+  const AppBackground.main({super.key, required this.child});
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    return ColoredBox(
-      color: Colors.white,
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: AppColors.isDark
+          ? SystemUiOverlayStyle.light
+          : SystemUiOverlayStyle.dark,
       child: Stack(
         fit: StackFit.expand,
         children: [
-          Image.asset(
-            asset,
-            fit: BoxFit.cover,
-            opacity: AlwaysStoppedAnimation(opacity),
-            gaplessPlayback: true,
-            excludeFromSemantics: true,
+          DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: AppColors.backdrop,
+              ),
+            ),
+          ),
+          Positioned(
+            top: -90,
+            right: -70,
+            child: _Glow(AppColors.primary, 260),
+          ),
+          Positioned(
+            bottom: 60,
+            left: -110,
+            child: _Glow(AppColors.accent, 240),
           ),
           Theme(
             data: theme.copyWith(
@@ -54,55 +60,35 @@ class AppBackground extends StatelessWidget {
   }
 }
 
-/// Workout screens: the gym photo fills the app bar, with a clean page below.
-///
-/// The photo is too dark to sit behind body text.
+class _Glow extends StatelessWidget {
+  final Color color;
+  final double size;
+  const _Glow(this.color, this.size);
+
+  @override
+  Widget build(BuildContext context) => IgnorePointer(
+    child: Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        gradient: RadialGradient(
+          colors: [
+            color.withValues(alpha: AppColors.isDark ? 0.22 : 0.20),
+            color.withValues(alpha: 0),
+          ],
+        ),
+      ),
+    ),
+  );
+}
+
+/// Workout screens use the same backdrop as the rest of the app.
 class WorkoutBackground extends StatelessWidget {
   final Widget child;
 
   const WorkoutBackground({super.key, required this.child});
 
   @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final header = MediaQuery.paddingOf(context).top + kToolbarHeight;
-
-    return ColoredBox(
-      color: AppColors.surface,
-      child: Stack(
-        children: [
-          Positioned(
-            top: 0,
-            left: 0,
-            right: 0,
-            height: header,
-            child: Image.asset(
-              'assets/workout_background.jpg',
-              fit: BoxFit.cover,
-              alignment: Alignment.topCenter,
-              color: AppColors.primaryDark.withValues(alpha: 0.55),
-              colorBlendMode: BlendMode.srcATop,
-              gaplessPlayback: true,
-              excludeFromSemantics: true,
-            ),
-          ),
-          Positioned.fill(
-            child: Theme(
-              data: theme.copyWith(
-                scaffoldBackgroundColor: Colors.transparent,
-                appBarTheme: theme.appBarTheme.copyWith(
-                  backgroundColor: Colors.transparent,
-                  surfaceTintColor: Colors.transparent,
-                  foregroundColor: Colors.white,
-                  centerTitle: true,
-                  systemOverlayStyle: SystemUiOverlayStyle.light,
-                ),
-              ),
-              child: child,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
+  Widget build(BuildContext context) => AppBackground.main(child: child);
 }

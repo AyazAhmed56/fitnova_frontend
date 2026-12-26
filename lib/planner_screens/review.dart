@@ -1,3 +1,4 @@
+import '../theme/app_theme.dart';
 import '../theme/app_background.dart';
 import 'package:fitnova/models/onboarding_data.dart';
 import 'package:fitnova/planner_screens/plangenerator.dart';
@@ -25,7 +26,7 @@ class _ReviewInfoState extends State<ReviewInfo> {
             child: Text(
               title,
               style: TextStyle(
-                color: Colors.grey.shade700,
+                color: AppColors.muted,
                 fontSize: sw * .036,
                 fontWeight: FontWeight.w500,
               ),
@@ -83,7 +84,7 @@ class _ReviewInfoState extends State<ReviewInfo> {
                     "Please verify all your information before generating your AI meal plan.",
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                      color: Colors.grey.shade600,
+                      color: AppColors.muted,
                       fontSize: sw * .04,
                     ),
                   ),
@@ -320,7 +321,7 @@ class _ReviewInfoState extends State<ReviewInfo> {
 
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF235844),
+                        backgroundColor: AppColors.primary,
 
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(18),

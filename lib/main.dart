@@ -18,6 +18,7 @@ final navigatorKey = GlobalKey<NavigatorState>();
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await dotenv.load(fileName: ".env");
+  await LookController.load();
   await Supabase.initialize(
     url: dotenv.get('SUPABASE_URL'),
     anonKey: dotenv.get('SUPABASE_ANON_KEY'),
@@ -54,13 +55,18 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'FitNova',
-      navigatorKey: navigatorKey,
-      debugShowCheckedModeBanner: false,
-      theme: buildAppTheme(),
-      builder: (context, child) => AppFrame(child: child!),
-      home: startWithReset ? const ResetPasswordScreen() : const AuthGate(),
+    return ValueListenableBuilder<AppLook>(
+      valueListenable: LookController.notifier,
+      builder: (context, look, _) => MaterialApp(
+        // A new key restarts the tree so every screen picks up the new look.
+        key: ValueKey(look),
+        title: 'FitNova',
+        navigatorKey: navigatorKey,
+        debugShowCheckedModeBanner: false,
+        theme: buildAppTheme(),
+        builder: (context, child) => AppFrame(child: child!),
+        home: startWithReset ? const ResetPasswordScreen() : const AuthGate(),
+      ),
     );
   }
 }

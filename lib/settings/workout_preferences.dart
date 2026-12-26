@@ -1,4 +1,5 @@
 import '../theme/app_background.dart';
+import '../theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -83,8 +84,8 @@ class _WorkoutPreferencesScreenState extends State<WorkoutPreferencesScreen> {
 
   final Map<String, TextEditingController> customSplitControllers = {};
 
-  final Color primary = const Color(0xFF235844);
-  final Color lightGreen = const Color(0xFFEAF4F0);
+  final Color primary = AppColors.primary;
+  final Color lightGreen = AppColors.tint;
 
   @override
   void initState() {
@@ -256,7 +257,7 @@ class _WorkoutPreferencesScreenState extends State<WorkoutPreferencesScreen> {
           labelText: title,
           prefixIcon: Icon(icon, color: primary),
           filled: true,
-          fillColor: Colors.white,
+          fillColor: AppColors.card,
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(16),
             borderSide: BorderSide.none,
@@ -290,7 +291,7 @@ class _WorkoutPreferencesScreenState extends State<WorkoutPreferencesScreen> {
           hintText: "Example: Chest, Back, Legs, Rest",
           prefixIcon: Icon(Icons.fitness_center, color: primary),
           filled: true,
-          fillColor: Colors.white,
+          fillColor: AppColors.card,
 
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(14),
@@ -345,7 +346,7 @@ class _WorkoutPreferencesScreenState extends State<WorkoutPreferencesScreen> {
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF1F2933),
+                    color: AppColors.ink,
                   ),
                 ),
               ),
@@ -356,7 +357,7 @@ class _WorkoutPreferencesScreenState extends State<WorkoutPreferencesScreen> {
 
           Text(
             "Enter the workout split you want for each day.",
-            style: TextStyle(fontSize: 12, color: Colors.grey.shade700),
+            style: TextStyle(fontSize: 12, color: AppColors.muted),
           ),
 
           const SizedBox(height: 16),
@@ -431,7 +432,7 @@ class _WorkoutPreferencesScreenState extends State<WorkoutPreferencesScreen> {
                             style: TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.bold,
-                              color: Color(0xFF1F2933),
+                              color: AppColors.ink,
                             ),
                           ),
 
@@ -441,7 +442,7 @@ class _WorkoutPreferencesScreenState extends State<WorkoutPreferencesScreen> {
                             "Customize how FitNova creates your workouts.",
                             style: TextStyle(
                               fontSize: 13,
-                              color: Colors.grey.shade700,
+                              color: AppColors.muted,
                             ),
                           ),
                         ],
@@ -541,7 +542,7 @@ class _WorkoutPreferencesScreenState extends State<WorkoutPreferencesScreen> {
                 padding: const EdgeInsets.all(16),
 
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: AppColors.card,
                   borderRadius: BorderRadius.circular(16),
                 ),
 
@@ -565,7 +566,7 @@ class _WorkoutPreferencesScreenState extends State<WorkoutPreferencesScreen> {
                         Text(
                           "$workoutDays days",
                           style: TextStyle(
-                            color: Color(0xFF1F2933),
+                            color: AppColors.ink,
                             fontWeight: FontWeight.bold,
                           ),
                         ),

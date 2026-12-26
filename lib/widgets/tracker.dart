@@ -8,28 +8,43 @@ import 'design.dart';
 class SoftCard extends StatelessWidget {
   final Widget child;
   final EdgeInsets padding;
-  final Color color;
+  final Color? color;
   final VoidCallback? onTap;
 
   const SoftCard({
     super.key,
     required this.child,
     this.padding = const EdgeInsets.all(14),
-    this.color = Colors.white,
+    this.color,
     this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: color,
-      elevation: 3,
-      shadowColor: const Color(0x3314342A),
-      borderRadius: BorderRadius.circular(14),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(padding: padding, child: child),
+    return Container(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(
+          color: AppColors.border.withValues(alpha: AppColors.isDark ? 0.9 : 0.6),
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.glow.withValues(
+              alpha: AppColors.isDark ? 0.25 : 0.4,
+            ),
+            blurRadius: 18,
+            offset: const Offset(0, 8),
+          ),
+        ],
+      ),
+      child: Material(
+        color: color ?? AppColors.card,
+        borderRadius: BorderRadius.circular(20),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(padding: padding, child: child),
+        ),
       ),
     );
   }
@@ -53,8 +68,8 @@ class ProgressRing extends StatelessWidget {
     return Container(
       width: size,
       height: size,
-      decoration: const BoxDecoration(
-        color: Colors.white,
+      decoration: BoxDecoration(
+        color: AppColors.card,
         shape: BoxShape.circle,
       ),
       child: Stack(
@@ -72,7 +87,7 @@ class ProgressRing extends StatelessWidget {
           Text(
             label,
             textAlign: TextAlign.center,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 12,
               height: 1.2,
               fontWeight: FontWeight.w800,
@@ -87,9 +102,9 @@ class ProgressRing extends StatelessWidget {
 
 /// The current week with today highlighted, and a ring on the right.
 class WeekCard extends StatelessWidget {
-  final Widget ring;
+  final Widget? ring;
 
-  const WeekCard({super.key, required this.ring});
+  const WeekCard({super.key, this.ring});
 
   @override
   Widget build(BuildContext context) {
@@ -119,8 +134,7 @@ class WeekCard extends StatelessWidget {
                     now,
                   ),
                 ),
-              const SizedBox(width: 8),
-              ring,
+              if (ring != null) ...[const SizedBox(width: 8), ring!],
             ],
           ),
         ],
@@ -130,7 +144,7 @@ class WeekCard extends StatelessWidget {
 
   Widget _day(DateTime date, DateTime now) {
     final today = DateUtils.isSameDay(date, now);
-    final color = today ? Colors.white : AppColors.ink;
+    final color = today ? AppColors.onPrimary : AppColors.ink;
 
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 1),
@@ -179,7 +193,7 @@ class FillStat extends StatelessWidget {
                 child: FractionallySizedBox(
                   alignment: Alignment.centerLeft,
                   widthFactor: progress.clamp(0, 1),
-                  child: const ColoredBox(color: AppColors.tint),
+                  child: ColoredBox(color: AppColors.tint),
                 ),
               ),
               Padding(
@@ -191,7 +205,7 @@ class FillStat extends StatelessWidget {
                     Text(
                       label,
                       maxLines: 1,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
                         color: AppColors.primaryDark,
@@ -278,7 +292,7 @@ class ListPhotoCard extends StatelessWidget {
                       title,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontWeight: FontWeight.w800,
                         color: AppColors.primaryDark,
                       ),
@@ -329,7 +343,7 @@ class LinkTile extends StatelessWidget {
             Icon(icon, color: AppColors.primary),
             const SizedBox(width: 14),
             Expanded(child: Text(text)),
-            const Icon(Icons.chevron_right, color: AppColors.muted),
+            Icon(Icons.chevron_right, color: AppColors.muted),
           ],
         ),
       ),

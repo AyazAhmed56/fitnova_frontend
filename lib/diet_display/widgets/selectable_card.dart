@@ -1,3 +1,4 @@
+import '../../theme/app_theme.dart';
 import 'package:flutter/material.dart';
 
 class SelectableCard extends StatelessWidget {
@@ -26,11 +27,11 @@ class SelectableCard extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: selected
-              ? const Color(0xFF235844).withOpacity(.08)
+              ? AppColors.primary.withOpacity(.08)
               : Colors.white,
           borderRadius: BorderRadius.circular(18),
           border: Border.all(
-            color: selected ? const Color(0xFF235844) : Colors.grey.shade300,
+            color: selected ? AppColors.primary : AppColors.border,
             width: selected ? 2 : 1,
           ),
           boxShadow: [
@@ -46,8 +47,8 @@ class SelectableCard extends StatelessWidget {
             CircleAvatar(
               radius: 24,
               backgroundColor: selected
-                  ? const Color(0xFF235844)
-                  : Colors.grey.shade200,
+                  ? AppColors.primary
+                  : AppColors.border,
               child: Icon(
                 icon,
                 color: selected ? Colors.white : Colors.black87,
@@ -70,13 +71,13 @@ class SelectableCard extends StatelessWidget {
 
                   const SizedBox(height: 4),
 
-                  Text(subtitle, style: TextStyle(color: Colors.grey.shade600)),
+                  Text(subtitle, style: TextStyle(color: AppColors.muted)),
                 ],
               ),
             ),
 
             if (selected)
-              const Icon(Icons.check_circle, color: Color(0xFF235844)),
+              Icon(Icons.check_circle, color: AppColors.primary),
           ],
         ),
       ),

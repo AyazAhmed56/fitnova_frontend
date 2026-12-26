@@ -118,7 +118,7 @@ class _WorkoutHomeState extends State<WorkoutHome> {
                   "Let's get moving!",
                   style: headingStyle.copyWith(fontSize: 23),
                 ),
-                const Text(
+                Text(
                   'Every workout brings you closer to your goal.',
                   style: mutedStyle,
                 ),
@@ -230,7 +230,7 @@ class _WorkoutHomeState extends State<WorkoutHome> {
   }
 
   Widget _exerciseTile(ExerciseCatalogModel exercise) {
-    const placeholder = Icon(
+    final placeholder = Icon(
       Icons.fitness_center,
       size: 40,
       color: AppColors.primary,
@@ -248,7 +248,7 @@ class _WorkoutHomeState extends State<WorkoutHome> {
               width: double.infinity,
               clipBehavior: Clip.antiAlias,
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: AppColors.card,
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(color: AppColors.border),
               ),
@@ -280,7 +280,7 @@ class _WorkoutHomeState extends State<WorkoutHome> {
       margin: const EdgeInsets.only(bottom: 8),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
-        side: const BorderSide(color: AppColors.border),
+        side: BorderSide(color: AppColors.border),
       ),
       child: ListTile(
         leading: Icon(icon, color: AppColors.primary),

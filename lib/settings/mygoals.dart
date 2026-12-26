@@ -1,3 +1,4 @@
+import '../theme/app_theme.dart';
 import '../theme/app_background.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -487,9 +488,9 @@ class _MyGoalsScreenState extends State<MyGoalsScreen> {
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text('Goals updated successfully.'),
-          backgroundColor: Color(0xFF235844),
+          backgroundColor: AppColors.primary,
         ),
       );
 
@@ -740,7 +741,7 @@ class _MyGoalsScreenState extends State<MyGoalsScreen> {
         decoration: InputDecoration(
           labelText: label,
           filled: true,
-          fillColor: Colors.white,
+          fillColor: AppColors.card,
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(14),
             borderSide: BorderSide.none,
@@ -765,7 +766,7 @@ class _MyGoalsScreenState extends State<MyGoalsScreen> {
         decoration: InputDecoration(
           labelText: label,
           filled: true,
-          fillColor: Colors.white,
+          fillColor: AppColors.card,
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(14),
             borderSide: BorderSide.none,
@@ -800,7 +801,7 @@ class _MyGoalsScreenState extends State<MyGoalsScreen> {
               label: Text(item),
               selected: isSelected,
               selectedColor: const Color(0xFFCFE8DD),
-              checkmarkColor: const Color(0xFF235844),
+              checkmarkColor: AppColors.primary,
               onSelected: (value) {
                 setState(() {
                   if (value) {
@@ -1043,7 +1044,7 @@ class _MyGoalsScreenState extends State<MyGoalsScreen> {
                 child: ElevatedButton(
                   onPressed: isSaving ? null : updateGoal,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF235844),
+                    backgroundColor: AppColors.primary,
                     foregroundColor: Colors.white,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16),

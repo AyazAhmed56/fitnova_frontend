@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'theme/app_theme.dart';
 import 'utils/plan_data.dart';
 import 'widgets/design.dart';
+import 'widgets/fx.dart';
 import 'widgets/tracker.dart';
 
 /// The home screen layout. It only displays what it is given.
@@ -62,80 +63,108 @@ class _HomeViewState extends State<HomeView> {
       physics: const AlwaysScrollableScrollPhysics(),
       padding: const EdgeInsets.fromLTRB(18, 18, 18, 28),
       children: [
-        Text(
-          '$_greeting, ${widget.name} !',
-          style: headingStyle.copyWith(fontSize: 21),
-        ),
-        const SizedBox(height: 6),
-        const Text(
-          'Ready to make today count?\nSmall Steps. Big Changes.',
-          style: mutedStyle,
-        ),
-        const SizedBox(height: 16),
-        Container(
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: AppColors.tint,
-            borderRadius: BorderRadius.circular(16),
+        FadeSlideIn(
+          child: HeroCard(
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        '$_greeting,',
+                        style: const TextStyle(
+                          color: Colors.white70,
+                          fontSize: 13,
+                        ),
+                      ),
+                      Text(
+                        widget.name,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 26,
+                          height: 1.2,
+                          fontWeight: FontWeight.w900,
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      Text(
+                        progress == 0
+                            ? 'Tick off meals and exercises as you go.'
+                            : progress < 1
+                            ? "You're making great progress today!"
+                            : 'Everything done. Brilliant work!',
+                        style: const TextStyle(
+                          color: Colors.white70,
+                          fontSize: 12,
+                          height: 1.4,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 12),
+                ProgressRing(
+                  value: progress,
+                  label: '${(progress * 100).round()}%',
+                  size: 92,
+                ),
+              ],
+            ),
           ),
+        ),
+        const SizedBox(height: 14),
+        FadeSlideIn(
+          index: 1,
           child: Row(
             children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Daily Progress',
-                      style: headingStyle.copyWith(fontSize: 17),
-                    ),
-                    const SizedBox(height: 6),
-                    Text(
-                      progress == 0
-                          ? 'Tick off meals and exercises as you go.'
-                          : progress < 1
-                          ? "You're making great progress today!"
-                          : 'Everything done. Brilliant work!',
-                      style: mutedStyle,
-                    ),
-                  ],
-                ),
+              _stat(
+                'Calorie\ntarget',
+                Icons.local_fire_department,
+                widget.calorieTarget,
+                'kcal',
               ),
-              const SizedBox(width: 12),
-              ProgressRing(
-                value: progress,
-                label: '${(progress * 100).round()}%',
-                size: 92,
+              const SizedBox(width: 14),
+              _stat(
+                'Drink\nWater',
+                Icons.water_drop,
+                widget.waterTarget,
+                'litres',
               ),
             ],
           ),
         ),
-        const SizedBox(height: 14),
-        Row(
-          children: [
-            _stat(
-              'Calorie\ntarget',
-              Icons.local_fire_department,
-              widget.calorieTarget,
-              'kcal',
-            ),
-            const SizedBox(width: 14),
-            _stat(
-              'Drink\nWater',
-              Icons.water_drop,
-              widget.waterTarget,
-              'litres',
-            ),
-          ],
-        ),
         const SizedBox(height: 18),
-        SoftCard(
-          padding: EdgeInsets.zero,
-          child: Row(
-            children: [_tab("Today's Meal", false), _tab("Today's Gym", true)],
+        FadeSlideIn(
+          index: 2,
+          child: SoftCard(
+            padding: const EdgeInsets.all(4),
+            child: Row(
+              children: [_tab("Today's Meal", false), _tab("Today's Gym", true)],
+            ),
           ),
         ),
         const SizedBox(height: 12),
-        ...(_gym ? _exerciseCards() : _mealCards()),
+        AnimatedSwitcher(
+          duration: const Duration(milliseconds: 350),
+          switchInCurve: Curves.easeOutCubic,
+          transitionBuilder: (child, a) => FadeTransition(
+            opacity: a,
+            child: SlideTransition(
+              position: Tween(
+                begin: Offset(_gym ? 0.06 : -0.06, 0),
+                end: Offset.zero,
+              ).animate(a),
+              child: child,
+            ),
+          ),
+          child: Column(
+            key: ValueKey(_gym),
+            children: _gym ? _exerciseCards() : _mealCards(),
+          ),
+        ),
       ],
     );
   }
@@ -158,7 +187,7 @@ class _HomeViewState extends State<HomeView> {
                 Expanded(
                   child: Text(
                     label,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
                       color: AppColors.primaryDark,
@@ -188,7 +217,7 @@ class _HomeViewState extends State<HomeView> {
     final selected = _gym == gym;
     return Expanded(
       child: Material(
-        color: selected ? AppColors.primary : Colors.white,
+        color: selected ? AppColors.primary : Colors.transparent,
         borderRadius: BorderRadius.circular(12),
         child: InkWell(
           borderRadius: BorderRadius.circular(12),
@@ -201,7 +230,7 @@ class _HomeViewState extends State<HomeView> {
               style: TextStyle(
                 fontWeight: FontWeight.w700,
                 fontSize: 13,
-                color: selected ? Colors.white : AppColors.primaryDark,
+                color: selected ? AppColors.onPrimary : AppColors.primaryDark,
               ),
             ),
           ),

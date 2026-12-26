@@ -29,7 +29,7 @@ class PrecautionCard extends StatelessWidget {
             CircleAvatar(
               radius: 22,
               backgroundColor: AppColors.primary.withOpacity(.15),
-              child: const Icon(
+              child: Icon(
                 Icons.warning_amber_rounded,
                 color: AppColors.primary,
               ),
@@ -44,7 +44,7 @@ class PrecautionCard extends StatelessWidget {
                 children: [
                   Text(
                     "Precaution ${index + 1}",
-                    style: TextStyle(color: Colors.grey.shade200, fontSize: 13),
+                    style: TextStyle(color: AppColors.border, fontSize: 13),
                   ),
 
                   const SizedBox(height: 6),

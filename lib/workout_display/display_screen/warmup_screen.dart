@@ -238,7 +238,7 @@ class _WarmupScreenState extends State<WarmupScreen> {
                                           widget.workoutDay.notes,
                                           style: TextStyle(
                                             height: 1.5,
-                                            color: Colors.grey.shade200,
+                                            color: AppColors.border,
                                           ),
                                         ),
                                       ],
@@ -312,7 +312,7 @@ class _WarmupScreenState extends State<WarmupScreen> {
                                               widget.workoutDay.dailyTips[i],
                                               style: TextStyle(
                                                 height: 1.5,
-                                                color: Colors.grey.shade200,
+                                                color: AppColors.border,
                                               ),
                                             ),
                                           ),
@@ -382,7 +382,7 @@ class _WarmupScreenState extends State<WarmupScreen> {
                                             child: Text(
                                               widget.workoutDay.precautions[i],
                                               style: TextStyle(
-                                                color: Colors.grey.shade200,
+                                                color: AppColors.border,
                                                 height: 1.5,
                                               ),
                                             ),
@@ -573,7 +573,7 @@ class _CatalogGif extends StatelessWidget {
           height: 230,
           margin: const EdgeInsets.symmetric(horizontal: 16),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: AppColors.card,
             borderRadius: BorderRadius.circular(22),
             boxShadow: [
               BoxShadow(

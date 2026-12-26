@@ -71,7 +71,7 @@ class _DailyMealState extends State<DailyMeal> {
 
   //     child: Column(
   //       children: [
-  //         Icon(icon, color: const Color(0xFF235844)),
+  //         Icon(icon, color: AppColors.primary),
 
   //         const SizedBox(height: 8),
 
@@ -194,7 +194,7 @@ class _DailyMealState extends State<DailyMeal> {
                               "Generate a new AI plan to continue your fitness journey.",
                               textAlign: TextAlign.center,
                               style: TextStyle(
-                                color: Colors.grey.shade700,
+                                color: AppColors.muted,
                                 fontSize: sw * .04,
                               ),
                             ),
@@ -211,7 +211,7 @@ class _DailyMealState extends State<DailyMeal> {
                                 label: const Text("Generate New Plan"),
 
                                 style: ElevatedButton.styleFrom(
-                                  backgroundColor: const Color(0xFF235844),
+                                  backgroundColor: AppColors.primary,
                                   foregroundColor: Colors.white,
                                 ),
 
@@ -275,7 +275,7 @@ class _DailyMealState extends State<DailyMeal> {
                           ),
 
                           decoration: BoxDecoration(
-                            color: Colors.green.shade50,
+                            color: AppColors.tint,
 
                             borderRadius: BorderRadius.circular(30),
 
@@ -292,9 +292,9 @@ class _DailyMealState extends State<DailyMeal> {
 
                               Text(
                                 "Expires in $remainingTime",
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontWeight: FontWeight.bold,
-                                  color: Color(0xFF1F2933),
+                                  color: AppColors.ink,
                                 ),
                               ),
                             ],
@@ -491,9 +491,9 @@ class _DailyMealState extends State<DailyMeal> {
                                               width: sw * .14,
                                               decoration: BoxDecoration(
                                                 shape: BoxShape.circle,
-                                                gradient: const LinearGradient(
+                                                gradient: LinearGradient(
                                                   colors: [
-                                                    Color(0xFF235844),
+                                                    AppColors.primary,
                                                     Color(0xFF14342A),
                                                   ],
                                                 ),

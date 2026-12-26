@@ -1,3 +1,4 @@
+import '../../theme/app_theme.dart';
 import '../../theme/app_background.dart';
 import 'package:flutter/material.dart';
 import 'package:fitnova/models/onboarding_data.dart';
@@ -134,7 +135,7 @@ class _StrengthPowerDetailsState extends State<StrengthPowerDetails> {
                     Center(
                       child: Icon(
                         Icons.fitness_center,
-                        color: const Color(0xFF235844),
+                        color: AppColors.primary,
                         size: sw * .16,
                       ),
                     ),
@@ -336,7 +337,7 @@ class _StrengthPowerDetailsState extends State<StrengthPowerDetails> {
                       height: sh * .065,
                       child: ElevatedButton(
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF235844),
+                          backgroundColor: AppColors.primary,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(sw * .03),
                           ),

@@ -4,6 +4,8 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../services/supabase_service.dart';
 import '../widgets/design.dart';
+import '../widgets/generating_screen.dart';
+import '../widgets/question_flow.dart';
 
 /// Two-step meal plan questions, then plan generation.
 class MealPlanSetup extends StatefulWidget {
@@ -124,32 +126,38 @@ class _MealPlanSetupState extends State<MealPlanSetup> {
 
   Future<void> _generate() async {
     setState(() => _busy = true);
-    try {
-      final uid = Supabase.instance.client.auth.currentUser!.id;
-      await _service.updateProfileFields(uid, {
-        'dietary_preferences': _diet
-            .where((e) => e != 'No preference')
-            .toList(),
-        'allergies': _allergies.join(', '),
-        'comments': _comments.text.trim(),
-        'meals_per_day': _meals,
-        'sleep_hours': _sleep.text.trim(),
-        'water_intake': _water.text.trim(),
-        'budget': _budget.text.trim(),
-        'wake_up': _wakeUp.text.trim(),
-      });
-      await _service.generateAndSaveMealPlan(uid);
-      if (mounted) Navigator.pop(context, true);
-    } catch (e) {
-      debugPrint('Meal generation error: $e');
-      if (!mounted) return;
-      setState(() => _busy = false);
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Could not create your meal plan. Please try again.'),
-        ),
-      );
+    final uid = Supabase.instance.client.auth.currentUser!.id;
+    final result = await runWithGame(
+      context,
+      kind: 'meal',
+      task: () async {
+        await _service.updateProfileFields(uid, {
+          'dietary_preferences': _diet
+              .where((e) => e != 'No preference')
+              .toList(),
+          'allergies': _allergies.join(', '),
+          'comments': _comments.text.trim(),
+          'meals_per_day': _meals,
+          'sleep_hours': _sleep.text.trim(),
+          'water_intake': _water.text.trim(),
+          'budget': _budget.text.trim(),
+          'wake_up': _wakeUp.text.trim(),
+        });
+        await _service.generateAndSaveMealPlan(uid);
+      },
+    );
+    if (!mounted) return;
+    if (result == true) {
+      Navigator.pop(context, true);
+      return;
     }
+    debugPrint('Meal generation error: $result');
+    setState(() => _busy = false);
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('Could not create your meal plan. Please try again.'),
+      ),
+    );
   }
 
   @override
@@ -166,84 +174,72 @@ class _MealPlanSetupState extends State<MealPlanSetup> {
       ));
     }
 
-    if (_step == 1) {
-      return SetupPage(
-        label: 'Meal plan setup',
-        step: 1,
-        title: 'Dietary preferences\n& allergies',
-        subtitle:
-            "Tell us what you enjoy and what to avoid.\n"
-            "We'll tailor your meals around you.",
-        buttonText: 'Continue',
-        footnote: 'Next: lifestyle & habits',
-        onNext: () => setState(() => _step = 2),
-        children: [
-          const Question(
-            "What's your dietary preference?",
-            hint: 'Choose what suits you.',
+    return QuestionFlow(
+      label: 'Meal plan setup',
+      finishLabel: 'Generate my meals',
+      busy: _busy,
+      onFinish: _generate,
+      steps: [
+        QStep.multi(
+          title: "What's your dietary preference?",
+          hint: 'Choose what suits you.',
+          options: {..._diets, ..._diet}.toList(),
+          values: _diet,
+          onToggle: _toggleDiet,
+        ),
+        QStep.multi(
+          title: 'Any food allergies?',
+          hint: 'Select all that apply.',
+          options: {..._allergens, ..._allergies}.toList(),
+          values: _allergies,
+          onToggle: _toggleAllergy,
+        ),
+        QStep.single(
+          title: 'How many meals do you prefer?',
+          hint: 'Include your main meals and snacks.',
+          columns: 4,
+          options: const ['2', '3', '4', '5+'],
+          value: _meals,
+          onPick: (v) => setState(() => _meals = v),
+        ),
+        QStep(
+          title: 'Sleep and water',
+          hint: 'Helps us tune your calories and hydration.',
+          builder: (context, next) => Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Question('How many hours do you sleep?'),
+              SetupField(_sleep, suffix: 'hours / night'),
+              const Question('How much water do you drink?'),
+              SetupField(_water, suffix: 'litres / day'),
+            ],
           ),
-          ChoiceGrid(
-            options: {..._diets, ..._diet}.toList(),
-            selected: _diet,
-            onTap: _toggleDiet,
+        ),
+        QStep(
+          title: 'Budget and routine',
+          builder: (context, next) => Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Question(
+                "What's your food budget?",
+                hint: 'Say whether it is per day, week or month.',
+              ),
+              SetupField(_budget, hint: '₹1,500 – ₹2,500 per week'),
+              const Question('What time do you usually wake up?'),
+              SetupField(_wakeUp, hint: '07:00'),
+            ],
           ),
-          const Question('Any food allergies?', hint: 'Select all that apply.'),
-          ChoiceGrid(
-            options: {..._allergens, ..._allergies}.toList(),
-            selected: _allergies,
-            onTap: _toggleAllergy,
-          ),
-          const Question('Comments', hint: 'Optional'),
-          SetupField(
+        ),
+        QStep(
+          title: 'Anything else?',
+          hint: 'Optional. Other allergies, foods to avoid, or notes.',
+          builder: (context, next) => SetupField(
             _comments,
             lines: 3,
-            hint: 'Other allergies, foods to avoid, or anything else.',
+            hint: 'Tell us anything else.',
           ),
-        ],
-      );
-    }
-
-    return PopScope(
-      canPop: false,
-      onPopInvokedWithResult: (didPop, _) {
-        if (!didPop && !_busy) setState(() => _step = 1);
-      },
-      child: SetupPage(
-        label: 'Meal plan setup',
-        step: 2,
-        title: 'Lifestyle\n& habits',
-        subtitle:
-            'A few everyday details help us plan meals\n'
-            'that fit your routine and weekly budget.',
-        buttonText: 'Generate my meals',
-        footnote: 'Made for your routine. Built around you.',
-        busy: _busy,
-        onBack: _busy ? () {} : () => setState(() => _step = 1),
-        onNext: _generate,
-        children: [
-          const Question(
-            'How many meals do you prefer?',
-            hint: 'Include your main meals and snacks.',
-          ),
-          ChoiceGrid(
-            columns: 4,
-            options: const ['2', '3', '4', '5+'],
-            selected: {_meals},
-            onTap: (v) => setState(() => _meals = v),
-          ),
-          const Question('How many hours do you sleep?'),
-          SetupField(_sleep, suffix: 'hours / night'),
-          const Question('How much water do you drink?'),
-          SetupField(_water, suffix: 'litres / day'),
-          const Question(
-            "What's your food budget?",
-            hint: 'Say whether it is per day, week or month.',
-          ),
-          SetupField(_budget, hint: '₹1,500 – ₹2,500 per week'),
-          const Question('What time do you usually wake up?'),
-          SetupField(_wakeUp, hint: '07:00'),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

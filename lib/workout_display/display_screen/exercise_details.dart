@@ -1,3 +1,4 @@
+import '../../theme/app_theme.dart';
 import '../../theme/app_background.dart';
 import 'package:flutter/material.dart';
 
@@ -246,7 +247,7 @@ class ExerciseDetailsScreen extends StatelessWidget {
                             height: 30,
                             alignment: Alignment.center,
                             decoration: BoxDecoration(
-                              color: const Color(0xFF235844).withOpacity(.25),
+                              color: AppColors.primary.withOpacity(.25),
                               borderRadius: BorderRadius.circular(10),
                             ),
                             child: Text(

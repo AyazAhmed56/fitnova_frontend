@@ -141,7 +141,7 @@ class _MacroNutritionPageState extends State<MacroNutritionPage> {
                       showCheckmark: false,
                       selectedColor: AppColors.primary,
                       backgroundColor: Colors.white,
-                      side: const BorderSide(color: AppColors.border),
+                      side: BorderSide(color: AppColors.border),
                       labelStyle: TextStyle(
                         fontSize: 12,
                         color: selected == nutrient.toLowerCase()
@@ -190,7 +190,7 @@ class _ResultView extends StatelessWidget {
       children: [
         Text(
           '${result.nutrientName} rich foods',
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 20,
             fontWeight: FontWeight.w800,
             color: AppColors.primaryDark,
@@ -200,7 +200,7 @@ class _ResultView extends StatelessWidget {
         Text(
           '${result.foods.length} foods, values per 100 g. '
           'Tap a food for all its nutrients.',
-          style: const TextStyle(fontSize: 12, color: AppColors.muted),
+          style: TextStyle(fontSize: 12, color: AppColors.muted),
         ),
         const SizedBox(height: 14),
         for (final food in result.foods)
@@ -255,7 +255,7 @@ class _FoodCard extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
-        side: const BorderSide(color: AppColors.border),
+        side: BorderSide(color: AppColors.border),
       ),
       child: ExpansionTile(
         shape: const Border(),
@@ -265,7 +265,7 @@ class _FoodCard extends StatelessWidget {
         expandedCrossAxisAlignment: CrossAxisAlignment.start,
         title: Text(
           food.name,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.w700,
             color: AppColors.ink,
@@ -278,7 +278,7 @@ class _FoodCard extends StatelessWidget {
             children: [
               Text(
                 '${_format(food.nutrientValue, nutrientUnit)} $nutrientName',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w800,
                   color: AppColors.primary,
@@ -301,7 +301,7 @@ class _FoodCard extends StatelessWidget {
         children: [
           const Divider(),
           if (details.isEmpty)
-            const Text(
+            Text(
               'No further nutrient data for this food.',
               style: TextStyle(fontSize: 12, color: AppColors.muted),
             ),
@@ -324,7 +324,7 @@ class _FoodCard extends StatelessWidget {
               ),
             ),
           const SizedBox(height: 8),
-          const Text(
+          Text(
             'Source: USDA FoodData Central',
             style: TextStyle(fontSize: 10.5, color: AppColors.muted),
           ),
@@ -349,7 +349,7 @@ class _Chip extends StatelessWidget {
       ),
       child: Text(
         text,
-        style: const TextStyle(fontSize: 11, color: AppColors.ink),
+        style: TextStyle(fontSize: 11, color: AppColors.ink),
       ),
     );
   }
@@ -387,12 +387,12 @@ class _LoadingState extends StatelessWidget {
                 ],
               ),
 
-              child: const Padding(
+              child: Padding(
                 padding: EdgeInsets.all(17),
 
                 child: CircularProgressIndicator(
                   strokeWidth: 3,
-                  color: Color(0xFF235844),
+                  color: AppColors.primary,
                 ),
               ),
             ),
@@ -404,7 +404,7 @@ class _LoadingState extends StatelessWidget {
 
               style: TextStyle(
                 fontSize: 13,
-                color: Colors.grey.shade700,
+                color: AppColors.muted,
                 fontWeight: FontWeight.w500,
               ),
             ),
@@ -476,7 +476,7 @@ class _ErrorState extends StatelessWidget {
                 message,
                 textAlign: TextAlign.center,
 
-                style: TextStyle(fontSize: 12, color: Colors.grey.shade700),
+                style: TextStyle(fontSize: 12, color: AppColors.muted),
               ),
 
               const SizedBox(height: 16),
@@ -489,7 +489,7 @@ class _ErrorState extends StatelessWidget {
                 label: const Text("Try Again"),
 
                 style: FilledButton.styleFrom(
-                  backgroundColor: const Color(0xFF235844),
+                  backgroundColor: AppColors.primary,
 
                   foregroundColor: Colors.white,
 
@@ -536,21 +536,21 @@ class _EmptyState extends StatelessWidget {
                 shape: BoxShape.circle,
               ),
 
-              child: const Icon(
+              child: Icon(
                 Icons.search_off_rounded,
                 size: 30,
-                color: Color(0xFF235844),
+                color: AppColors.primary,
               ),
             ),
 
             const SizedBox(height: 14),
 
-            const Text(
+            Text(
               "No foods found",
               style: TextStyle(
                 fontSize: 17,
                 fontWeight: FontWeight.w700,
-                color: Color(0xFF1F2933),
+                color: AppColors.ink,
               ),
             ),
 
@@ -561,7 +561,7 @@ class _EmptyState extends StatelessWidget {
 
               textAlign: TextAlign.center,
 
-              style: TextStyle(fontSize: 12, color: Colors.grey.shade700),
+              style: TextStyle(fontSize: 12, color: AppColors.muted),
             ),
           ],
         ),

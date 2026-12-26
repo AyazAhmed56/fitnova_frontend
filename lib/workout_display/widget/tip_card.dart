@@ -27,7 +27,7 @@ class TipCard extends StatelessWidget {
               backgroundColor: AppColors.primary.withOpacity(.15),
               child: Text(
                 "${index + 1}",
-                style: const TextStyle(
+                style: TextStyle(
                   color: AppColors.primary,
                   fontWeight: FontWeight.bold,
                   fontSize: 16,

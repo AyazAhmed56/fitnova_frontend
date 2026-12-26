@@ -210,7 +210,7 @@ class _WeeklyReportCardState extends State<WeeklyReportCard> {
             onPressed: _create,
           ),
         if (report != null)
-          const Text(
+          Text(
             'General wellness guidance, not medical advice.',
             style: mutedStyle,
           ),

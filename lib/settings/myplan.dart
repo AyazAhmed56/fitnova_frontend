@@ -21,7 +21,7 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
   bool hasMealPlan = false;
   bool hasWorkoutPlan = false;
 
-  static const Color primary = Color(0xFF235844);
+  static Color get primary => AppColors.primary;
 
   @override
   void initState() {
@@ -99,7 +99,7 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
     return Container(
       margin: const EdgeInsets.only(bottom: 16),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.card,
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
@@ -121,7 +121,7 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
                 width: 55,
                 decoration: BoxDecoration(
                   color: available
-                      ? const Color(0xFFEAF4F0)
+                      ? AppColors.tint
                       : Colors.grey.shade100,
                   borderRadius: BorderRadius.circular(16),
                 ),
@@ -147,7 +147,7 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
                     Text(
                       subtitle,
                       style: TextStyle(
-                        color: Colors.grey.shade600,
+                        color: AppColors.muted,
                         fontSize: 13,
                       ),
                     ),
@@ -155,7 +155,7 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
                     Text(
                       available ? 'Available' : 'Not generated',
                       style: TextStyle(
-                        color: available ? Color(0xFF1F2933) : Colors.grey,
+                        color: available ? AppColors.ink : Colors.grey,
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
                       ),
@@ -165,7 +165,7 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
               ),
               Icon(
                 Icons.chevron_right,
-                color: available ? Colors.grey : Colors.grey.shade300,
+                color: available ? Colors.grey : AppColors.border,
               ),
             ],
           ),
@@ -177,7 +177,7 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
   @override
   Widget build(BuildContext context) {
     if (isLoading) {
-      return const AppBackground.main(child: Scaffold(
+      return AppBackground.main(child: Scaffold(
         body: Center(child: CircularProgressIndicator(color: primary)),
       ));
     }
@@ -201,15 +201,15 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
                 width: double.infinity,
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: [Color(0xFFEAF4F0), Color(0xFFDCEDE5)],
+                  gradient: LinearGradient(
+                    colors: [AppColors.tint, Color(0xFFDCEDE5)],
                   ),
                   borderRadius: BorderRadius.circular(22),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Icon(Icons.auto_awesome, color: primary, size: 30),
+                    Icon(Icons.auto_awesome, color: primary, size: 30),
                     const SizedBox(height: 12),
                     const Text(
                       'Your Personalized Plans',
@@ -222,7 +222,7 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
                     Text(
                       'View the active plans created according to your FitNova profile.',
                       style: TextStyle(
-                        color: Colors.grey.shade700,
+                        color: AppColors.muted,
                         fontSize: 13,
                       ),
                     ),

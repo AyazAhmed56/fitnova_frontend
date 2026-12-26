@@ -89,7 +89,7 @@ class Stats extends StatelessWidget {
                       fit: BoxFit.scaleDown,
                       child: Text(
                         entry.value,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w800,
                           color: AppColors.primaryDark,
@@ -99,7 +99,7 @@ class Stats extends StatelessWidget {
                     Text(
                       entry.key,
                       maxLines: 2,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 10.5,
                         color: AppColors.muted,
                       ),

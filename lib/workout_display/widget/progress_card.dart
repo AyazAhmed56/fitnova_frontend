@@ -173,11 +173,11 @@ class ProgressCard extends StatelessWidget {
                   color: Colors.green.withOpacity(.1),
                   borderRadius: BorderRadius.circular(14),
                 ),
-                child: const Center(
+                child: Center(
                   child: Text(
                     "🎉 Workout Completed!",
                     style: TextStyle(
-                      color: Color(0xFF1F2933),
+                      color: AppColors.ink,
                       fontWeight: FontWeight.bold,
                       fontSize: 16,
                     ),

@@ -1,3 +1,4 @@
+import '../../theme/app_theme.dart';
 
 import '../../theme/app_background.dart';
 import 'package:fitnova/models/onboarding_data.dart';
@@ -14,7 +15,7 @@ class SplitPreference extends StatefulWidget {
 }
 
 class _SplitPreferenceState extends State<SplitPreference> {
-  static const Color primaryColor = Color(0xFF235844);
+  static Color get primaryColor => AppColors.primary;
 
   String selectedSplit = '';
 
@@ -125,7 +126,7 @@ class _SplitPreferenceState extends State<SplitPreference> {
                     'Choose your workout split',
                     style: TextStyle(
                       fontSize: sw * 0.04,
-                      color: Colors.grey.shade600,
+                      color: AppColors.muted,
                     ),
                   ),
                   SizedBox(height: sh * 0.03),
@@ -160,7 +161,7 @@ class _SplitPreferenceState extends State<SplitPreference> {
                               border: Border.all(
                                 color: isSelected
                                     ? primaryColor
-                                    : Colors.grey.shade300,
+                                    : AppColors.border,
                                 width: 1.4,
                               ),
                             ),
@@ -189,7 +190,7 @@ class _SplitPreferenceState extends State<SplitPreference> {
                                         split['text'] as String,
                                         style: TextStyle(
                                           fontSize: sw * 0.03,
-                                          color: Colors.grey.shade600,
+                                          color: AppColors.muted,
                                         ),
                                       ),
                                     ],

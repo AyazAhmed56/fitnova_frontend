@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show debugPrint;
 import 'workout_fill.dart';
 import 'dart:convert';
 
@@ -1308,6 +1309,8 @@ class WorkoutAIService {
         );
       }
 
+      // One exercise the catalog does not know must not fail the whole plan.
+      // It is dropped, and the planner tops the day up from the catalog.
       for (final exercise in workout) {
         if (exercise is! Map) {
           throw Exception(
@@ -1315,27 +1318,16 @@ class WorkoutAIService {
             '$dayName.',
           );
         }
-
-        final catalogName = exercise['catalogName']?.toString().trim() ?? '';
-
-        if (catalogName.isEmpty) {
-          throw Exception(
-            'Missing catalogName '
-            'on $dayName.',
-          );
-        }
-
-        // At this point the name should already
-        // be resolved.
-        if (!catalog.containsKey(catalogName)) {
-          throw Exception(
-            'Exercise could not be '
-            'matched with Supabase:\n'
-            '$catalogName\n'
-            'Day: $dayName',
-          );
-        }
       }
+      workout.removeWhere((exercise) {
+        final catalogName =
+            (exercise as Map)['catalogName']?.toString().trim() ?? '';
+        final known = catalogName.isNotEmpty && catalog.containsKey(catalogName);
+        if (!known) {
+          debugPrint('Dropped unmatched exercise on $dayName: "$catalogName"');
+        }
+        return !known;
+      });
     }
   }
 

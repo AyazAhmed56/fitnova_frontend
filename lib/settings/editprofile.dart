@@ -1,4 +1,5 @@
 import '../theme/app_background.dart';
+import '../theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -28,8 +29,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   bool isSaving = false;
   UserProfileModel? profile;
 
-  final Color primary = const Color(0xFF235844);
-  final Color background = const Color(0xFFF5F8F7);
+  final Color primary = AppColors.primary;
+  final Color background = AppColors.surface;
 
   @override
   void initState() {
@@ -141,14 +142,14 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
           alignLabelWithHint: maxLines > 1,
           prefixIcon: Icon(icon, color: primary),
           filled: true,
-          fillColor: Colors.white,
+          fillColor: AppColors.card,
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(15),
             borderSide: BorderSide.none,
           ),
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(15),
-            borderSide: BorderSide(color: Colors.grey.shade200),
+            borderSide: BorderSide(color: AppColors.border),
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(15),
@@ -179,14 +180,14 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
           labelText: label,
           prefixIcon: Icon(icon, color: primary),
           filled: true,
-          fillColor: Colors.white,
+          fillColor: AppColors.card,
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(15),
             borderSide: BorderSide.none,
           ),
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(15),
-            borderSide: BorderSide(color: Colors.grey.shade200),
+            borderSide: BorderSide(color: AppColors.border),
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(15),
@@ -203,7 +204,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       child: Text(
         title,
         style: TextStyle(
-          color: Color(0xFF1F2933),
+          color: AppColors.ink,
           fontWeight: FontWeight.bold,
           fontSize: 14,
         ),
@@ -222,7 +223,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
           Expanded(
             child: Text(
               title,
-              style: TextStyle(color: Colors.grey.shade700, fontSize: 12),
+              style: TextStyle(color: AppColors.muted, fontSize: 12),
             ),
           ),
           Flexible(
@@ -320,7 +321,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                         Text(
                           'Update your basic profile information',
                           style: TextStyle(
-                            color: Colors.grey.shade600,
+                            color: AppColors.muted,
                             fontSize: 12,
                           ),
                         ),
@@ -441,7 +442,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                           width: double.infinity,
                           padding: const EdgeInsets.all(16),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFEAF4F0),
+                            color: AppColors.tint,
                             borderRadius: BorderRadius.circular(18),
                           ),
                           child: Column(

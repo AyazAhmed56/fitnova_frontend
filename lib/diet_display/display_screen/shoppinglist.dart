@@ -100,7 +100,7 @@ class _ShoppingListState extends State<ShoppingList> {
                               "Your shopping list belongs to an expired meal plan.\nGenerate a new AI plan.",
                               textAlign: TextAlign.center,
                               style: TextStyle(
-                                color: Colors.grey.shade700,
+                                color: AppColors.muted,
                                 fontSize: sw * .04,
                               ),
                             ),
@@ -334,11 +334,11 @@ class _ShoppingListState extends State<ShoppingList> {
                                         leading: Container(
                                           height: 46,
                                           width: 46,
-                                          decoration: const BoxDecoration(
+                                          decoration: BoxDecoration(
                                             shape: BoxShape.circle,
                                             gradient: LinearGradient(
                                               colors: [
-                                                Color(0xFF235844),
+                                                AppColors.primary,
                                                 Color(0xFF14342A),
                                               ],
                                             ),
@@ -354,7 +354,7 @@ class _ShoppingListState extends State<ShoppingList> {
                                           style: TextStyle(
                                             fontSize: sw * .04,
                                             fontWeight: FontWeight.bold,
-                                            color: const Color(0xFF1F2933),
+                                            color: AppColors.ink,
                                           ),
                                         ),
 
@@ -387,10 +387,10 @@ class _ShoppingListState extends State<ShoppingList> {
                                             ),
                                             child: Row(
                                               children: [
-                                                const Icon(
+                                                Icon(
                                                   Icons.check_circle,
                                                   size: 18,
-                                                  color: Color(0xFF235844),
+                                                  color: AppColors.primary,
                                                 ),
                                                 const SizedBox(width: 12),
                                                 Expanded(

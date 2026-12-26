@@ -1,3 +1,4 @@
+import '../theme/app_theme.dart';
 import '../theme/app_background.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -105,9 +106,9 @@ class _DietPreferencesScreenState extends State<DietPreferencesScreen> {
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text('Diet preferences updated successfully.'),
-          backgroundColor: Color(0xFF235844),
+          backgroundColor: AppColors.primary,
         ),
       );
 
@@ -141,7 +142,7 @@ class _DietPreferencesScreenState extends State<DietPreferencesScreen> {
         decoration: InputDecoration(
           labelText: label,
           filled: true,
-          fillColor: Colors.white,
+          fillColor: AppColors.card,
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(14),
             borderSide: BorderSide.none,
@@ -196,7 +197,7 @@ class _DietPreferencesScreenState extends State<DietPreferencesScreen> {
                     label: Text(diet),
                     selected: selected,
                     selectedColor: const Color(0xFFCFE8DD),
-                    checkmarkColor: const Color(0xFF235844),
+                    checkmarkColor: AppColors.primary,
 
                     onSelected: (value) {
                       setState(() {
@@ -242,10 +243,10 @@ class _DietPreferencesScreenState extends State<DietPreferencesScreen> {
                   color: const Color(0xFFE8F3EE),
                   borderRadius: BorderRadius.circular(16),
                 ),
-                child: const Row(
+                child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Icon(Icons.info_outline, color: Color(0xFF235844)),
+                    Icon(Icons.info_outline, color: AppColors.primary),
                     SizedBox(width: 10),
                     Expanded(
                       child: Text(
@@ -266,7 +267,7 @@ class _DietPreferencesScreenState extends State<DietPreferencesScreen> {
                   onPressed: isSaving ? null : updateDietPreferences,
 
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF235844),
+                    backgroundColor: AppColors.primary,
                     foregroundColor: Colors.white,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16),

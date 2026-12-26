@@ -1,3 +1,4 @@
+import '../../theme/app_theme.dart';
 import '../../theme/app_background.dart';
 import 'package:fitnova/workout_display/display_screen/exercise_details.dart';
 import 'package:flutter/material.dart';
@@ -141,7 +142,7 @@ class _WorkoutSearchScreenState extends State<WorkoutSearchScreen> {
                           )
                         : null,
                     filled: true,
-                    fillColor: Colors.white,
+                    fillColor: AppColors.card,
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(18),
                       borderSide: BorderSide.none,
@@ -156,7 +157,7 @@ class _WorkoutSearchScreenState extends State<WorkoutSearchScreen> {
                 margin: const EdgeInsets.symmetric(horizontal: 16),
                 padding: const EdgeInsets.all(18),
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: AppColors.card,
                   borderRadius: BorderRadius.circular(18),
                 ),
                 child: Row(
@@ -251,7 +252,7 @@ class _WorkoutSearchScreenState extends State<WorkoutSearchScreen> {
                   margin: const EdgeInsets.fromLTRB(16, 0, 16, 16),
                   padding: const EdgeInsets.all(18),
                   decoration: BoxDecoration(
-                    color: Colors.green.shade50,
+                    color: AppColors.tint,
                     borderRadius: BorderRadius.circular(18),
                   ),
                   child: Row(
@@ -274,7 +275,7 @@ class _WorkoutSearchScreenState extends State<WorkoutSearchScreen> {
                 margin: const EdgeInsets.fromLTRB(16, 0, 16, 16),
                 padding: const EdgeInsets.all(18),
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: AppColors.card,
                   borderRadius: BorderRadius.circular(18),
                 ),
                 child: Row(

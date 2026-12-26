@@ -144,7 +144,7 @@ class WorkoutTab extends StatelessWidget {
     return Section(
       'Muscle groups',
       children: [
-        const Text('Days each group was actually trained', style: mutedStyle),
+        Text('Days each group was actually trained', style: mutedStyle),
         Radar({for (final e in trained.entries) e.key: e.value / top}),
         Stats({
           for (final e in trained.entries)
@@ -207,7 +207,7 @@ class WorkoutTab extends StatelessWidget {
         Heatmap(data.current),
         const SizedBox(height: 10),
         if (rows.isEmpty)
-          const Text('No workouts scheduled or logged yet.', style: mutedStyle)
+          Text('No workouts scheduled or logged yet.', style: mutedStyle)
         else
           ...rows,
       ],
@@ -246,7 +246,7 @@ class _ExerciseProgressState extends State<_ExerciseProgress> {
     };
 
     if (names.isEmpty) {
-      return const Section(
+      return Section(
         'Strength and exercise progress',
         children: [
           Text(

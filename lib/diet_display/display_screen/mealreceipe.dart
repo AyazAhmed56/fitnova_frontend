@@ -64,7 +64,7 @@ class MealRecipeScreen extends StatelessWidget {
 
     final placeholder = Container(
       color: AppColors.tint,
-      child: const Icon(Icons.restaurant, size: 64, color: AppColors.primary),
+      child: Icon(Icons.restaurant, size: 64, color: AppColors.primary),
     );
 
     return AppBackground.diet(child: Scaffold(
@@ -85,7 +85,7 @@ class MealRecipeScreen extends StatelessWidget {
                         errorBuilder: (_, _, _) => placeholder,
                       ),
               ),
-              const Positioned(
+              Positioned(
                 top: 8,
                 left: 8,
                 child: SafeArea(
@@ -202,7 +202,7 @@ class _Fact extends StatelessWidget {
       width: 76,
       padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 4),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.card,
         borderRadius: BorderRadius.circular(38),
         boxShadow: const [BoxShadow(color: Color(0x2614342A), blurRadius: 10)],
       ),

@@ -1,3 +1,4 @@
+import '../../theme/app_theme.dart';
 import '../../theme/app_background.dart';
 import 'package:fitnova/models/onboarding_data.dart';
 import 'package:fitnova/planner_screens/workout/splitprefer.dart';
@@ -11,7 +12,7 @@ class EquipmentPreferences extends StatefulWidget {
 }
 
 class _EquipmentPreferencesState extends State<EquipmentPreferences> {
-  static const Color primaryColor = Color(0xFF235844);
+  static Color get primaryColor => AppColors.primary;
 
   final Set<String> selectedPreferences = {};
 
@@ -138,7 +139,7 @@ class _EquipmentPreferencesState extends State<EquipmentPreferences> {
                         'No Equipment if you have none available.',
                         style: TextStyle(
                           fontSize: 14,
-                          color: Colors.grey.shade600,
+                          color: AppColors.muted,
                         ),
                       ),
                       const SizedBox(height: 20),
@@ -166,7 +167,7 @@ class _EquipmentPreferencesState extends State<EquipmentPreferences> {
                                   border: Border.all(
                                     color: isSelected
                                         ? primaryColor
-                                        : Colors.grey.shade300,
+                                        : AppColors.border,
                                     width: 1.4,
                                   ),
                                 ),
@@ -195,7 +196,7 @@ class _EquipmentPreferencesState extends State<EquipmentPreferences> {
                                             item['description'] as String,
                                             style: TextStyle(
                                               fontSize: 13,
-                                              color: Colors.grey.shade600,
+                                              color: AppColors.muted,
                                             ),
                                           ),
                                         ],

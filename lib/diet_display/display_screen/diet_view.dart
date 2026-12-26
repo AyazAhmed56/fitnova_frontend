@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../utils/plan_data.dart';
 import '../../widgets/design.dart';
+import '../../widgets/fx.dart';
 import '../../widgets/tracker.dart';
 
 /// The diet screen layout. It only displays what it is given.
@@ -25,7 +26,7 @@ class DietView extends StatelessWidget {
     required this.meals,
     required this.dailyTarget,
     required this.done,
-        required this.onGenerate,
+    required this.onGenerate,
     required this.onAllMeals,
     this.more = const [],
     this.logged,
@@ -70,45 +71,82 @@ class DietView extends StatelessWidget {
       physics: const AlwaysScrollableScrollPhysics(),
       padding: const EdgeInsets.fromLTRB(18, 18, 18, 28),
       children: [
-        Text('Eat well today', style: headingStyle.copyWith(fontSize: 23)),
-        const Text(
-          'Your personalized nutrition journey starts here.',
-          style: mutedStyle,
-        ),
-        const SizedBox(height: 14),
-        WeekCard(
-          ring: ProgressRing(
-            value: calories == 0 ? 0 : eaten / calories,
-            label: calories == 0 ? '--\ncal' : '${eaten.round()}\ncal',
-            size: 68,
+        FadeSlideIn(
+          child: HeroCard(
+            child: Row(
+              children: [
+                const Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Eat well today',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 24,
+                          fontWeight: FontWeight.w900,
+                        ),
+                      ),
+                      SizedBox(height: 6),
+                      Text(
+                        'Your personalised nutrition journey starts here.',
+                        style: TextStyle(
+                          color: Colors.white70,
+                          fontSize: 12,
+                          height: 1.4,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 12),
+                ProgressRing(
+                  value: calories == 0 ? 0 : eaten / calories,
+                  label: calories == 0 ? '--\ncal' : '${eaten.round()}\ncal',
+                  size: 84,
+                ),
+              ],
+            ),
           ),
         ),
         const SizedBox(height: 14),
-        Row(
-          children: [
-            macro('Proteins', 'protein'),
-            const SizedBox(width: 10),
-            macro('Carbs', 'carbs'),
-            const SizedBox(width: 10),
-            macro('Fats', 'fat'),
-          ],
+        FadeSlideIn(index: 1, child: const WeekCard()),
+        const SizedBox(height: 14),
+        FadeSlideIn(
+          index: 2,
+          child: Row(
+            children: [
+              macro('Proteins', 'protein'),
+              const SizedBox(width: 10),
+              macro('Carbs', 'carbs'),
+              const SizedBox(width: 10),
+              macro('Fats', 'fat'),
+            ],
+          ),
         ),
         const SizedBox(height: 14),
-        ...log,
-        Row(
-          children: [
-            Expanded(
-              child: PrimaryButton('Generate my meals', onPressed: onGenerate),
-            ),
-            if (meals.isNotEmpty) ...[
-              const SizedBox(width: 10),
-              IconButton.outlined(
-                tooltip: 'Full meal plan',
-                icon: const Icon(Icons.calendar_view_day_outlined),
-                onPressed: onAllMeals,
+        for (var i = 0; i < log.length; i++)
+          FadeSlideIn(index: 3 + i, child: log[i]),
+        FadeSlideIn(
+          index: 4,
+          child: Row(
+            children: [
+              Expanded(
+                child: PrimaryButton(
+                  'Generate my meals',
+                  onPressed: onGenerate,
+                ),
               ),
+              if (meals.isNotEmpty) ...[
+                const SizedBox(width: 10),
+                IconButton.outlined(
+                  tooltip: 'Full meal plan',
+                  icon: const Icon(Icons.calendar_view_day_outlined),
+                  onPressed: onAllMeals,
+                ),
+              ],
             ],
-          ],
+          ),
         ),
         if (more.isNotEmpty) ...[
           const SizedBox(height: 20),

@@ -262,7 +262,7 @@ class _CooldownScreenState extends State<CooldownScreen> {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  const Row(
+                                  Row(
                                     children: [
                                       Icon(
                                         Icons.lightbulb_outline,
@@ -570,7 +570,7 @@ class _CatalogGif extends StatelessWidget {
           height: 230,
           margin: const EdgeInsets.symmetric(horizontal: 16),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: AppColors.card,
             borderRadius: BorderRadius.circular(22),
             boxShadow: [
               BoxShadow(

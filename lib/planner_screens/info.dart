@@ -1,8 +1,12 @@
-import '../theme/app_background.dart';
-import 'package:fitnova/planner_screens/goal.dart';
 import 'package:flutter/material.dart';
-import '../models/onboarding_data.dart';
 
+import '../models/onboarding_data.dart';
+import '../services/profile_photo.dart';
+import '../widgets/design.dart';
+import '../widgets/question_flow.dart';
+import 'goal.dart';
+
+/// Basic details, one or two questions per slide.
 class Infoscreen extends StatefulWidget {
   const Infoscreen({super.key});
 
@@ -11,382 +15,172 @@ class Infoscreen extends StatefulWidget {
 }
 
 class _InfoscreenState extends State<Infoscreen> {
-  String? selectedGender;
-  final _formKey = GlobalKey<FormState>();
-  final TextEditingController nameController = TextEditingController();
-  final TextEditingController ageController = TextEditingController();
-  final TextEditingController heightController = TextEditingController();
-  final TextEditingController weightController = TextEditingController();
-  final TextEditingController phoneController = TextEditingController();
-  final TextEditingController medicalController = TextEditingController();
+  String? _gender;
+  final _name = TextEditingController();
+  final _age = TextEditingController();
+  final _height = TextEditingController();
+  final _weight = TextEditingController();
+  final _phone = TextEditingController();
+  final _medical = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    for (final c in [_name, _age, _height, _weight, _phone, _medical]) {
+      c.addListener(() => setState(() {}));
+    }
+  }
+
+  @override
+  void dispose() {
+    for (final c in [_name, _age, _height, _weight, _phone, _medical]) {
+      c.dispose();
+    }
+    super.dispose();
+  }
+
+  bool get _nameOk => _name.text.trim().isNotEmpty;
+
+  bool get _ageOk {
+    final age = int.tryParse(_age.text);
+    return age != null && age > 0 && age < 120 && _gender != null;
+  }
+
+  bool _numOk(String text) {
+    final v = double.tryParse(text);
+    return v != null && v > 0 && v <= 300;
+  }
+
+  bool get _bodyOk => _numOk(_height.text) && _numOk(_weight.text);
+
+  bool get _contactOk =>
+      RegExp(r'^\d{10}$').hasMatch(_phone.text) &&
+      _medical.text.trim().isNotEmpty;
+
+  void _finish() {
+    final data = OnboardingData.instance;
+    data.fullName = _name.text.trim();
+    data.age = int.tryParse(_age.text) ?? 0;
+    data.gender = _gender ?? '';
+    data.height = double.tryParse(_height.text) ?? 0;
+    data.weight = double.tryParse(_weight.text) ?? 0;
+    data.phone = int.tryParse(_phone.text) ?? 0;
+    data.medical = _medical.text.trim();
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const Goalscreen()),
+    );
+  }
+
+  Widget _field(
+    String label,
+    TextEditingController c, {
+    String? hint,
+    String? suffix,
+    TextInputType? type,
+  }) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Question(label),
+        TextField(
+          controller: c,
+          keyboardType: type,
+          decoration: InputDecoration(hintText: hint, suffixText: suffix),
+        ),
+      ],
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
-    return AppBackground.main(child: Scaffold(
-      appBar: AppBar(
-        title: const Text('Information Details'),
-        centerTitle: true,
-      ),
-
-      body: SafeArea(
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            final sw = constraints.maxWidth;
-            final sh = constraints.maxHeight;
-
-            return Form(
-              key: _formKey,
-              child: SingleChildScrollView(
-                child: Padding(
-                  padding: EdgeInsets.all(sw * 0.05),
-
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-
-                    children: [
-                      SizedBox(height: sh * 0.01),
-
-                      Center(
-                        child: Text(
-                          'Basic Information',
-                          style: TextStyle(
-                            fontSize: sw * 0.06,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ),
-
-                      SizedBox(height: sh * 0.04),
-
-                      Text(
-                        'Full Name',
-                        style: TextStyle(
-                          fontSize: sw * 0.04,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-
-                      SizedBox(height: sh * 0.01),
-
-                      TextFormField(
-                        controller: nameController,
-                        validator: (value) {
-                          if (value == null || value.trim().isEmpty) {
-                            return "Please enter your name";
-                          }
-                          return null;
-                        },
-                        decoration: InputDecoration(
-                          hintText: 'Enter Full Name',
-
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(sw * 0.03),
-                          ),
-
-                          contentPadding: EdgeInsets.symmetric(
-                            horizontal: sw * 0.04,
-                            vertical: sh * 0.018,
-                          ),
-                        ),
-                      ),
-
-                      SizedBox(height: sh * 0.03),
-
-                      Row(
-                        children: [
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  'Age',
-                                  style: TextStyle(
-                                    fontSize: sw * 0.04,
-                                    fontWeight: FontWeight.w500,
-                                  ),
-                                ),
-
-                                SizedBox(height: sh * 0.01),
-
-                                TextFormField(
-                                  controller: ageController,
-                                  keyboardType: TextInputType.number,
-                                  validator: (value) {
-                                    if (value == null || value.isEmpty) {
-                                      return "Please enter your age";
-                                    }
-                                    final age = int.tryParse(value);
-                                    if (age == null) {
-                                      return "Enter the valid age";
-                                    }
-                                    if (age < 5 || age > 100) {
-                                      return "Age should be between 5 to 100";
-                                    }
-                                    return null;
-                                  },
-                                  decoration: InputDecoration(
-                                    hintText: 'Age',
-                                    border: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(
-                                        sw * 0.03,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-
-                          SizedBox(width: sw * 0.04),
-
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  'Gender',
-                                  style: TextStyle(
-                                    fontSize: sw * 0.04,
-                                    fontWeight: FontWeight.w500,
-                                  ),
-                                ),
-
-                                SizedBox(height: sh * 0.01),
-
-                                DropdownButtonFormField<String>(
-                                  value: selectedGender,
-                                  decoration: InputDecoration(
-                                    border: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(
-                                        sw * 0.03,
-                                      ),
-                                    ),
-                                  ),
-
-                                  items: const [
-                                    DropdownMenuItem(
-                                      value: 'Male',
-                                      child: Text('Male'),
-                                    ),
-                                    DropdownMenuItem(
-                                      value: 'Female',
-                                      child: Text('Female'),
-                                    ),
-                                    DropdownMenuItem(
-                                      value: 'Other',
-                                      child: Text('Other'),
-                                    ),
-                                  ],
-
-                                  onChanged: (value) {
-                                    setState(() {
-                                      selectedGender = value;
-                                    });
-                                  },
-                                  validator: (value) {
-                                    if (value == null) {
-                                      return "Please select your gender";
-                                    }
-                                    return null;
-                                  },
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-
-                      SizedBox(height: sh * 0.03),
-
-                      Text(
-                        'Height (in cm)',
-                        style: TextStyle(
-                          fontSize: sw * 0.04,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-
-                      SizedBox(height: sh * 0.01),
-
-                      TextFormField(
-                        controller: heightController,
-                        keyboardType: TextInputType.number,
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return "Please mention your height";
-                          }
-                          final height = double.tryParse(value);
-                          if (height == null || height < 0 || height > 300) {
-                            return "Height is not valid";
-                          }
-                          return null;
-                        },
-                        decoration: InputDecoration(
-                          hintText: 'Height',
-                          suffixText: 'cm',
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(sw * 0.03),
-                          ),
-                        ),
-                      ),
-
-                      SizedBox(height: sh * 0.03),
-
-                      Text(
-                        'Weight (in kg)',
-                        style: TextStyle(
-                          fontSize: sw * 0.04,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-
-                      SizedBox(height: sh * 0.01),
-
-                      TextFormField(
-                        controller: weightController,
-                        keyboardType: TextInputType.number,
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return "Please mention your weight";
-                          }
-                          final weight = double.tryParse(value);
-                          if (weight == null || weight < 0 || weight > 300) {
-                            return "Weight is not valid";
-                          }
-                          return null;
-                        },
-                        decoration: InputDecoration(
-                          hintText: 'Weight',
-                          suffixText: 'kg',
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(sw * 0.03),
-                          ),
-                        ),
-                      ),
-
-                      SizedBox(height: sh * 0.03),
-
-                      Text(
-                        'Any Medical Records/History',
-                        style: TextStyle(
-                          fontSize: sw * 0.04,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-                      Text(
-                        'Type NA if no medical records',
-                        style: TextStyle(fontSize: sw * 0.02),
-                      ),
-
-                      SizedBox(height: sh * 0.01),
-
-                      TextFormField(
-                        controller: medicalController,
-                        keyboardType: TextInputType.text,
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return "Please enter your medical history ";
-                          }
-                          return null;
-                        },
-                        decoration: InputDecoration(
-                          hintText: 'Blood pressure, diabetes, etc.',
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(sw * 0.03),
-                          ),
-                        ),
-                      ),
-
-                      SizedBox(height: sh * 0.03),
-
-                      Text(
-                        'Phone No.',
-                        style: TextStyle(
-                          fontSize: sw * 0.04,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-
-                      SizedBox(height: sh * 0.01),
-
-                      TextFormField(
-                        controller: phoneController,
-                        keyboardType: TextInputType.number,
-                        validator: (value) {
-                          if (value == null || value.trim().isEmpty) {
-                            return "Please enter you phone no.";
-                          }
-                          if (!RegExp(r'^\d+$').hasMatch(value)) {
-                            return "Phone no. should contin only digits";
-                          }
-                          if (value.length != 10) {
-                            return "Phone no. must be of 10 digits";
-                          }
-                          return null;
-                        },
-                        decoration: InputDecoration(
-                          hintText: 'Phone No',
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(sw * 0.03),
-                          ),
-                        ),
-                      ),
-
-                      SizedBox(height: sh * 0.05),
-
-                      SizedBox(
-                        width: double.infinity,
-                        height: sh * 0.06,
-
-                        child: ElevatedButton(
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF235844),
-
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(sw * 0.03),
-                            ),
-                          ),
-
-                          onPressed: () {
-                            final data = OnboardingData.instance;
-                            data.fullName = nameController.text;
-                            data.age = int.tryParse(ageController.text) ?? 0;
-                            data.gender = selectedGender ?? '';
-                            data.height =
-                                double.tryParse(heightController.text) ?? 0;
-                            data.weight =
-                                double.tryParse(weightController.text) ?? 0;
-                            data.phone =
-                                int.tryParse(phoneController.text) ?? 0;
-                            data.medical = medicalController.text;
-                            if (_formKey.currentState!.validate()) {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (_) => const Goalscreen(),
-                                ),
-                              );
-                            }
-                          },
-
-                          child: Text(
-                            'Next',
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: sw * 0.04,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
+    return QuestionFlow(
+      label: 'Basic information',
+      finishLabel: 'Next',
+      onFinish: _finish,
+      steps: [
+        QStep(
+          title: "Let's get to know you",
+          hint: 'A profile photo is optional.',
+          valid: _nameOk,
+          builder: (context, next) => Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Center(
+                child: ValueListenableBuilder<int>(
+                  valueListenable: ProfilePhoto.version,
+                  builder: (context, _, _) => ProfileAvatar(
+                    radius: 48,
+                    editBadge: true,
+                    onTap: () => ProfilePhoto.pickAndUpload(context),
                   ),
                 ),
               ),
-            );
-          },
+              _field('Full name', _name, hint: 'Enter your full name'),
+            ],
+          ),
         ),
-      ),
-    ));
+        QStep(
+          title: 'Age and gender',
+          valid: _ageOk,
+          builder: (context, next) => Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _field('Age', _age, hint: 'Years', type: TextInputType.number),
+              const Question('Gender'),
+              ChoiceGrid(
+                options: const ['Male', 'Female', 'Other'],
+                columns: 3,
+                big: true,
+                selected: {if (_gender != null) _gender!},
+                onTap: (v) => setState(() => _gender = v),
+              ),
+            ],
+          ),
+        ),
+        QStep(
+          title: 'Height and weight',
+          hint: 'Used to work out your calories and BMI.',
+          valid: _bodyOk,
+          builder: (context, next) => Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _field(
+                'Height',
+                _height,
+                suffix: 'cm',
+                type: const TextInputType.numberWithOptions(decimal: true),
+              ),
+              _field(
+                'Weight',
+                _weight,
+                suffix: 'kg',
+                type: const TextInputType.numberWithOptions(decimal: true),
+              ),
+            ],
+          ),
+        ),
+        QStep(
+          title: 'Contact and health',
+          valid: _contactOk,
+          builder: (context, next) => Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _field(
+                'Phone number',
+                _phone,
+                hint: '10 digits',
+                type: TextInputType.phone,
+              ),
+              _field(
+                'Medical history',
+                _medical,
+                hint: 'Type NA if none',
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
   }
 }

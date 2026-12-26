@@ -1,3 +1,4 @@
+import '../../theme/app_theme.dart';
 import 'package:flutter/material.dart';
 
 /// ---------------------------------------------------------------------
@@ -8,22 +9,22 @@ import 'package:flutter/material.dart';
 class WorkoutColors {
   WorkoutColors._();
 
-  static const Color background = Color(0xFFF8F9F5);
-  static const Color secondaryBackground = Color(0xFFE8F0E5);
-  static const Color cardBackground = Color(0xFFFFFFFF); // Pure White
+  static Color get background => AppColors.surface;
+  static Color get secondaryBackground => AppColors.tint;
+  static Color get cardBackground => AppColors.card;
 
   static const Color primaryGradientStart = Color(0xFF4F7A67);
-  static const Color primaryGradientEnd = Color(0xFF235844);
+  static Color get primaryGradientEnd => AppColors.primary;
 
   static const Color buttonGradientStart = Color(0xFF2F6E52);
   static const Color buttonGradientEnd = Color(0xFF14342A);
 
-  static const Color border = Color(0xFFE2E9E0);
+  static Color get border => AppColors.border;
 
-  static const Color primaryText = Color(0xFF1F4F39);
-  static const Color secondaryText = Color(0xFF6B907F);
+  static Color get primaryText => AppColors.primaryDark;
+  static Color get secondaryText => AppColors.muted;
 
-  static const Color icon = Color(0xFF235844);
+  static Color get icon => AppColors.primary;
   static const Color accent = Color(0xFF4F7A67);
 
   static const Color shadow = Color(0x14000000); // 8% opacity black
@@ -32,7 +33,7 @@ class WorkoutColors {
 class WorkoutGradients {
   WorkoutGradients._();
 
-  static const LinearGradient primary = LinearGradient(
+  static LinearGradient get primary => LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
     colors: [

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../theme/app_theme.dart';
+
 class SelectionCard extends StatelessWidget {
   final String title;
   final String image;
@@ -29,20 +31,20 @@ class SelectionCard extends StatelessWidget {
             curve: Curves.easeInOut,
 
             decoration: BoxDecoration(
-              color: selected ? Colors.green.shade50 : Colors.white,
+              color: selected ? AppColors.tint : AppColors.card,
 
               borderRadius: BorderRadius.circular(18),
 
               border: Border.all(
                 color: selected
-                    ? const Color(0xFF235844)
-                    : Colors.grey.shade300,
+                    ? AppColors.primary
+                    : AppColors.border,
                 width: selected ? 2 : 1.2,
               ),
 
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(.05),
+                  color: AppColors.glow,
                   blurRadius: 10,
                   offset: const Offset(0, 4),
                 ),
@@ -61,7 +63,7 @@ class SelectionCard extends StatelessWidget {
 
                     child: Icon(
                       selected ? Icons.check_circle : Icons.circle_outlined,
-                      color: selected ? const Color(0xFF235844) : Colors.grey,
+                      color: selected ? AppColors.primary : AppColors.muted,
                       size: sw * .13,
                     ),
                   ),

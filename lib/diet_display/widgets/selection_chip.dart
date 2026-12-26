@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../theme/app_theme.dart';
+
 class SelectionChip extends StatelessWidget {
   final String title;
   final bool selected;
@@ -15,13 +17,13 @@ class SelectionChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return FilterChip(
-      label: Text(title),
+      label: Text(title, style: TextStyle(color: AppColors.ink)),
       selected: selected,
-      selectedColor: Colors.green.shade100,
-      checkmarkColor: const Color(0xFF235844),
+      selectedColor: AppColors.tint,
+      checkmarkColor: AppColors.primary,
 
       side: BorderSide(
-        color: selected ? const Color(0xFF235844) : Colors.grey.shade300,
+        color: selected ? AppColors.primary : AppColors.border,
       ),
 
       onSelected: (_) => onTap(),

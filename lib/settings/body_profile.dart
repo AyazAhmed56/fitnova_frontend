@@ -1,4 +1,5 @@
 import '../theme/app_background.dart';
+import '../theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -24,8 +25,8 @@ class _BodyProfileScreenState extends State<BodyProfileScreen> {
   String bodyGoal = "";
   String fitnessLevel = "";
 
-  final Color primary = const Color(0xFF235844);
-  final Color lightGreen = const Color(0xFFEAF4F0);
+  final Color primary = AppColors.primary;
+  final Color lightGreen = AppColors.tint;
 
   final List<String> bodyTypes = [
     "Ectomorph",
@@ -132,7 +133,7 @@ class _BodyProfileScreenState extends State<BodyProfileScreen> {
           labelText: label,
           prefixIcon: Icon(icon, color: primary),
           filled: true,
-          fillColor: Colors.white,
+          fillColor: AppColors.card,
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(16),
             borderSide: BorderSide.none,
@@ -211,7 +212,7 @@ class _BodyProfileScreenState extends State<BodyProfileScreen> {
                             style: TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.bold,
-                              color: Color(0xFF1F2933),
+                              color: AppColors.ink,
                             ),
                           ),
                           const SizedBox(height: 4),
@@ -219,7 +220,7 @@ class _BodyProfileScreenState extends State<BodyProfileScreen> {
                             "Tell FitNova how you want to shape your body.",
                             style: TextStyle(
                               fontSize: 13,
-                              color: Colors.grey.shade700,
+                              color: AppColors.muted,
                             ),
                           ),
                         ],
@@ -279,7 +280,7 @@ class _BodyProfileScreenState extends State<BodyProfileScreen> {
               Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: AppColors.card,
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: Row(
@@ -291,7 +292,7 @@ class _BodyProfileScreenState extends State<BodyProfileScreen> {
                       child: Text(
                         "Your body information helps FitNova personalize your workout and nutrition recommendations.",
                         style: TextStyle(
-                          color: Colors.grey.shade700,
+                          color: AppColors.muted,
                           fontSize: 13,
                         ),
                       ),

@@ -419,7 +419,7 @@ class _AiCoachScreenState extends State<AiCoachScreen> {
   // ============================================================
 
   Future<void> _changeChatColor(Map<String, dynamic> chat) async {
-    const colors = [
+    final colors = [
       AppColors.primary,
       Color(0xFF2563EB),
       Color(0xFF7C3AED),
@@ -569,7 +569,7 @@ class _AiCoachScreenState extends State<AiCoachScreen> {
           children: [
             _coachAvatar(34),
             const SizedBox(width: 10),
-            const Flexible(
+            Flexible(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -599,7 +599,7 @@ class _AiCoachScreenState extends State<AiCoachScreen> {
           ),
           const SizedBox(width: 4),
         ],
-        bottom: const PreferredSize(
+        bottom: PreferredSize(
           preferredSize: Size.fromHeight(1),
           child: Divider(height: 1, color: AppColors.border),
         ),
@@ -613,7 +613,7 @@ class _AiCoachScreenState extends State<AiCoachScreen> {
     return Container(
       width: size,
       height: size,
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: AppColors.primary,
         shape: BoxShape.circle,
       ),
@@ -655,7 +655,7 @@ class _AiCoachScreenState extends State<AiCoachScreen> {
                       ),
               ),
               if (_isLoading)
-                const Padding(
+                Padding(
                   padding: EdgeInsets.fromLTRB(16, 4, 16, 4),
                   child: Row(
                     children: [
@@ -744,7 +744,7 @@ class _AiCoachScreenState extends State<AiCoachScreen> {
           children: [
             _coachAvatar(64),
             const SizedBox(height: 18),
-            const Text(
+            Text(
               'How can I help you today?',
               textAlign: TextAlign.center,
               style: TextStyle(
@@ -754,7 +754,7 @@ class _AiCoachScreenState extends State<AiCoachScreen> {
               ),
             ),
             const SizedBox(height: 8),
-            const Text(
+            Text(
               'Ask about your health, diet or workout.',
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: 13, color: AppColors.muted),
@@ -764,10 +764,10 @@ class _AiCoachScreenState extends State<AiCoachScreen> {
               Padding(
                 padding: const EdgeInsets.only(bottom: 10),
                 child: Material(
-                  color: Colors.white,
+                  color: AppColors.card,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(14),
-                    side: const BorderSide(color: AppColors.border),
+                    side: BorderSide(color: AppColors.border),
                   ),
                   clipBehavior: Clip.antiAlias,
                   child: ListTile(
@@ -852,7 +852,7 @@ class _AiCoachScreenState extends State<AiCoachScreen> {
               padding: const EdgeInsets.fromLTRB(16, 14, 8, 12),
               child: Row(
                 children: [
-                  const Expanded(
+                  Expanded(
                     child: Text(
                       'Your chats',
                       style: TextStyle(
@@ -894,7 +894,7 @@ class _AiCoachScreenState extends State<AiCoachScreen> {
             if (_isLoadingChats)
               const Expanded(child: Center(child: CircularProgressIndicator()))
             else if (_chats.isEmpty)
-              const Expanded(
+              Expanded(
                 child: Center(
                   child: Text(
                     'No chats yet',
@@ -909,8 +909,8 @@ class _AiCoachScreenState extends State<AiCoachScreen> {
               if (_chats.every((chat) => chat["is_pinned"] == true))
                 const Spacer(),
             ],
-            const Divider(height: 1, color: AppColors.border),
-            const Padding(
+            Divider(height: 1, color: AppColors.border),
+            Padding(
               padding: EdgeInsets.all(14),
               child: Text(
                 'Chats older than 30 days are removed automatically.',
@@ -1023,7 +1023,7 @@ class _AiCoachScreenState extends State<AiCoachScreen> {
 
                       overflow: TextOverflow.ellipsis,
 
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
                         color: AppColors.ink,

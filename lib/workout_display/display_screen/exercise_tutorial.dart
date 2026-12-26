@@ -23,7 +23,7 @@ class ExerciseTutorialScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final placeholder = Container(
       color: AppColors.tint,
-      child: const Icon(
+      child: Icon(
         Icons.fitness_center,
         size: 56,
         color: AppColors.primary,
@@ -87,7 +87,7 @@ class ExerciseTutorialScreen extends StatelessWidget {
               ),
             ),
           ),
-          const Padding(
+          Padding(
             padding: EdgeInsets.only(top: 6, bottom: 10),
             child: Text('Video opens in YouTube', style: mutedStyle),
           ),

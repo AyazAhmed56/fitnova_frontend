@@ -1,3 +1,4 @@
+import '../../theme/app_theme.dart';
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
@@ -62,7 +63,7 @@ class DayCard extends StatelessWidget {
                         radius: 24,
                         backgroundColor: isToday
                             ? Theme.of(context).primaryColor.withOpacity(.15)
-                            : Colors.grey.shade200,
+                            : AppColors.border,
                         child: Icon(
                           Icons.calendar_today,
                           color: isToday

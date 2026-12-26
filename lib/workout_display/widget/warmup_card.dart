@@ -58,7 +58,7 @@ class WarmupCard extends StatelessWidget {
                     CircleAvatar(
                       radius: 22,
                       backgroundColor: AppColors.primary.withOpacity(.15),
-                      child: const Icon(
+                      child: Icon(
                         Icons.local_fire_department,
                         color: AppColors.primary,
                       ),
@@ -105,8 +105,8 @@ class WarmupCard extends StatelessWidget {
                   ),
                   child: Text(
                     warmup.bodyPart,
-                    style: const TextStyle(
-                      color: Color(0xFF1F2933),
+                    style: TextStyle(
+                      color: AppColors.ink,
                       fontWeight: FontWeight.w600,
                     ),
                   ),

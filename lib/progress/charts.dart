@@ -8,10 +8,10 @@ import '../widgets/design.dart';
 import 'analytics.dart';
 import 'widgets.dart';
 
-const chartColors = [
+List<Color> get chartColors => [
   AppColors.primary,
   AppColors.accent,
-  Color(0xFF7FA98F),
+  const Color(0xFF7FA98F),
   AppColors.border,
 ];
 
@@ -60,7 +60,7 @@ class _ChartState extends State<Chart> {
     final date = DateFormat('d MMM');
     final i = _selected;
     final picked = i != null && i < points.length ? points[i] : null;
-    const axis = TextStyle(fontSize: 10, color: AppColors.muted);
+    final axis = TextStyle(fontSize: 10, color: AppColors.muted);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -78,7 +78,7 @@ class _ChartState extends State<Chart> {
               ? 'Nothing logged in this period'
               : 'Tap the chart for values'
                     '${widget.target == null ? '' : '  •  dashed line: target'}',
-          style: const TextStyle(fontSize: 11, color: AppColors.muted),
+          style: TextStyle(fontSize: 11, color: AppColors.muted),
         ),
         const SizedBox(height: 8),
         if (known.isNotEmpty) ...[
@@ -257,7 +257,7 @@ class Donut extends StatelessWidget {
                 child: Text(
                   centre,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 13,
                     height: 1.2,
                     fontWeight: FontWeight.w800,
@@ -410,7 +410,7 @@ class _RadarPainter extends CustomPainter {
       final text = TextPainter(
         text: TextSpan(
           text: label,
-          style: const TextStyle(fontSize: 10.5, color: AppColors.muted),
+          style: TextStyle(fontSize: 10.5, color: AppColors.muted),
         ),
         textDirection: TextDirection.ltr,
       )..layout();
@@ -454,7 +454,7 @@ class Heatmap extends StatelessWidget {
         ),
       ),
     );
-    const note = Text(
+    final note = Text(
       'One square per day. Darker means more of meals, workout and water '
       'was logged.',
       style: mutedStyle,

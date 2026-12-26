@@ -1,4 +1,5 @@
 import '../theme/app_background.dart';
+import '../theme/app_theme.dart';
 import 'package:fitnova/mainscreen.dart';
 import 'package:fitnova/diet_display/display_screen/skincare_screen.dart';
 import 'package:fitnova/diet_display/display_screen/haircare_screen.dart';
@@ -286,7 +287,7 @@ class _PlanGeneratorState extends State<PlanGenerator> {
                       style: TextStyle(
                         fontSize: sw * 0.04,
                         fontWeight: FontWeight.w500,
-                        color: Colors.grey.shade700,
+                        color: AppColors.muted,
                       ),
                     ),
 

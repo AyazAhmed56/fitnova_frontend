@@ -230,7 +230,7 @@ class WeightSection extends StatelessWidget {
         }),
         const SizedBox(height: 10),
         if (data.weights.isEmpty)
-          const Text(
+          Text(
             'Log your weight to start a history. The current value comes from '
             'your profile.',
             style: mutedStyle,

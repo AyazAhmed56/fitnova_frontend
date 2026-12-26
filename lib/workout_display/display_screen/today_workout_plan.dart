@@ -1,4 +1,5 @@
 import '../../theme/app_background.dart';
+import '../../theme/app_theme.dart';
 import 'package:flutter/material.dart';
 
 import '../../progress/today_workout_log.dart';
@@ -177,10 +178,10 @@ class _TodayWorkoutPlanState extends State<TodayWorkoutPlan> {
                 children: [
                   const SizedBox(height: 100),
 
-                  const Icon(
+                  Icon(
                     Icons.calendar_today_outlined,
                     size: 60,
-                    color: Color(0xFF235844),
+                    color: AppColors.primary,
                   ),
 
                   const SizedBox(height: 18),
@@ -293,11 +294,11 @@ class _TodayHeaderCard extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(24),
 
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
 
-          colors: [Color(0xFF235844), Color(0xFF8AB8A3)],
+          colors: [AppColors.primary, Color(0xFF8AB8A3)],
         ),
       ),
 
@@ -482,7 +483,7 @@ class _RestDayCard extends StatelessWidget {
       padding: const EdgeInsets.all(24),
 
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.card,
 
         borderRadius: BorderRadius.circular(22),
 

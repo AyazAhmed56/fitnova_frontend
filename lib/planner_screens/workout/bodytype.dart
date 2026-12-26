@@ -1,3 +1,4 @@
+import '../../theme/app_theme.dart';
 import '../../theme/app_background.dart';
 import 'package:fitnova/models/onboarding_data.dart';
 import 'package:fitnova/planner_screens/plangenerator.dart';
@@ -184,7 +185,7 @@ class _BodyTypeScreenState extends State<BodyTypeScreen> {
                           //     style: TextStyle(
                           //       fontSize: sw * 0.055,
                           //       fontWeight: FontWeight.w300,
-                          //       color: Colors.grey.shade700,
+                          //       color: AppColors.muted,
                           //     ),
                           //   ),
                           // ),
@@ -199,7 +200,7 @@ class _BodyTypeScreenState extends State<BodyTypeScreen> {
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontSize: sw * .04,
-                            color: Colors.grey.shade600,
+                            color: AppColors.muted,
                           ),
                         ),
                       ),
@@ -312,13 +313,13 @@ class _BodyTypeScreenState extends State<BodyTypeScreen> {
                                 ),
                                 decoration: BoxDecoration(
                                   color: selected
-                                      ? Colors.green.shade50
+                                      ? AppColors.tint
                                       : Colors.white,
                                   borderRadius: BorderRadius.circular(15),
                                   border: Border.all(
                                     color: selected
-                                        ? const Color(0xFF235844)
-                                        : Colors.grey.shade300,
+                                        ? AppColors.primary
+                                        : AppColors.border,
                                     width: selected ? 2 : 1,
                                   ),
                                   boxShadow: [
@@ -336,7 +337,7 @@ class _BodyTypeScreenState extends State<BodyTypeScreen> {
                                           ? Icons.check_circle
                                           : Icons.circle_outlined,
                                       color: selected
-                                          ? const Color(0xFF235844)
+                                          ? AppColors.primary
                                           : Colors.grey,
                                     ),
                                     SizedBox(width: sw * .03),
@@ -364,7 +365,7 @@ class _BodyTypeScreenState extends State<BodyTypeScreen> {
                         height: sh * .065,
                         child: ElevatedButton(
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF235844),
+                            backgroundColor: AppColors.primary,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(16),
                             ),

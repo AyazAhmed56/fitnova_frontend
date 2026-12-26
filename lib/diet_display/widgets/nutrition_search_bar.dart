@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../theme/app_theme.dart';
 
 class NutritionSearchBar extends StatefulWidget {
   final void Function(String query) onSearch;
@@ -120,10 +121,10 @@ class _NutritionSearchBarState
 
           onSubmitted: _submit,
 
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 13,
             fontWeight: FontWeight.w500,
-            color: Color(0xFF1F2933),
+            color: AppColors.ink,
           ),
 
           decoration:
@@ -133,14 +134,14 @@ class _NutritionSearchBarState
 
             hintStyle: TextStyle(
               fontSize: 12.5,
-              color: Colors.grey.shade600,
+              color: AppColors.muted,
             ),
 
             prefixIcon:
-                const Icon(
+                Icon(
               Icons.search_rounded,
               size: 19,
-              color: Color(0xFF235844),
+              color: AppColors.primary,
             ),
 
             suffixIcon:
@@ -163,7 +164,7 @@ class _NutritionSearchBarState
                     size: 18,
                   ),
                   color:
-                      const Color(0xFF235844),
+                      AppColors.primary,
                 );
               },
             ),
@@ -286,7 +287,7 @@ class _NutritionSearchBarState
                         Divider(
                   height: 1,
                   color:
-                      Colors.grey.shade200,
+                      AppColors.border,
                 ),
 
                 itemBuilder:
@@ -317,12 +318,12 @@ class _NutritionSearchBarState
                       ),
 
                       child:
-                          const Icon(
+                          Icon(
                         Icons
                             .restaurant_rounded,
                         size: 16,
                         color:
-                            Color(0xFF235844),
+                            AppColors.primary,
                       ),
                     ),
 
@@ -330,12 +331,12 @@ class _NutritionSearchBarState
                       nutrient,
 
                       style:
-                          const TextStyle(
+                          TextStyle(
                         fontSize: 13,
                         fontWeight:
                             FontWeight.w600,
                         color:
-                            Color(0xFF1F2933),
+                            AppColors.ink,
                       ),
                     ),
 

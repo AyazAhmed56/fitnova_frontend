@@ -118,14 +118,14 @@ class SetupPage extends StatelessWidget {
   }
 }
 
-const headingStyle = TextStyle(
+TextStyle get headingStyle => TextStyle(
   fontSize: 27,
   height: 1.15,
   fontWeight: FontWeight.w800,
   color: AppColors.primaryDark,
 );
 
-const mutedStyle = TextStyle(
+TextStyle get mutedStyle => TextStyle(
   fontSize: 12,
   height: 1.45,
   color: AppColors.muted,
@@ -146,10 +146,10 @@ class Question extends StatelessWidget {
         children: [
           Text(
             text,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w700,
-              color: Color(0xFF1F2933),
+              color: AppColors.ink,
             ),
           ),
           if (hint != null) Text(hint!, style: mutedStyle),
@@ -165,6 +165,7 @@ class ChoiceGrid extends StatelessWidget {
   final Set<String> selected;
   final ValueChanged<String> onTap;
   final int columns;
+  final bool big;
 
   const ChoiceGrid({
     super.key,
@@ -172,6 +173,7 @@ class ChoiceGrid extends StatelessWidget {
     required this.selected,
     required this.onTap,
     this.columns = 2,
+    this.big = false,
   });
 
   @override
@@ -189,27 +191,27 @@ class ChoiceGrid extends StatelessWidget {
                 child: Material(
                   color: selected.contains(option)
                       ? AppColors.primary
-                      : Colors.white,
+                      : AppColors.card,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(10),
-                    side: const BorderSide(color: AppColors.border),
+                    side: BorderSide(color: AppColors.border),
                   ),
                   child: InkWell(
                     borderRadius: BorderRadius.circular(10),
                     onTap: () => onTap(option),
                     child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                        vertical: 11,
-                        horizontal: 4,
+                      padding: EdgeInsets.symmetric(
+                        vertical: big ? 18 : 11,
+                        horizontal: 6,
                       ),
                       child: Text(
                         option,
                         textAlign: TextAlign.center,
                         style: TextStyle(
-                          fontSize: 12,
+                          fontSize: big ? 14 : 12,
                           fontWeight: FontWeight.w600,
                           color: selected.contains(option)
-                              ? Colors.white
+                              ? AppColors.onPrimary
                               : AppColors.ink,
                         ),
                       ),
@@ -249,11 +251,11 @@ class SetupField extends StatelessWidget {
     return TextField(
       controller: controller,
       maxLines: lines,
-      style: const TextStyle(fontSize: 14, color: AppColors.ink),
+      style: TextStyle(fontSize: 14, color: AppColors.ink),
       decoration: InputDecoration(
         hintText: hint,
         suffixText: suffix,
-        fillColor: Colors.white,
+        fillColor: AppColors.card,
         border: border(AppColors.border),
         enabledBorder: border(AppColors.border),
         focusedBorder: border(AppColors.primary),
@@ -318,14 +320,14 @@ class NumberedSteps extends StatelessWidget {
                   backgroundColor: AppColors.primary,
                   child: Text(
                     '${i + 1}',
-                    style: const TextStyle(fontSize: 11, color: Colors.white),
+                    style: TextStyle(fontSize: 11, color: AppColors.onPrimary),
                   ),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(
                     steps[i],
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 13,
                       height: 1.5,
                       color: AppColors.ink,

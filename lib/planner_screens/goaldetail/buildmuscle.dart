@@ -1,3 +1,4 @@
+import '../../theme/app_theme.dart';
 import '../../theme/app_background.dart';
 import 'package:fitnova/diet_display/widgets/selectable_card.dart';
 import 'package:flutter/material.dart';
@@ -98,7 +99,7 @@ class _BuildMuscleDetailsState extends State<BuildMuscleDetails> {
                       child: Icon(
                         Icons.fitness_center,
                         size: sw * 0.16,
-                        color: const Color(0xFF235844),
+                        color: AppColors.primary,
                       ),
                     ),
 
@@ -305,7 +306,7 @@ class _BuildMuscleDetailsState extends State<BuildMuscleDetails> {
                       height: sh * 0.065,
                       child: ElevatedButton(
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF235844),
+                          backgroundColor: AppColors.primary,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(sw * 0.03),
                           ),

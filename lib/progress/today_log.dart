@@ -36,7 +36,7 @@ class TodayMeals extends StatelessWidget {
       ),
       children: [
         if (meals.isEmpty && logs.isEmpty)
-          const Text(
+          Text(
             'No meals yet. Generate a diet plan, or add what you ate.',
             style: mutedStyle,
           ),
@@ -407,7 +407,7 @@ class _WaterState extends State<TodayWater> {
         ),
         if (widget.entries.isNotEmpty) ...[
           const SizedBox(height: 8),
-          const Text('Today\'s entries (tap × to undo)', style: mutedStyle),
+          Text('Today\'s entries (tap × to undo)', style: mutedStyle),
           Wrap(
             spacing: 6,
             children: [

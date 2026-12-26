@@ -1,3 +1,4 @@
+import '../theme/app_theme.dart';
 import '../theme/app_background.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -18,7 +19,7 @@ class _GeneratePlanScreenState extends State<GeneratePlanScreen> {
   bool generatingWorkout = false;
   bool generatingBoth = false;
 
-  static const Color primary = Color(0xFF235844);
+  static Color get primary => AppColors.primary;
 
   bool get anyGenerating =>
       generatingMeal || generatingWorkout || generatingBoth;
@@ -214,7 +215,7 @@ class _GeneratePlanScreenState extends State<GeneratePlanScreen> {
     return Container(
       margin: const EdgeInsets.only(bottom: 16),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.card,
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
@@ -235,7 +236,7 @@ class _GeneratePlanScreenState extends State<GeneratePlanScreen> {
                 width: 55,
                 height: 55,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFEAF4F0),
+                  color: AppColors.tint,
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: Icon(icon, color: primary, size: 28),
@@ -261,7 +262,7 @@ class _GeneratePlanScreenState extends State<GeneratePlanScreen> {
                       subtitle,
                       style: TextStyle(
                         fontSize: 13,
-                        color: Colors.grey.shade600,
+                        color: AppColors.muted,
                       ),
                     ),
                   ],
@@ -269,7 +270,7 @@ class _GeneratePlanScreenState extends State<GeneratePlanScreen> {
               ),
 
               if (loading)
-                const SizedBox(
+                SizedBox(
                   height: 22,
                   width: 22,
                   child: CircularProgressIndicator(
@@ -281,7 +282,7 @@ class _GeneratePlanScreenState extends State<GeneratePlanScreen> {
                 Icon(
                   Icons.arrow_forward_ios,
                   size: 16,
-                  color: Colors.grey.shade500,
+                  color: AppColors.muted,
                 ),
             ],
           ),
@@ -326,8 +327,8 @@ class _GeneratePlanScreenState extends State<GeneratePlanScreen> {
                 padding: const EdgeInsets.all(22),
 
                 decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: [Color(0xFFEAF4F0), Color(0xFFDCEDE5)],
+                  gradient: LinearGradient(
+                    colors: [AppColors.tint, Color(0xFFDCEDE5)],
                   ),
                   borderRadius: BorderRadius.circular(22),
                 ),
@@ -336,7 +337,7 @@ class _GeneratePlanScreenState extends State<GeneratePlanScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
 
                   children: [
-                    const Icon(Icons.auto_awesome, color: primary, size: 32),
+                    Icon(Icons.auto_awesome, color: primary, size: 32),
 
                     const SizedBox(height: 12),
 
@@ -354,7 +355,7 @@ class _GeneratePlanScreenState extends State<GeneratePlanScreen> {
                       'FitNova will use your current profile information to create a personalized plan.',
                       style: TextStyle(
                         fontSize: 13,
-                        color: Colors.grey.shade700,
+                        color: AppColors.muted,
                       ),
                     ),
                   ],

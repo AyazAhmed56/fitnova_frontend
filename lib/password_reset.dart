@@ -106,7 +106,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
             'reset the password. Open it on this device. Check your spam '
             'folder if it does not arrive in a few minutes.',
         children: [
-          const Icon(Icons.mark_email_read_outlined,
+          Icon(Icons.mark_email_read_outlined,
               size: 56, color: AppColors.primary),
           const SizedBox(height: 22),
           PrimaryButton('Back to login', onPressed: () => Navigator.pop(context)),

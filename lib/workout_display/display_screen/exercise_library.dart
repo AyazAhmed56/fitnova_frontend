@@ -1,3 +1,4 @@
+import '../../theme/app_theme.dart';
 import '../../theme/app_background.dart';
 import 'dart:async';
 
@@ -276,7 +277,7 @@ class _ExerciseLibraryScreenState extends State<ExerciseLibraryScreen> {
                         width: 52,
                         height: 52,
                         decoration: BoxDecoration(
-                          color: const Color(0xFF235844).withOpacity(.18),
+                          color: AppColors.primary.withOpacity(.18),
                           borderRadius: BorderRadius.circular(16),
                         ),
                         child: const Icon(
@@ -362,7 +363,7 @@ class _ExerciseLibraryScreenState extends State<ExerciseLibraryScreen> {
                         : null,
 
                     filled: true,
-                    fillColor: Colors.white,
+                    fillColor: AppColors.card,
 
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(18),
@@ -376,8 +377,8 @@ class _ExerciseLibraryScreenState extends State<ExerciseLibraryScreen> {
 
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(18),
-                      borderSide: const BorderSide(
-                        color: Color(0xFF235844),
+                      borderSide: BorderSide(
+                        color: AppColors.primary,
                         width: 1.5,
                       ),
                     ),
@@ -510,9 +511,9 @@ class _ExerciseLibraryScreenState extends State<ExerciseLibraryScreen> {
           ),
 
           style: ElevatedButton.styleFrom(
-            backgroundColor: const Color(0xFF235844),
+            backgroundColor: AppColors.primary,
             foregroundColor: Colors.white,
-            disabledBackgroundColor: const Color(0xFF235844).withOpacity(.55),
+            disabledBackgroundColor: AppColors.primary.withOpacity(.55),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(18),
             ),
@@ -753,7 +754,7 @@ class _CatalogExerciseCard extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 6),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF235844).withOpacity(.25),
+                  color: AppColors.primary.withOpacity(.25),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(
@@ -841,7 +842,7 @@ class _ExerciseGif extends StatelessWidget {
                   const SizedBox(height: 5),
                   Text(
                     'GIF Error',
-                    style: TextStyle(color: Colors.grey.shade700, fontSize: 10),
+                    style: TextStyle(color: AppColors.muted, fontSize: 10),
                   ),
                 ],
               ),

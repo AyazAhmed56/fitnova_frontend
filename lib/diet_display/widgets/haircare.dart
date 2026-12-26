@@ -1,3 +1,4 @@
+import '../../theme/app_theme.dart';
 import 'package:flutter/material.dart';
 
 class HairCareCard extends StatelessWidget {
@@ -28,7 +29,7 @@ class HairCareCard extends StatelessWidget {
     return Container(
       padding: EdgeInsets.all(sw * .045),
       decoration: BoxDecoration(
-        color: Colors.green.shade50,
+        color: AppColors.tint,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(color: Colors.green.shade200),
       ),

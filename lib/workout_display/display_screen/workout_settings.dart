@@ -1,3 +1,4 @@
+import '../../theme/app_theme.dart';
 import '../../theme/app_background.dart';
 import 'package:flutter/material.dart';
 
@@ -103,7 +104,7 @@ class _WorkoutSettingsScreenState extends State<WorkoutSettingsScreen> {
             Container(
               margin: const EdgeInsets.symmetric(horizontal: 16),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: AppColors.card,
                 borderRadius: BorderRadius.circular(20),
               ),
               child: Column(
@@ -218,7 +219,7 @@ class _WorkoutSettingsScreenState extends State<WorkoutSettingsScreen> {
               margin: const EdgeInsets.symmetric(horizontal: 16),
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: AppColors.card,
                 borderRadius: BorderRadius.circular(20),
               ),
               child: Column(

@@ -258,7 +258,7 @@ class _TodayWorkoutLogState extends State<TodayWorkoutLog> {
                 ),
                 Text(
                   '$done / ${_entries.length}',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontWeight: FontWeight.w800,
                     color: AppColors.primary,
                   ),

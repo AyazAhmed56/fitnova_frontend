@@ -1,3 +1,4 @@
+import '../../theme/app_theme.dart';
 import '../../theme/app_background.dart';
 import 'package:fitnova/models/onboarding_data.dart';
 import 'package:fitnova/planner_screens/diet/lifestyle.dart';
@@ -11,7 +12,7 @@ class CustomSplitScreen extends StatefulWidget {
 }
 
 class _CustomSplitScreenState extends State<CustomSplitScreen> {
-  static const Color primaryColor = Color(0xFF235844);
+  static Color get primaryColor => AppColors.primary;
 
   final List<String> days = const [
     'Monday',
@@ -92,7 +93,7 @@ class _CustomSplitScreenState extends State<CustomSplitScreen> {
                     margin: const EdgeInsets.only(bottom: 12),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(14),
-                      side: BorderSide(color: Colors.grey.shade300),
+                      side: BorderSide(color: AppColors.border),
                     ),
                     child: Padding(
                       padding: const EdgeInsets.all(14),
@@ -117,7 +118,7 @@ class _CustomSplitScreenState extends State<CustomSplitScreen> {
                               ),
                               focusedBorder: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(10),
-                                borderSide: const BorderSide(
+                                borderSide: BorderSide(
                                   color: primaryColor,
                                 ),
                               ),

@@ -133,7 +133,7 @@ class _WeeklyWorkoutPlanState extends State<WeeklyWorkoutPlan> {
                 : Colors.white,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(12),
-              side: const BorderSide(color: AppColors.border),
+              side: BorderSide(color: AppColors.border),
             ),
             child: InkWell(
               borderRadius: BorderRadius.circular(12),
@@ -186,7 +186,7 @@ class _WeeklyWorkoutPlanState extends State<WeeklyWorkoutPlan> {
       Container(
         padding: const EdgeInsets.all(10),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: AppColors.card,
           borderRadius: BorderRadius.circular(14),
         ),
         child: Column(
@@ -210,7 +210,7 @@ class _WeeklyWorkoutPlanState extends State<WeeklyWorkoutPlan> {
                   _dateCell(plan, DateTime(year, month, n)),
               ],
             ),
-            const Row(
+            Row(
               children: [
                 Icon(Icons.circle, size: 7, color: AppColors.primary),
                 Text('  Workout     ', style: mutedStyle),
@@ -233,7 +233,7 @@ class _WeeklyWorkoutPlanState extends State<WeeklyWorkoutPlan> {
             margin: const EdgeInsets.only(top: 6),
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: AppColors.card,
               borderRadius: BorderRadius.circular(8),
             ),
             child: Row(

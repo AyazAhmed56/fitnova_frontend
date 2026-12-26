@@ -1,4 +1,5 @@
 import '../../theme/app_background.dart';
+import '../../theme/app_theme.dart';
 import 'exercise_tutorial.dart';
 import 'package:flutter/material.dart';
 import '../models/exercise_catalog_model.dart';
@@ -617,8 +618,8 @@ class _Header extends StatelessWidget {
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(22),
-        gradient: const LinearGradient(
-          colors: [Color(0xFF235844), Color(0xFF8AB8A3)],
+        gradient: LinearGradient(
+          colors: [AppColors.primary, Color(0xFF8AB8A3)],
         ),
       ),
       child: Column(
@@ -736,10 +737,10 @@ class _ExerciseCardState extends State<_ExerciseCard> {
                     ),
                     child: Text(
                       '${widget.number}',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF1F2933),
+                        color: AppColors.ink,
                       ),
                     ),
                   ),
@@ -758,10 +759,10 @@ class _ExerciseCardState extends State<_ExerciseCard> {
                       exercise.exerciseName,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF1F2933),
+                        color: AppColors.ink,
                       ),
                     ),
                   ),
@@ -890,9 +891,9 @@ class _ExerciseCardState extends State<_ExerciseCard> {
                                   ),
                                   child: Text(
                                     '${entry.key + 1}',
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       fontWeight: FontWeight.bold,
-                                      color: Color(0xFF1F2933),
+                                      color: AppColors.ink,
                                     ),
                                   ),
                                 ),
@@ -1042,10 +1043,10 @@ class _PreparationExerciseCardState extends State<_PreparationExerciseCard> {
                     ),
                     child: Text(
                       '${widget.number}',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF1F2933),
+                        color: AppColors.ink,
                       ),
                     ),
                   ),
@@ -1064,10 +1065,10 @@ class _PreparationExerciseCardState extends State<_PreparationExerciseCard> {
                       exercise.exerciseName,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF1F2933),
+                        color: AppColors.ink,
                       ),
                     ),
                   ),
@@ -1131,9 +1132,9 @@ class _PreparationExerciseCardState extends State<_PreparationExerciseCard> {
                     const SizedBox(height: 5),
                     Text(
                       exercise.exerciseId,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 13,
-                        color: Color(0xFF1F2933),
+                        color: AppColors.ink,
                       ),
                     ),
                   ],
@@ -1265,10 +1266,10 @@ class _InstructionRow extends StatelessWidget {
             ),
             child: Text(
               '$number',
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 11,
                 fontWeight: FontWeight.bold,
-                color: Color(0xFF1F2933),
+                color: AppColors.ink,
               ),
             ),
           ),
@@ -1428,10 +1429,10 @@ class _SectionState extends State<_Section> {
           ),
           title: Text(
             widget.title,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 17,
               fontWeight: FontWeight.bold,
-              color: Color(0xFF1F2933),
+              color: AppColors.ink,
             ),
           ),
           trailing: AnimatedRotation(

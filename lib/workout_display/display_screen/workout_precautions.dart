@@ -202,7 +202,7 @@ class WorkoutPrecautionsScreen extends StatelessWidget {
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Icon(
+                          Icon(
                             Icons.tips_and_updates,
                             color: AppColors.primary,
                             size: 34,
@@ -316,7 +316,7 @@ class WorkoutPrecautionsScreen extends StatelessWidget {
                                     workoutDay.notes,
                                     style: TextStyle(
                                       height: 1.6,
-                                      color: Colors.grey.shade200,
+                                      color: AppColors.border,
                                     ),
                                   ),
                                 ],
@@ -402,7 +402,7 @@ class _SafetyItem extends StatelessWidget {
           Expanded(
             child: Text(
               text,
-              style: TextStyle(height: 1.6, fontSize: 14, color: Colors.grey.shade200),
+              style: TextStyle(height: 1.6, fontSize: 14, color: AppColors.border),
             ),
           ),
         ],

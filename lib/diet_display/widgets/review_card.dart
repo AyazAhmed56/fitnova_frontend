@@ -1,3 +1,4 @@
+import '../../theme/app_theme.dart';
 import 'package:flutter/material.dart';
 
 class ReviewCard extends StatelessWidget {
@@ -28,7 +29,7 @@ class ReviewCard extends StatelessWidget {
           children: [
             Row(
               children: [
-                Icon(icon, color: const Color(0xFF235844)),
+                Icon(icon, color: AppColors.primary),
 
                 const SizedBox(width: 10),
 

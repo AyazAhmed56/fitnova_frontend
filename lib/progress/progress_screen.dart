@@ -180,7 +180,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
                     : const Icon(Icons.download_rounded),
               ),
             ],
-            bottom: const TabBar(
+            bottom: TabBar(
               labelColor: AppColors.primary,
               unselectedLabelColor: AppColors.muted,
               indicatorColor: AppColors.primary,

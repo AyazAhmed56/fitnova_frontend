@@ -147,7 +147,7 @@ class DailyTipsScreen extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(horizontal: 18),
                       child: Row(
                         children: [
-                          const Icon(
+                          Icon(
                             Icons.tips_and_updates,
                             color: AppColors.primary,
                           ),
@@ -214,7 +214,7 @@ class DailyTipsScreen extends StatelessWidget {
                                       ? "No additional notes available."
                                       : workoutDay.notes,
                                   style: TextStyle(
-                                    color: Colors.grey.shade200,
+                                    color: AppColors.border,
                                     height: 1.6,
                                     fontSize: 15,
                                   ),

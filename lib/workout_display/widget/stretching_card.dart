@@ -1,4 +1,5 @@
 import 'dart:ui';
+import '../../theme/app_theme.dart';
 
 import 'package:flutter/material.dart';
 
@@ -104,8 +105,8 @@ class StretchingCard extends StatelessWidget {
                   ),
                   child: Text(
                     stretching.bodyPart,
-                    style: const TextStyle(
-                      color: Color(0xFF1F2933),
+                    style: TextStyle(
+                      color: AppColors.ink,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
