@@ -21,6 +21,9 @@ class DietView extends StatelessWidget {
   /// Where meals are ticked off and water is added.
   final List<Widget> log;
 
+  /// Shown above everything else (the nutrient search).
+  final Widget? top;
+
   const DietView({
     super.key,
     required this.meals,
@@ -31,6 +34,7 @@ class DietView extends StatelessWidget {
     this.more = const [],
     this.logged,
     this.log = const [],
+    this.top,
   });
 
   static const _columns = {
@@ -71,6 +75,7 @@ class DietView extends StatelessWidget {
       physics: const AlwaysScrollableScrollPhysics(),
       padding: const EdgeInsets.fromLTRB(18, 18, 18, 28),
       children: [
+        if (top != null) ...[top!, const SizedBox(height: 14)],
         FadeSlideIn(
           child: HeroCard(
             child: Row(

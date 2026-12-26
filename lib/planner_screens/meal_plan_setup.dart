@@ -186,6 +186,7 @@ class _MealPlanSetupState extends State<MealPlanSetup> {
           options: {..._diets, ..._diet}.toList(),
           values: _diet,
           onToggle: _toggleDiet,
+          onNone: () => setState(() => _diet = {'No preference'}),
         ),
         QStep.multi(
           title: 'Any food allergies?',
@@ -193,6 +194,10 @@ class _MealPlanSetupState extends State<MealPlanSetup> {
           options: {..._allergens, ..._allergies}.toList(),
           values: _allergies,
           onToggle: _toggleAllergy,
+          onAll: () => setState(
+            () => _allergies = _allergens.where((a) => a != 'None').toSet(),
+          ),
+          onNone: () => setState(() => _allergies = {'None'}),
         ),
         QStep.single(
           title: 'How many meals do you prefer?',

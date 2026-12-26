@@ -31,6 +31,32 @@ class ProfilePhoto {
     }
   }
 
+  /// Asks gallery or camera, then uploads. Returns true when saved.
+  static Future<bool> chooseAndUpload(BuildContext context) async {
+    final source = await showModalBottomSheet<ImageSource>(
+      context: context,
+      builder: (ctx) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: const Icon(Icons.photo_library_outlined),
+              title: const Text('Choose from gallery'),
+              onTap: () => Navigator.pop(ctx, ImageSource.gallery),
+            ),
+            ListTile(
+              leading: const Icon(Icons.photo_camera_outlined),
+              title: const Text('Take a photo'),
+              onTap: () => Navigator.pop(ctx, ImageSource.camera),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (source == null || !context.mounted) return false;
+    return pickAndUpload(context, source: source);
+  }
+
   /// Lets the user pick a photo and uploads it. Returns true when saved.
   static Future<bool> pickAndUpload(
     BuildContext context, {

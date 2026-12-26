@@ -112,7 +112,7 @@ class _InfoscreenState extends State<Infoscreen> {
                   builder: (context, _, _) => ProfileAvatar(
                     radius: 48,
                     editBadge: true,
-                    onTap: () => ProfilePhoto.pickAndUpload(context),
+                    onTap: () => ProfilePhoto.chooseAndUpload(context),
                   ),
                 ),
               ),

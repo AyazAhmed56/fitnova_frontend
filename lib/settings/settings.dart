@@ -4,7 +4,6 @@ import 'package:fitnova/settings/daily_routine.dart';
 import 'package:fitnova/settings/diet_preferences.dart';
 import 'package:fitnova/settings/skin_hair.dart';
 import 'package:fitnova/settings/workout_preferences.dart';
-import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -386,8 +385,7 @@ class _SettingsState extends State<Settings> {
               title: const Text('Choose from gallery'),
               onTap: () => Navigator.pop(ctx, 'gallery'),
             ),
-            if (!kIsWeb)
-              ListTile(
+            ListTile(
                 leading: const Icon(Icons.photo_camera_outlined),
                 title: const Text('Take a photo'),
                 onTap: () => Navigator.pop(ctx, 'camera'),

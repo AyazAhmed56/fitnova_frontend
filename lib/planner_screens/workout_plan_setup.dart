@@ -19,7 +19,29 @@ class WorkoutPlanSetup extends StatefulWidget {
 }
 
 class _WorkoutPlanSetupState extends State<WorkoutPlanSetup> {
+  static const _allMuscles = [
+    'Chest',
+    'Back',
+    'Shoulders',
+    'Arms',
+    'Abs',
+    'Glutes',
+    'Quads',
+    'Hamstrings',
+    'Calves',
+  ];
+  static const _allEquipment = [
+    'No equipment',
+    'Dumbbells',
+    'Resistance bands',
+    'Exercise mat',
+    'Barbell & bench',
+    'Gym machines',
+  ];
+
   final _service = SupabaseService();
+  final _customMinutes = TextEditingController();
+  bool _customLength = false;
   final _wakeUp = TextEditingController();
 
   String _aim = 'Build strength';
@@ -43,6 +65,7 @@ class _WorkoutPlanSetupState extends State<WorkoutPlanSetup> {
   @override
   void dispose() {
     _wakeUp.dispose();
+    _customMinutes.dispose();
     super.dispose();
   }
 
@@ -160,19 +183,11 @@ class _WorkoutPlanSetupState extends State<WorkoutPlanSetup> {
           title: 'Muscles to prioritise?',
           hint: 'Optional. Select all that apply.',
           columns: 3,
-          options: const [
-            'Chest',
-            'Back',
-            'Shoulders',
-            'Arms',
-            'Abs',
-            'Glutes',
-            'Quads',
-            'Hamstrings',
-            'Calves',
-          ],
+          options: _allMuscles,
           values: _muscles,
           onToggle: (v) => toggle(_muscles, v),
+          onAll: () => setState(() => _muscles.addAll(_allMuscles)),
+          onNone: () => setState(_muscles.clear),
         ),
         QStep.single(
           title: "What's your experience level?",
@@ -191,22 +206,73 @@ class _WorkoutPlanSetupState extends State<WorkoutPlanSetup> {
         QStep.multi(
           title: 'What equipment do you have?',
           hint: 'Select everything you can use.',
-          options: const [
-            'No equipment',
-            'Dumbbells',
-            'Resistance bands',
-            'Exercise mat',
-            'Barbell & bench',
-            'Gym machines',
-          ],
+          options: _allEquipment,
           values: _equipment,
           onToggle: _toggleEquipment,
+          onAll: () => setState(() {
+            _equipment
+              ..clear()
+              ..addAll(_allEquipment.skip(1));
+          }),
+          onNone: () => setState(() {
+            _equipment
+              ..clear()
+              ..add('No equipment');
+          }),
         ),
-        QStep.single(
+        QStep(
           title: 'Time per session?',
-          options: const ['15 min', '30 min', '45 min', '60 min'],
-          value: _length,
-          onPick: (v) => setState(() => _length = v),
+          hint: 'Pick a length or enter your own.',
+          valid:
+              !_customLength ||
+              ((int.tryParse(_customMinutes.text) ?? 0) >= 5 &&
+                  (int.tryParse(_customMinutes.text) ?? 0) <= 240),
+          builder: (context, next) => Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              ChoiceGrid(
+                big: true,
+                columns: 3,
+                options: const [
+                  '15 min',
+                  '30 min',
+                  '45 min',
+                  '60 min',
+                  '90 min',
+                  'Custom',
+                ],
+                selected: {_customLength ? 'Custom' : _length},
+                onTap: (v) {
+                  if (v == 'Custom') {
+                    setState(() => _customLength = true);
+                  } else {
+                    setState(() {
+                      _customLength = false;
+                      _length = v;
+                    });
+                    next();
+                  }
+                },
+              ),
+              if (_customLength) ...[
+                const SizedBox(height: 14),
+                TextField(
+                  controller: _customMinutes,
+                  keyboardType: TextInputType.number,
+                  autofocus: true,
+                  onChanged: (v) => setState(() {
+                    final n = int.tryParse(v);
+                    if (n != null) _length = '$n min';
+                  }),
+                  decoration: const InputDecoration(
+                    labelText: 'Minutes per session',
+                    hintText: 'e.g. 20 (5 to 240)',
+                    suffixText: 'min',
+                  ),
+                ),
+              ],
+            ],
+          ),
         ),
         QStep.single(
           title: 'How many days per week?',

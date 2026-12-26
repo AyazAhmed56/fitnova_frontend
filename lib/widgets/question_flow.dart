@@ -58,17 +58,43 @@ class QStep {
     required Set<String> values,
     required ValueChanged<String> onToggle,
     int columns = 2,
+    VoidCallback? onAll,
+    VoidCallback? onNone,
   }) {
+    final grid = ChoiceGrid(
+      options: options,
+      columns: columns,
+      big: true,
+      selected: values,
+      onTap: onToggle,
+    );
     return QStep(
       title: title,
       hint: hint,
-      builder: (context, next) => ChoiceGrid(
-        options: options,
-        columns: columns,
-        big: true,
-        selected: values,
-        onTap: onToggle,
-      ),
+      builder: (context, next) => onAll == null && onNone == null
+          ? grid
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    if (onAll != null)
+                      TextButton.icon(
+                        onPressed: onAll,
+                        icon: const Icon(Icons.done_all_rounded, size: 18),
+                        label: const Text('Select all'),
+                      ),
+                    if (onNone != null)
+                      TextButton.icon(
+                        onPressed: onNone,
+                        icon: const Icon(Icons.layers_clear_outlined, size: 18),
+                        label: const Text('None'),
+                      ),
+                  ],
+                ),
+                grid,
+              ],
+            ),
     );
   }
 }

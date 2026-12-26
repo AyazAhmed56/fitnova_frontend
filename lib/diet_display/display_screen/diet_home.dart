@@ -137,6 +137,10 @@ class _DietHomeState extends State<DietHome> {
                       waterMl(asMap(day['dailyTarget'])['water'])?.toDouble(),
                 ),
               ],
+              top: NutritionSearchBar(
+                onSearch: (query) =>
+                    _push(MacroNutritionPage(initialQuery: query)),
+              ),
               onGenerate: () => _push(const MealPlanSetup()),
               onAllMeals: () => _push(const DailyMeal()),
               more: [
@@ -163,11 +167,6 @@ class _DietHomeState extends State<DietHome> {
                   Icons.content_cut,
                   'Hair care',
                   () => _push(const HairScreen()),
-                ),
-                const SizedBox(height: 8),
-                NutritionSearchBar(
-                  onSearch: (query) =>
-                      _push(MacroNutritionPage(initialQuery: query)),
                 ),
               ],
             ),
