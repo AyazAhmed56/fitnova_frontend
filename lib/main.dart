@@ -1,3 +1,4 @@
+import 'web_setup_stub.dart' if (dart.library.js_interop) 'web_setup_web.dart';
 import 'package:fitnova/auth_gate.dart';
 import 'package:fitnova/password_reset.dart';
 import 'package:fitnova/theme/app_frame.dart';
@@ -17,6 +18,7 @@ final navigatorKey = GlobalKey<NavigatorState>();
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  registerWebPlugins();
   await dotenv.load(fileName: ".env");
   await LookController.load();
   await Supabase.initialize(
