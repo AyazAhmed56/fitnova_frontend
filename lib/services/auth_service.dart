@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 
@@ -37,6 +38,23 @@ class AuthService {
       // A browser cannot open the app's custom scheme, so return to the site.
       redirectTo: kIsWeb ? Uri.base.origin : googleRedirectUrl,
     );
+  }
+
+  /// Emails a reset link. It opens the app (or the site) in recovery mode.
+  Future<void> sendPasswordReset(String email) async {
+    await _supabase.auth.resetPasswordForEmail(
+      email.trim(),
+      redirectTo: kIsWeb ? Uri.base.origin : googleRedirectUrl,
+    );
+    // Lets the site recognise the reset link when it opens in this browser.
+    (await SharedPreferences.getInstance()).setBool(resetPendingKey, true);
+  }
+
+  static const resetPendingKey = 'password_reset_pending';
+
+  Future<void> setNewPassword(String password) async {
+    await _supabase.auth.updateUser(UserAttributes(password: password));
+    (await SharedPreferences.getInstance()).remove(resetPendingKey);
   }
 
   Future<void> logout() async {

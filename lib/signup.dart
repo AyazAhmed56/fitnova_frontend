@@ -171,14 +171,6 @@ class _SignupScreenState extends State<SignupScreen> {
     );
   }
 
-  void _showFacebookNotConfigured() {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Facebook sign-in has not been configured yet.'),
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     return AppBackground.main(child: Scaffold(
@@ -332,13 +324,6 @@ class _SignupScreenState extends State<SignupScreen> {
                               onPressed: (isLoading || _googleAuthInProgress)
                                   ? null
                                   : signInWithGoogle,
-                            ),
-                            const SizedBox(height: 12),
-                            _SignupSocialButton(
-                              label: 'Continue with Facebook',
-                              icon: Icons.facebook_rounded,
-                              iconColor: const Color(0xFF0878E8),
-                              onPressed: _showFacebookNotConfigured,
                             ),
                             const SizedBox(height: 22),
                             Center(

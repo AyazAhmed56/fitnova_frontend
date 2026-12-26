@@ -6,6 +6,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'package:fitnova/auth_gate.dart';
 import '../../services/auth_service.dart';
+import 'password_reset.dart';
 import 'signup.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -165,14 +166,6 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 
-  void _showFacebookNotConfigured() {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Facebook sign-in has not been configured yet.'),
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     return AppBackground.main(child: Scaffold(
@@ -293,13 +286,33 @@ class _LoginScreenState extends State<LoginScreen> {
                             const SizedBox(height: 10),
                             Align(
                               alignment: Alignment.centerRight,
-                              child: Text(
-                                'Forgot Password?',
-                                style: TextStyle(
-                                  color: Color(0xFF1F2933),
-                                  fontSize: 10,
-                                  fontWeight: FontWeight.w700,
-                                  letterSpacing: .7,
+                              child: TextButton(
+                                onPressed: isLoading
+                                    ? null
+                                    : () => Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (_) => ForgotPasswordScreen(
+                                            email: emailController.text,
+                                          ),
+                                        ),
+                                      ),
+                                style: TextButton.styleFrom(
+                                  foregroundColor: const Color(0xFF1F2933),
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 6,
+                                    vertical: 4,
+                                  ),
+                                  minimumSize: Size.zero,
+                                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                                ),
+                                child: const Text(
+                                  'Forgot Password?',
+                                  style: TextStyle(
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w700,
+                                    letterSpacing: .7,
+                                  ),
                                 ),
                               ),
                             ),
@@ -316,13 +329,6 @@ class _LoginScreenState extends State<LoginScreen> {
                               onPressed: (isLoading || _googleAuthInProgress)
                                   ? null
                                   : signInWithGoogle,
-                            ),
-                            const SizedBox(height: 12),
-                            _SocialAuthButton(
-                              label: 'Continue with Facebook',
-                              icon: Icons.facebook_rounded,
-                              iconColor: const Color(0xFF0878E8),
-                              onPressed: _showFacebookNotConfigured,
                             ),
                             const SizedBox(height: 23),
                             Center(
