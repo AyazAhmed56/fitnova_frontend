@@ -1,3 +1,4 @@
+import '../../theme/app_theme.dart';
 import '../../theme/app_background.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -137,9 +138,49 @@ class _DietHomeState extends State<DietHome> {
                       waterMl(asMap(day['dailyTarget'])['water'])?.toDouble(),
                 ),
               ],
-              top: NutritionSearchBar(
-                onSearch: (query) =>
-                    _push(MacroNutritionPage(initialQuery: query)),
+              top: Container(
+                padding: const EdgeInsets.fromLTRB(12, 10, 12, 4),
+                decoration: BoxDecoration(
+                  color: AppColors.card,
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(color: AppColors.primary, width: 1.5),
+                  boxShadow: [
+                    BoxShadow(
+                      color: AppColors.primary.withValues(alpha: 0.25),
+                      blurRadius: 18,
+                      offset: const Offset(0, 6),
+                    ),
+                  ],
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Icon(
+                          Icons.biotech_outlined,
+                          size: 16,
+                          color: AppColors.primary,
+                        ),
+                        const SizedBox(width: 6),
+                        Text(
+                          'MACRO NUTRITION SEARCH',
+                          style: TextStyle(
+                            fontSize: 10.5,
+                            letterSpacing: 1,
+                            fontWeight: FontWeight.w800,
+                            color: AppColors.primary,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 6),
+                    NutritionSearchBar(
+                      onSearch: (query) =>
+                          _push(MacroNutritionPage(initialQuery: query)),
+                    ),
+                  ],
+                ),
               ),
               onGenerate: () => _push(const MealPlanSetup()),
               onAllMeals: () => _push(const DailyMeal()),

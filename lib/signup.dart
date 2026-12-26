@@ -3,6 +3,8 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'auth_gate.dart';
+import 'verify_email.dart';
 
 import 'package:fitnova/auth_gate.dart';
 import '../../services/auth_service.dart';
@@ -89,25 +91,27 @@ class _SignupScreenState extends State<SignupScreen> {
     try {
       setState(() => isLoading = true);
 
-      await authService.signUp(
+      final res = await authService.signUp(
         email: emailController.text.trim(),
         password: passwordController.text.trim(),
       );
 
-      await Supabase.instance.client.auth.signOut();
-
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text(
-            'Verification email sent. Please verify your email before logging in',
-          ),
-        ),
-      );
+      if (res.session != null) {
+        // Supabase has email confirmation switched off: go straight in.
+        Navigator.of(context).pushAndRemoveUntil(
+          MaterialPageRoute(builder: (_) => const AuthGate()),
+          (_) => false,
+        );
+        return;
+      }
 
+      // Confirmation is on: the user holds no session until they verify.
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (_) => const LoginScreen()),
+        MaterialPageRoute(
+          builder: (_) => VerifyEmailScreen(email: emailController.text.trim()),
+        ),
       );
     } catch (e) {
       if (mounted) {

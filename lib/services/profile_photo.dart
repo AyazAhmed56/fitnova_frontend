@@ -74,26 +74,26 @@ class ProfilePhoto {
       );
       if (file == null) return false;
       final bytes = await file.readAsBytes();
-      await _db.storage
-          .from(bucket)
-          .uploadBinary(
-            path,
-            bytes,
-            fileOptions: const FileOptions(
-              upsert: true,
-              contentType: 'image/jpeg',
-            ),
-          );
+      final store = _db.storage.from(bucket);
+      const options = FileOptions(contentType: 'image/jpeg');
+      try {
+        await store.uploadBinary(path, bytes, fileOptions: options);
+      } on StorageException catch (e) {
+        // The photo already exists: replace it instead of inserting.
+        final exists = '${e.statusCode}' == '409' ||
+            e.message.toLowerCase().contains('exists');
+        if (!exists) rethrow;
+        await store.updateBinary(path, bytes, fileOptions: options);
+      }
       version.value++;
       return true;
     } catch (e) {
       debugPrint('Profile photo upload: $e');
+      final detail = e is StorageException ? e.message : '$e';
       messenger.showSnackBar(
-        const SnackBar(
-          content: Text(
-            'Could not save the photo. Run the profile photo SQL in Supabase '
-            'first (002_profile_photos.sql).',
-          ),
+        SnackBar(
+          content: Text('Could not save the photo: $detail'),
+          duration: const Duration(seconds: 8),
         ),
       );
       return false;

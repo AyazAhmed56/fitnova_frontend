@@ -8,6 +8,7 @@ import 'package:fitnova/auth_gate.dart';
 import '../../services/auth_service.dart';
 import 'password_reset.dart';
 import 'signup.dart';
+import 'verify_email.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -96,7 +97,8 @@ class _LoginScreenState extends State<LoginScreen> {
       final user = Supabase.instance.client.auth.currentUser;
       if (user == null || user.emailConfirmedAt == null) {
         await Supabase.instance.client.auth.signOut();
-        throw Exception('Please verify your email before logging in');
+        _verify();
+        return;
       }
 
       if (mounted) {
@@ -106,14 +108,30 @@ class _LoginScreenState extends State<LoginScreen> {
         );
       }
     } catch (e) {
-      if (mounted) {
+      if (e is AuthException &&
+          e.message.toLowerCase().contains('not confirmed')) {
+        _verify();
+      } else if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(e.toString())),
+          SnackBar(content: Text(e is AuthException ? e.message : '$e')),
         );
       }
     } finally {
       if (mounted) setState(() => isLoading = false);
     }
+  }
+
+  void _verify() {
+    if (!mounted) return;
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => VerifyEmailScreen(
+          email: emailController.text.trim(),
+          resendOnOpen: true,
+        ),
+      ),
+    );
   }
 
   @override

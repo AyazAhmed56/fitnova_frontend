@@ -130,7 +130,7 @@ class _NutritionSearchBarState
           decoration:
               InputDecoration(
             hintText:
-                'Search calcium, protein, iron...',
+                'Search nutrients: calcium, protein, iron...',
 
             hintStyle: TextStyle(
               fontSize: 12.5,
