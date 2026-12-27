@@ -45,6 +45,7 @@ class _MacroNutritionPageState extends State<MacroNutritionPage> {
   @override
   void initState() {
     super.initState();
+    NutritionService.warmUp();
 
     _searchController.text = widget.initialQuery;
 
@@ -400,7 +401,7 @@ class _LoadingState extends StatelessWidget {
             const SizedBox(height: 14),
 
             Text(
-              "Finding nutrition-rich foods...",
+              "Finding nutrition-rich foods... the first search can take a little longer.",
 
               style: TextStyle(
                 fontSize: 13,

@@ -1,3 +1,4 @@
+import '../services/nutrition_service.dart';
 import '../../theme/app_theme.dart';
 import '../../theme/app_background.dart';
 import 'package:flutter/material.dart';
@@ -40,6 +41,7 @@ class _DietHomeState extends State<DietHome> {
   @override
   void initState() {
     super.initState();
+    NutritionService.warmUp();
     mainTab.addListener(_onTab);
     ProgressRepository.revision.addListener(_loadToday);
     _load();

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import '../models/nutrition_food.dart';
@@ -7,6 +8,15 @@ class NutritionService {
   // Change only this one line if your deployment URL changes.
   static const String baseUrl =
       'https://fitnova-backend-6a7l.onrender.com';
+
+  /// The free hosting plan puts the server to sleep when idle, and the first
+  /// request then takes up to a minute. Pinging it early wakes it up.
+  static void warmUp() {
+    http
+        .get(Uri.parse('$baseUrl/nutrition/suggestions'))
+        .timeout(const Duration(seconds: 90))
+        .then((_) {}, onError: (_) {});
+  }
 
   Future<NutritionSearchResponse> searchNutrition(
     String query, {
@@ -27,14 +37,27 @@ class NutritionService {
       },
     );
 
-    final response = await http
-        .get(
-          uri,
-          headers: const {
-            'Accept': 'application/json',
-          },
-        )
-        .timeout(const Duration(seconds: 40));
+    // Retry while the server wakes up instead of failing the first search.
+    http.Response? response;
+    Object? lastError;
+    for (var attempt = 0; attempt < 3; attempt++) {
+      try {
+        response = await http
+            .get(uri, headers: const {'Accept': 'application/json'})
+            .timeout(const Duration(seconds: 60));
+        if (response.statusCode < 500) break;
+      } on TimeoutException catch (e) {
+        lastError = e;
+      } catch (e) {
+        lastError = e;
+        await Future<void>.delayed(const Duration(seconds: 2));
+      }
+    }
+    if (response == null) {
+      throw Exception(
+        'The nutrition service is not responding. Please try again in a moment.',
+      );
+    }
 
     if (response.statusCode >= 200 &&
         response.statusCode < 300) {
