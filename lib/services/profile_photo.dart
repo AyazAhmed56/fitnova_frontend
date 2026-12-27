@@ -1,9 +1,13 @@
+import 'dart:typed_data';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../theme/app_theme.dart';
+import 'web_camera_stub.dart'
+    if (dart.library.js_interop) 'web_camera_web.dart';
 
 /// Profile photo kept in the private `profile-photos` storage bucket at
 /// `<user id>/avatar.jpg` (see supabase/migrations/002_profile_photos.sql).
@@ -66,14 +70,20 @@ class ProfilePhoto {
     if (path == null) return false;
     final messenger = ScaffoldMessenger.of(context);
     try {
-      final file = await ImagePicker().pickImage(
-        source: source,
-        maxWidth: 720,
-        maxHeight: 720,
-        imageQuality: 82,
-      );
-      if (file == null) return false;
-      final bytes = await file.readAsBytes();
+      Uint8List? bytes;
+      if (source == ImageSource.camera && hasWebCamera) {
+        // Browsers ignore the camera hint on desktop, so use the webcam.
+        bytes = await captureFromWebcam(context);
+      } else {
+        final file = await ImagePicker().pickImage(
+          source: source,
+          maxWidth: 720,
+          maxHeight: 720,
+          imageQuality: 82,
+        );
+        bytes = await file?.readAsBytes();
+      }
+      if (bytes == null) return false;
       final store = _db.storage.from(bucket);
       const options = FileOptions(contentType: 'image/jpeg');
       try {
