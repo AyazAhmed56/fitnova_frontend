@@ -44,3 +44,5 @@ app.*.map.json
 /android/app/profile
 /android/app/release
 .env
+# Built by tool/deploy.py
+/FitNova-latest.apk
